@@ -310,7 +310,7 @@ ${pageHero(a.hero.eyebrow, a.hero.title, a.hero.text)}
 
 <section class="section section--alt"><div class="container">
   ${sectionHead(a.valuesIntro.eyebrow, a.valuesIntro.title, a.valuesIntro.text)}
-  <div class="grid grid--3">${a.values.map((v, i) => `<div class="card reveal" style="--d:${i * 0.06}s"><span class="icon">${icon(v.icon)}</span><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div>`).join('')}</div>
+  <div class="grid grid--3 values-list">${a.values.map((v, i) => `<div class="card reveal" style="--d:${i * 0.06}s"><span class="icon">${icon(v.icon)}</span><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div>`).join('')}</div>
 </div></section>
 
 ${stackSection(stack, site.home.stackIntro)}
@@ -329,7 +329,7 @@ ${ctaBand(site)}`;
 ${pageHero(s.hero.eyebrow, s.hero.title, s.hero.text)}
 
 <section class="section"><div class="container">
-  <div class="grid grid--3">${services.services.map((v, i) => `
+  <div class="grid grid--3 svc-detail">${services.services.map((v, i) => `
     <article class="card service-detail reveal" id="${esc(v.id)}" style="--d:${(i % 3) * 0.07}s">
       <span class="icon">${icon(v.icon)}</span>
       <h2>${esc(v.title)}</h2>
@@ -357,7 +357,7 @@ ${pageHero(p.hero.eyebrow, p.hero.title, p.hero.text)}
 
 <section class="section"><div class="container">
   <div class="filters reveal" role="group" aria-label="${esc(UI.filterLabel)}">${projects.categories.map((c, i) => `<button class="chip" type="button" data-filter="${esc(c.id)}" aria-pressed="${i === 0}">${esc(c.label)}</button>`).join('')}</div>
-  <div class="grid grid--3" id="project-grid">${projects.projects.map((x, i) => projectItem(x, projects.categories, i)).join('')}</div>
+  <div class="grid grid--3 pf-gallery" id="project-grid">${projects.projects.map((x, i) => projectItem(x, projects.categories, i)).join('')}</div>
   <p class="empty" id="project-empty" hidden>${esc(UI.emptyCat)}</p>
   <p class="note">${esc(p.note)}</p>
 </div></section>
@@ -419,7 +419,7 @@ ${pageHero(cp.hero.eyebrow, cp.hero.title, cp.hero.text)}
 ${pageHero(b.hero.eyebrow, b.hero.title, b.hero.text)}
 
 <section class="section"><div class="container">
-  <div class="grid grid--3">${sortedPosts(blog).map(postCard).join('')}</div>
+  <div class="grid grid--3 post-list">${sortedPosts(blog).map(postCard).join('')}</div>
 </div></section>
 
 ${ctaBand(site)}`;

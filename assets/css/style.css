@@ -646,3 +646,28 @@ h1,h2,h3,h4{color:#fff}
 @keyframes fl-draw{to{stroke-dashoffset:0}}
 @keyframes fl-rise{to{transform:scaleY(1)}}
 @keyframes fl-run{0%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(104px)}}
+
+/* ----- Cara kami bekerja: versi editorial (tanpa kotak) ----- */
+.flow .grid{gap:0}
+.flow-card{position:relative;background:none;border:0;border-radius:0;padding:44px 40px 8px 0;color:var(--silver)}
+.flow-card:first-child{padding-right:80px}
+.flow-card+.flow-card{padding-left:40px;border-left:1px solid var(--line)}
+.flow-card::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--black,#08080A);border:1px solid var(--silver)}
+.flow-card+.flow-card::before{left:-5px}
+.flow-card::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--silver-dark),var(--line));transform-origin:left}
+.flow-no{display:block;font-size:clamp(3.2rem,6vw,4.6rem);font-weight:200;line-height:1;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(218,220,225,.32);margin-bottom:6px}
+.flow-art{aspect-ratio:240/150;margin:0 0 26px;border:0;padding:0;position:relative}
+.flow-art::before{content:"";position:absolute;inset:-6% -4% 0;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.055),transparent 68%);pointer-events:none}
+.flow-art svg{position:relative}
+.flow-card .eyebrow{display:block;margin-bottom:6px}
+.flow-card h3{margin:0 0 10px;font-size:1.1rem}
+.flow-card p{max-width:30ch}
+@media (prefers-reduced-motion:no-preference){.js .flow-card::after{transform:scaleX(0);transition:transform 1.2s var(--ease) calc(var(--d,0s) + .1s)}.js .flow-card.is-visible::after{transform:scaleX(1)}}
+@media (max-width:860px){
+  .flow .grid{padding-left:26px;border-left:1px solid var(--line);margin-left:4px}
+  .flow-card,.flow-card:first-child,.flow-card+.flow-card{padding:6px 0 44px;border-left:0}
+  .flow-card::before,.flow-card+.flow-card::before{left:-31px;top:18px}
+  .flow-card::after{display:none}
+  .flow-no{font-size:2.6rem}
+  .flow-card p{max-width:none}
+}

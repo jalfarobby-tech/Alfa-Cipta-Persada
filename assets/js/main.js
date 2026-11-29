@@ -250,7 +250,7 @@
 
   const flowSection = (f) => `<section class="section section--alt flow"><div class="container">
   ${sectionHead(f.eyebrow, f.title, f.text)}
-  <div class="grid grid--3">${f.items.map((it, i) => `<article class="flow-card reveal" style="--d:${(i * 0.1).toFixed(1)}s"><div class="flow-art">${FLOW_ART[it.id] || ''}</div><span class="eyebrow">${esc(it.label)}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></article>`).join('')}</div>
+  <div class="grid grid--3">${f.items.map((it, i) => `<article class="flow-card reveal" style="--d:${(i * 0.18).toFixed(2)}s"><span class="flow-no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div class="flow-art">${FLOW_ART[it.id] || ''}</div><span class="eyebrow">${esc(it.label)}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></article>`).join('')}</div>
 </div></section>`;
 
   function renderHome({ site, services, projects, stack, faq, blog }) {

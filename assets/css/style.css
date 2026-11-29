@@ -671,3 +671,65 @@ h1,h2,h3,h4{color:#fff}
   .flow-no{font-size:2.6rem}
   .flow-card p{max-width:none}
 }
+
+/* ========== Beranda di HP: lebih ringkas supaya tidak terlalu panjang ========== */
+@media (max-width:860px){
+  body[data-page=home]{--section-y:34px}
+  [data-page=home] .hero{padding-block:28px 36px}
+  [data-page=home] .hero-art{width:92px;margin-bottom:0}
+  [data-page=home] .hero .tagline{margin-top:16px;font-size:.82rem}
+  [data-page=home] .hero .desc{margin-top:14px;font-size:.92rem;line-height:1.65}
+  [data-page=home] .hero .btn-row{margin-top:24px}
+  [data-page=home] .section-head{margin-bottom:22px}
+  [data-page=home] .section-head h2::after{margin-top:12px}
+  [data-page=home] .section-head p{margin-top:12px;font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  [data-page=home] .section-head--row{gap:14px}
+  [data-page=home] .grid--3,[data-page=home] .stack-grid{gap:10px}
+
+  /* Layanan: baris ringkas */
+  [data-page=home] .service-card{display:grid;grid-template-columns:40px 1fr 16px;column-gap:14px;align-items:center;padding:14px 16px}
+  [data-page=home] .service-card .icon{grid-row:1/3;width:40px;height:40px;margin:0}
+  [data-page=home] .service-card .icon svg{width:18px;height:18px}
+  [data-page=home] .service-card h3{grid-column:2;margin:0;font-size:.78rem}
+  [data-page=home] .service-card p{grid-column:2;margin:3px 0 0;font-size:.78rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  [data-page=home] .service-card .card-link{grid-column:3;grid-row:1/3;margin:0;font-size:0;gap:0}
+
+  /* Portfolio: daftar kecil dengan gambar mini */
+  [data-page=home] .project-card{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:10px}
+  [data-page=home] .project-card .thumb{aspect-ratio:auto;height:68px;border:0;border-radius:6px}
+  [data-page=home] .project-card .thumb-bar{display:none}
+  [data-page=home] .project-card .thumb--ph .logo{width:34px;height:34px}
+  [data-page=home] .project-body{padding:0;min-width:0}
+  [data-page=home] .project-body h3{margin:6px 0 0;font-size:.8rem;line-height:1.35}
+  [data-page=home] .project-body p,[data-page=home] .project-body .tags{display:none}
+
+  /* Cara kami bekerja: gambar kecil di kiri, teks di kanan */
+  [data-page=home] .flow .grid{padding-left:22px}
+  [data-page=home] .flow-card,[data-page=home] .flow-card:first-child,[data-page=home] .flow-card+.flow-card{display:grid;grid-template-columns:96px 1fr;column-gap:16px;align-items:center;padding:2px 0 22px}
+  [data-page=home] .flow-no{display:none}
+  [data-page=home] .flow-art{grid-row:1/4;margin:0}
+  [data-page=home] .flow-art::before{display:none}
+  [data-page=home] .flow-card .eyebrow,[data-page=home] .flow-card h3,[data-page=home] .flow-card p{grid-column:2}
+  [data-page=home] .flow-card .eyebrow{margin:0 0 2px;font-size:.62rem}
+  [data-page=home] .flow-card h3{margin:0 0 4px;font-size:.86rem}
+  [data-page=home] .flow-card p{font-size:.8rem;line-height:1.55}
+  [data-page=home] .flow-card::before,[data-page=home] .flow-card+.flow-card::before{top:14px}
+
+  /* Stack: padat */
+  [data-page=home] .stack-card{padding:14px 16px}
+  [data-page=home] .stack-card .icon{display:none}
+  [data-page=home] .stack-card h3{margin:0 0 10px;font-size:.74rem}
+  [data-page=home] .stack-card .chips{gap:6px}
+  [data-page=home] .stack-card .chips li{padding:4px 10px;font-size:.68rem}
+
+  /* Blog: judul dan tanggal saja */
+  [data-page=home] .post-card{padding:14px 16px}
+  [data-page=home] .post-card p,[data-page=home] .post-card .tags,[data-page=home] .post-card .card-link{display:none}
+  [data-page=home] .post-card h3{margin:8px 0 0;font-size:.86rem;line-height:1.45}
+
+  /* FAQ: tampilkan 5 pertanyaan teratas */
+  [data-page=home] .faq .faq-item:nth-child(n+6){display:none}
+  [data-page=home] .faq-item summary{padding-block:14px}
+
+  [data-page=home] .cta-band{padding-block:44px}
+}

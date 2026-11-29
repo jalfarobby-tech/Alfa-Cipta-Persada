@@ -155,7 +155,7 @@
     const i = site.home.blogIntro;
     return `<section class="section"><div class="container">
   ${sectionHead(i.eyebrow, i.title, i.text, button(UI.allArticles, 'blog/', { ghost: true, ico: 'arrow' }))}
-  <div class="grid grid--3">${sortedPosts(blog).slice(0, 3).map(postCard).join('')}</div>
+  <div class="grid grid--3 post-list">${sortedPosts(blog).slice(0, 3).map(postCard).join('')}</div>
 </div></section>`;
   };
 
@@ -271,12 +271,12 @@
 
 <section class="section section--alt"><div class="container">
   ${sectionHead(UI.servicesEyebrow, site.home.servicesIntro.title, site.home.servicesIntro.text, button(UI.allServices, 'services.html', { ghost: true, ico: 'arrow' }))}
-  <div class="grid grid--3">${services.services.map(serviceCard).join('')}</div>
+  <div class="grid grid--3 svc-list">${services.services.map(serviceCard).join('')}</div>
 </div></section>
 
 <section class="section"><div class="container">
   ${sectionHead(UI.portfolioEyebrow, site.home.portfolioIntro.title, site.home.portfolioIntro.text, button(UI.viewPortfolio, 'portfolio.html', { ghost: true, ico: 'arrow' }))}
-  <div class="grid grid--3">${featured.map((p, i) => projectCard(p, projects.categories, i)).join('')}</div>
+  <div class="grid grid--3 pf-grid">${featured.map((p, i) => projectCard(p, projects.categories, i)).join('')}</div>
 </div></section>
 ${site.home.flow ? flowSection(site.home.flow) : ''}
 ${stackSection(stack, site.home.stackIntro, true)}

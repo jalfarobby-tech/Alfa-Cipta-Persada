@@ -684,10 +684,11 @@ ${ctaBand(site)}`;
     if (!art || !fly) return;
     const form = fly.querySelector('.fly-form'), logoEl = art.querySelector('.art-logo');
     const mq = window.matchMedia('(min-width:861px)'), calm = window.matchMedia('(prefers-reduced-motion:reduce)');
-    const W = 360, END = 360;
+    const W = 360, END = 300, KEY = 'acp-hero-card';
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const ease = (t) => t * t * (3 - 2 * t);
-    let flying = false, ticking = false, box = null, on = null;
+    let flying = false, ticking = false, box = null, on = null, done = false;
+    try { done = sessionStorage.getItem(KEY) === '1'; } catch (e) { /* abaikan */ }
     const place = () => {
       const r = art.getBoundingClientRect();
       box = { x: r.left, y: r.top + window.scrollY, w: r.width, h: r.height };
@@ -699,11 +700,12 @@ ${ctaBand(site)}`;
       if (!flying || !box) return;
       const lock = fly.matches(':focus-within');
       const y = lock ? 0 : window.scrollY, H = form.offsetHeight || 330;
-      const p = lock ? 1 : clamp((y - 20) / 340);
+      const p = lock ? 1 : clamp((y - 20) / 260);
       const open = ease(clamp(p / 0.5));
       const g = ease(clamp((p - 0.2) / 0.8));
-      const gone = lock ? 0 : ease(clamp((y - END) / 280));
+      const gone = lock ? 0 : ease(clamp((y - END) / 200));
       const ys = lock ? 0 : y;
+      if (gone >= 1) { done = true; try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* abaikan */ } sync(); return; }
       logoEl.style.setProperty('--o', open.toFixed(3));
       art.style.setProperty('--o', open.toFixed(3));
       logoEl.style.opacity = (1 - open).toFixed(3);
@@ -714,12 +716,13 @@ ${ctaBand(site)}`;
       fly.style.opacity = (clamp(g * 3) * (1 - gone)).toFixed(3);
       fly.style.transform = `translate3d(${(cx - W / 2).toFixed(1)}px,${(cy - H / 2 - up).toFixed(1)}px,0) scale(${(0.34 + 0.66 * g).toFixed(3)})`;
       form.style.opacity = clamp((g - 0.5) * 2.2).toFixed(3);
+      if (gone >= 1) { done = true; sync(); return; }
       const live = g > 0.55 && gone < 0.9;
       if (live !== on) { on = live; fly.classList.toggle('is-form', live); form.querySelectorAll('input,button').forEach((x) => { x.tabIndex = live ? 0 : -1; }); }
     };
     const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     const sync = () => {
-      const want = mq.matches && !calm.matches;
+      const want = mq.matches && !calm.matches && !done;
       if (want && !flying) {
         place(); logoEl.classList.add('is-fly'); document.body.appendChild(logoEl);
         flying = true; document.body.appendChild(fly); fly.classList.add('is-fly'); on = null; update();

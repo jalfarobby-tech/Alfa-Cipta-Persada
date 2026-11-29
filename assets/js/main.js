@@ -229,6 +229,30 @@
   }
 
   /* ---------- Halaman: Home ---------- */
+  const FLOW_ART = {
+    build: `<svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect class="d" pathLength="1" style="--i:0" x="22" y="20" width="156" height="104" rx="8"/><path class="d" pathLength="1" style="--i:1" d="M22 42h156"/>
+      <path class="d" pathLength="1" style="--i:2" d="M38 62h58M38 78h98M38 94h74"/>
+      <rect class="d" pathLength="1" style="--i:3" x="146" y="50" width="62" height="88" rx="9" fill="#0B0B0D"/><path class="d" pathLength="1" style="--i:4" d="M160 70h34M160 84h34M160 98h20"/>
+      <circle class="d" pathLength="1" style="--i:2" cx="36" cy="31" r="2"/><circle class="d" pathLength="1" style="--i:2" cx="45" cy="31" r="2"/></svg>`,
+    automate: `<svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect class="d" pathLength="1" style="--i:0" x="14" y="52" width="50" height="46" rx="9"/><path class="d" pathLength="1" style="--i:1" d="M27 68h24M27 76h24M27 84h14"/>
+      <rect class="d" pathLength="1" style="--i:1" x="95" y="52" width="50" height="46" rx="9"/><circle class="d" pathLength="1" style="--i:2" cx="120" cy="75" r="8"/><path class="d" pathLength="1" style="--i:2" d="M120 61v6M120 83v6M106 75h6M128 75h6"/>
+      <rect class="d" pathLength="1" style="--i:2" x="176" y="52" width="50" height="46" rx="9"/><path class="d" pathLength="1" style="--i:4" d="m190 76 7 7 14-16"/>
+      <path class="d" pathLength="1" style="--i:3" d="M66 75h27M147 75h27" stroke-dasharray="1"/><circle class="dot" cx="68" cy="75" r="3" fill="currentColor" stroke="none"/></svg>`,
+    grow: `<svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="d" pathLength="1" style="--i:0" d="M22 128h196"/>
+      <rect class="b" style="--i:1" x="36" y="100" width="22" height="28" rx="3" fill="currentColor" fill-opacity=".18"/><rect class="b" style="--i:2" x="72" y="86" width="22" height="42" rx="3" fill="currentColor" fill-opacity=".18"/>
+      <rect class="b" style="--i:3" x="108" y="70" width="22" height="58" rx="3" fill="currentColor" fill-opacity=".18"/><rect class="b" style="--i:4" x="144" y="52" width="22" height="76" rx="3" fill="currentColor" fill-opacity=".18"/>
+      <rect class="b" style="--i:5" x="180" y="32" width="22" height="96" rx="3" fill="currentColor" fill-opacity=".28"/>
+      <path class="d" pathLength="1" style="--i:6" d="M30 88 76 72l36-16 36-18 40-16"/><path class="d" pathLength="1" style="--i:8" d="m196 18 10 4-4 10"/></svg>`
+  };
+
+  const flowSection = (f) => `<section class="section section--alt flow"><div class="container">
+  ${sectionHead(f.eyebrow, f.title, f.text)}
+  <div class="grid grid--3">${f.items.map((it, i) => `<article class="flow-card reveal" style="--d:${(i * 0.1).toFixed(1)}s"><div class="flow-art">${FLOW_ART[it.id] || ''}</div><span class="eyebrow">${esc(it.label)}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></article>`).join('')}</div>
+</div></section>`;
+
   function renderHome({ site, services, projects, stack, faq, blog }) {
     const h = site.home.hero;
     const featured = projects.projects.filter((p) => p.featured).slice(0, 3);
@@ -254,6 +278,7 @@
   ${sectionHead(UI.portfolioEyebrow, site.home.portfolioIntro.title, site.home.portfolioIntro.text, button(UI.viewPortfolio, 'portfolio.html', { ghost: true, ico: 'arrow' }))}
   <div class="grid grid--3">${featured.map((p, i) => projectCard(p, projects.categories, i)).join('')}</div>
 </div></section>
+${site.home.flow ? flowSection(site.home.flow) : ''}
 ${stackSection(stack, site.home.stackIntro, true)}
 ${blogSection(site, blog)}
 ${faqSection({ faq })}

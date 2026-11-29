@@ -122,6 +122,31 @@
       "eyebrow": "Blog",
       "title": "Artikel Terbaru",
       "text": "Catatan praktis seputar website, sistem, dan SEO (Search Engine Optimization) untuk pemilik bisnis."
+    },
+    "flow": {
+      "eyebrow": "Cara Kami Bekerja",
+      "title": "Dari kebutuhan sampai hasil",
+      "text": "Setiap proyek kami jalankan dalam tiga tahap yang jelas, supaya Anda tahu apa yang dikerjakan dan untuk apa.",
+      "items": [
+        {
+          "id": "build",
+          "label": "Build",
+          "title": "Membangun",
+          "text": "Website, aplikasi, atau sistem yang dirancang sesuai kebutuhan dan alur kerja usaha Anda."
+        },
+        {
+          "id": "automate",
+          "label": "Automate",
+          "title": "Merapikan alur kerja",
+          "text": "Pekerjaan berulang seperti rekap, pengingat, dan laporan dibuat berjalan otomatis."
+        },
+        {
+          "id": "grow",
+          "label": "Grow",
+          "title": "Mendukung pertumbuhan",
+          "text": "Data yang jelas dan proses yang rapi membantu usaha berkembang dengan lebih terukur."
+        }
+      ]
     }
   },
   "about": {

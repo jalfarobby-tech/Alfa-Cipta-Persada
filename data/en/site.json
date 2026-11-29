@@ -77,6 +77,31 @@
       "eyebrow": "Blog",
       "title": "Latest Articles",
       "text": "Practical notes on websites, systems, and SEO (Search Engine Optimization) for business owners."
+    },
+    "flow": {
+      "eyebrow": "How We Work",
+      "title": "From need to result",
+      "text": "We run every project in three clear stages, so you know what is being done and why.",
+      "items": [
+        {
+          "id": "build",
+          "label": "Build",
+          "title": "Building",
+          "text": "A website, application, or system designed around your needs and the way your business works."
+        },
+        {
+          "id": "automate",
+          "label": "Automate",
+          "title": "Streamlining workflows",
+          "text": "Repetitive work such as recaps, reminders, and reports is set up to run automatically."
+        },
+        {
+          "id": "grow",
+          "label": "Grow",
+          "title": "Supporting growth",
+          "text": "Clear data and tidy processes help the business grow in a more measurable way."
+        }
+      ]
     }
   },
   "about": {

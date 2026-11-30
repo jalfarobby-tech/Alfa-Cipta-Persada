@@ -234,7 +234,7 @@
       <rect class="d" pathLength="1" style="--i:0" x="22" y="20" width="156" height="104" rx="8"/><path class="d" pathLength="1" style="--i:1" d="M22 42h156"/>
       <path class="d" pathLength="1" style="--i:2" d="M38 62h58M38 78h98M38 94h74"/>
       <rect class="d" pathLength="1" style="--i:3" x="146" y="50" width="62" height="88" rx="9" fill="#0B0B0D"/><path class="d" pathLength="1" style="--i:4" d="M160 70h34M160 84h34M160 98h20"/>
-      <circle class="d" pathLength="1" style="--i:2" cx="36" cy="31" r="2"/><circle class="d" pathLength="1" style="--i:2" cx="45" cy="31" r="2"/></svg>`,
+      <circle class="d" pathLength="1" style="--i:2" cx="36" cy="31" r="2"/><circle class="d" pathLength="1" style="--i:2" cx="45" cy="31" r="2"/><rect class="caret" x="117" y="88" width="1.6" height="11" rx=".8" fill="currentColor" stroke="none"/></svg>`,
     automate: `<svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect class="d" pathLength="1" style="--i:0" x="14" y="52" width="50" height="46" rx="9"/><path class="d" pathLength="1" style="--i:1" d="M27 68h24M27 76h24M27 84h14"/>
       <rect class="d" pathLength="1" style="--i:1" x="95" y="52" width="50" height="46" rx="9"/><circle class="d" pathLength="1" style="--i:2" cx="120" cy="75" r="8"/><path class="d" pathLength="1" style="--i:2" d="M120 61v6M120 83v6M106 75h6M128 75h6"/>
@@ -244,13 +244,13 @@
       <path class="d" pathLength="1" style="--i:0" d="M22 128h196"/>
       <rect class="b" style="--i:1" x="36" y="100" width="22" height="28" rx="3" fill="currentColor" fill-opacity=".18"/><rect class="b" style="--i:2" x="72" y="86" width="22" height="42" rx="3" fill="currentColor" fill-opacity=".18"/>
       <rect class="b" style="--i:3" x="108" y="70" width="22" height="58" rx="3" fill="currentColor" fill-opacity=".18"/><rect class="b" style="--i:4" x="144" y="52" width="22" height="76" rx="3" fill="currentColor" fill-opacity=".18"/>
-      <rect class="b" style="--i:5" x="180" y="32" width="22" height="96" rx="3" fill="currentColor" fill-opacity=".28"/>
+      <rect class="b hot" style="--i:5" x="180" y="32" width="22" height="96" rx="3" fill="currentColor" fill-opacity=".28"/>
       <path class="d" pathLength="1" style="--i:6" d="M30 88 76 72l36-16 36-18 40-16"/><path class="d" pathLength="1" style="--i:8" d="m196 18 10 4-4 10"/></svg>`
   };
 
   const flowSection = (f) => `<section class="section section--alt flow"><div class="container">
   ${sectionHead(f.eyebrow, f.title, f.text)}
-  <div class="grid grid--3">${f.items.map((it, i) => `<article class="flow-card reveal" style="--d:${(i * 0.18).toFixed(2)}s"><span class="flow-no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div class="flow-art">${FLOW_ART[it.id] || ''}</div><span class="eyebrow">${esc(it.label)}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></article>`).join('')}</div>
+  <div class="grid grid--3"><i class="flow-rail" aria-hidden="true"></i>${f.items.map((it, i) => `<article class="flow-card reveal" style="--d:${(i * 0.18).toFixed(2)}s"><span class="flow-no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div class="flow-art">${FLOW_ART[it.id] || ''}</div><span class="eyebrow">${esc(it.label)}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></article>`).join('')}</div>
 </div></section>`;
 
   function renderHome({ site, services, projects, stack, faq, blog }) {
@@ -699,6 +699,33 @@ ${ctaBand(site)}`;
 
 
   /* Kartu formulir: logo hero terbuka, kartu tumbuh dari kecil ke besar, lalu memudar saat hero ditinggalkan (desktop) */
+  /* Cara kami bekerja: garis penuntun terisi mengikuti gulir, tiap tahap menyala saat tercapai */
+  function setupFlow() {
+    const sec = $('.flow');
+    if (!sec) return;
+    const grid = $('.grid', sec);
+    const cards = [...sec.querySelectorAll('.flow-card')];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) { cards.forEach((c) => c.classList.add('is-on')); grid.style.setProperty('--p', 1); return; }
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const r = grid.getBoundingClientRect();
+      const wide = window.innerWidth > 860;
+      const p = Math.max(0, Math.min(1, wide ? (vh * 0.82 - r.top) / (vh * 0.4) : (vh * 0.78 - r.top) / r.height));
+      grid.style.setProperty('--p', p.toFixed(4));
+      cards.forEach((c, i) => {
+        const need = wide ? i / cards.length + 0.04 : (c.offsetTop + 24) / r.height;
+        if (p >= Math.min(need, 0.97)) c.classList.add('is-on');
+      });
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    update();
+  }
+
   function setupHeroCard(site) {
     const art = $('#hero-art'), fly = $('#fly');
     document.querySelectorAll('form.fly').forEach((f) => f.addEventListener('submit', (e) => {
@@ -849,6 +876,7 @@ ${ctaBand(site)}`;
       setupPortfolioFilter();
       setupContactForm(site);
       setupHeroCard(site);
+      setupFlow();
       injectSEO(site, data);
       setupReveal();
       setupMotion();

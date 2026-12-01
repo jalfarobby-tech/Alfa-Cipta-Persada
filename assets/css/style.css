@@ -940,7 +940,8 @@ h1,h2,h3,h4{color:#fff}
   .stage .copy .tagline{font-size:.7rem;letter-spacing:.18em}
   .stage .copy .desc{font-size:.88rem;line-height:1.6;margin-top:10px}
   .stage .copy .btn-row{margin-top:16px;gap:10px}
-  .stage .hint{display:none}
-  .stage .cap{bottom:15vh}
+  .stage .hint{bottom:84px}
+  .stage .copy{bottom:124px}
+  .stage .cap{bottom:150px}
 }
 @media (prefers-reduced-motion:reduce){.stage .hint i{animation:none}}

@@ -909,3 +909,38 @@ h1,h2,h3,h4{color:#fff}
   .flow-card::before,.flow-card+.flow-card::before{transition:background .5s,box-shadow .6s,border-color .5s}
 }
 @media (prefers-reduced-motion:reduce){.flow-rail{transform:none}}
+
+
+/* Beranda: hero logo butiran yang terurai menjadi tumpukan karya */
+.stage{position:relative;height:400vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .copy{position:absolute;left:0;right:0;bottom:max(10vh,24px);text-align:center;padding:0 20px;will-change:opacity,transform}
+.stage .copy .eyebrow{display:block;margin-bottom:14px}
+.stage .copy h1{font-weight:300;font-size:clamp(1.55rem,4.2vw,3rem);letter-spacing:.2em;text-transform:uppercase;line-height:1.2;margin:0}
+.stage .copy .tagline{margin:12px 0 0;color:var(--silver);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem}
+.stage .copy .desc{margin:14px auto 0;max-width:52ch;font-size:.95rem;line-height:1.7;color:#a9acb2}
+.stage .copy .btn-row{justify-content:center;margin-top:22px}
+.stage .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gray);white-space:nowrap}
+.stage .hint i{width:1px;height:24px;background:linear-gradient(var(--silver),transparent);animation:stg-drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes stg-drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.stage .deck{position:absolute;inset:0;pointer-events:none}
+.stage .card{position:absolute;left:50%;top:50%;width:min(560px,62vw);aspect-ratio:16/10;margin:calc(min(560px,62vw)*-.31) 0 0 calc(min(560px,62vw)*-.5);padding:0;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:#0c0c0f!important;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.9)!important;display:flex;flex-direction:column;opacity:0;will-change:transform,opacity}
+.stage .card .bar{height:26px;flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.1);background:#101014}
+.stage .card .bar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+.stage .card .bar span{margin-left:8px;font-size:.62rem;letter-spacing:.08em;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage .card img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top;display:block}
+.stage .cap{position:absolute;left:0;right:0;bottom:9vh;text-align:center;padding:0 20px;opacity:0;pointer-events:none}
+.stage .cap .t{font-size:clamp(1rem,2.4vw,1.5rem);font-weight:300;letter-spacing:.2em;text-transform:uppercase}
+.stage .cap .n{margin-top:10px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+@media (max-width:640px){
+  .stage{height:340vh}
+  .stage .card{width:72vw;margin:calc(72vw*-.31) 0 0 -36vw}
+  .stage .copy h1{letter-spacing:.14em}
+  .stage .copy .tagline{font-size:.7rem;letter-spacing:.18em}
+  .stage .copy .desc{font-size:.88rem;line-height:1.6;margin-top:10px}
+  .stage .copy .btn-row{margin-top:16px;gap:10px}
+  .stage .hint{bottom:84px}
+  .stage .cap{bottom:15vh}
+}
+@media (prefers-reduced-motion:reduce){.stage .hint i{animation:none}}

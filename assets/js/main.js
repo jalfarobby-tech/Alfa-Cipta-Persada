@@ -257,16 +257,18 @@
     const h = site.home.hero;
     const featured = projects.projects.filter((p) => p.featured).slice(0, 3);
     return `
-<section class="hero"><span class="diag diag--tr" aria-hidden="true"></span><div class="container hero-inner">
-  <div class="fade-in">
+<section class="stage" id="stage" aria-label="${esc(site.brand.wordmark.join(' '))}"><div class="pin">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="deck" aria-hidden="true">${['icabeee-website', 'kompak', 'icabeee-dashboard', 'jastip-manager'].map((id) => projects.projects.find((x) => x.id === id)).filter((x) => x && x.image).map((x) => `<figure class="card"><div class="bar"><i></i><i></i><i></i><span>${esc(x.title)}</span></div><img src="${esc(url(x.image))}" alt="" decoding="async"></figure>`).join('')}</div>
+  <div class="copy" id="copy">
     <span class="eyebrow">${esc(h.eyebrow)}</span>
-    <h1 class="title-line">${site.brand.wordmark.map((w) => `<span>${esc(w)}</span>`).join('')}</h1>
+    <h1>${esc(site.brand.wordmark.join(' '))}</h1>
     <p class="tagline">${esc(site.brand.tagline)}</p>
     <p class="desc">${esc(h.desc)}</p>
     <div class="btn-row">${button(h.ctaPrimary.label, h.ctaPrimary.href)}${button(h.ctaSecondary.label, waLink(site, site.contact.waGreeting), { ghost: true, ext: true, ico: 'message' })}</div>
   </div>
-  <div class="vline" aria-hidden="true"></div>
-  <div class="hero-art fade-in" id="hero-art"><span class="orbit" aria-hidden="true"></span><div class="art-logo" aria-hidden="true">${logoAG()}</div>${flyForm('fly', true, services)}</div>
+  <div class="cap" id="cap" aria-hidden="true"><div class="t">${esc(UI.stageTitle)}</div><div class="n">${esc(UI.stageSub)}</div></div>
+  <div class="hint" id="hint" aria-hidden="true"><i></i>${esc(UI.scrollHint)}</div>
 </div></section>
 
 <section class="section section--alt"><div class="container">
@@ -726,6 +728,88 @@ ${ctaBand(site)}`;
     update();
   }
 
+  /* Hero: logo dari butiran persegi terurai saat gulir, lalu tumpukan karya muncul */
+  function setupStage() {
+    const stage = $('#stage'), cv = $('#cv');
+    if (!stage || !cv) return;
+    const ctx = cv.getContext('2d'), cards = [...stage.querySelectorAll('.card')];
+    const copy = $('#copy'), cap = $('#cap'), hint = $('#hint');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const out = (t) => 1 - Math.pow(1 - t, 3);
+    const CH1 = [[24, 8.75], [46, 32.95], [38.6, 32.95], [24, 16.89], [9.4, 32.95], [2, 32.95]];
+    const CH2 = [[24, 21.79], [39.87, 39.25], [32.47, 39.25], [24, 29.93], [15.53, 39.25], [8.13, 39.25]];
+    const inPoly = (x, y, q) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { const a = q[i], b = q[j]; if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+    let W = 0, H = 0, P = [], target = 0, cur = 0, seed = 7, lastW = 0, lastH = 0, visible = true, raf = 0;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const t0 = performance.now();
+
+    function build() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = stage.clientWidth; H = window.innerHeight; lastW = W; lastH = H;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed = 7; P = [];
+      const mob = W < 700, hdr = 70, bot = mob ? 74 : 24;
+      const ch = copy.offsetHeight, top = hdr + 14, bottom = H - ch - Math.max(H * 0.1, bot) - 22;
+      const avail = Math.max(120, bottom - top);
+      const size = Math.min(W * (mob ? 0.5 : 0.36), avail / 0.72, 420);
+      const cell = Math.max(mob ? 4 : 5, Math.round(size / 46));
+      const sc = size / 44, ox = W / 2 - 24 * sc, cy = (top + avail / 2), oy = cy - 24 * sc;
+      const step = cell / sc;
+      for (let gy = 8; gy <= 40; gy += step) for (let gx = 1.5; gx <= 46.5; gx += step) {
+        const a = inPoly(gx, gy, CH1), b = !a && inPoly(gx, gy, CH2);
+        if (!a && !b) continue;
+        const hx = ox + gx * sc, hy = oy + gy * sc, big = rnd() < 0.16;
+        P.push({ hx, hy, s: cell * 0.86, sx: rnd() * W, sy: rnd() * H * 1.05, ss: big ? cell * (2.2 + rnd() * 5.5) : cell * (0.7 + rnd() * 1.4),
+          al: big ? 0.1 + rnd() * 0.14 : 0.35 + rnd() * 0.4, d: clamp(Math.hypot(hx - W / 2, hy - cy) / (size * 0.8)) * 0.45 + rnd() * 0.25,
+          c: a ? [236, 238, 242] : [138, 141, 147], ph: rnd() * 6.28, sp: 0.4 + rnd() * 0.6 });
+      }
+    }
+    const fan = [[-17, -6.5], [-6, -2.2], [6, 2.2], [17, 6.5]];
+    function draw(now) {
+      const tt = (now - t0) / 1000, p = cur;
+      ctx.clearRect(0, 0, W, H);
+      const q = clamp((p - 0.2) / 0.36), r = clamp((p - 0.5) / 0.34);
+      for (let i = 0; i < P.length; i++) {
+        const o = P[i], u = ease(clamp((q - o.d * 0.6) / (1 - o.d * 0.6)));
+        let x = o.hx + (o.sx - o.hx) * u, y = o.hy + (o.sy - o.hy) * u;
+        const dr = u * (1 - r) * 10; x += Math.sin(tt * o.sp + o.ph) * dr; y += Math.cos(tt * o.sp * 0.8 + o.ph) * dr;
+        const s = o.s + (o.ss - o.s) * u, tw = Math.sin(tt * 1.6 + o.ph) * 0.5 + 0.5;
+        const a = (o.al * u + (1 - u) * (0.9 - tw * 0.18)) * (1 - r * 0.82);
+        ctx.fillStyle = `rgba(${o.c[0]},${o.c[1]},${o.c[2]},${a.toFixed(3)})`;
+        ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      }
+      const k = clamp(p / 0.2);
+      copy.style.opacity = 1 - ease(k); copy.style.transform = `translateY(${-k * 24}px)`; copy.style.pointerEvents = k > 0.15 ? 'none' : '';
+      hint.style.opacity = 1 - clamp(p / 0.08);
+      const m = W < 700;
+      cards.forEach((card, c) => {
+        const e = out(clamp((p - (0.46 + c * 0.07)) / 0.24)), f = ease(clamp((p - 0.74) / 0.2)), k2 = c - (cards.length - 1) / 2;
+        const tx = m ? k2 * 9 * f : fan[c][0] * f * W / 100;
+        const ty = (1 - e) * H * 0.95 + (m ? (-k2 * 16 - H * 0.07) * f : 0) - c * 3 * (1 - f);
+        const rot = (m ? k2 * 3.2 : fan[c][1]) * f + (1 - e) * (c % 2 ? 4 : -4);
+        card.style.transform = `translate3d(${tx}px,${ty}px,0) rotate(${rot}deg) scale(${0.86 + 0.14 * e})`;
+        card.style.opacity = clamp(e * 1.4); card.style.zIndex = c + 1;
+      });
+      const ca = ease(clamp((p - 0.8) / 0.14)); cap.style.opacity = ca; cap.style.transform = `translateY(${(1 - ca) * 16}px)`;
+    }
+    function loop(now) {
+      raf = 0;
+      if (!visible) return;
+      const d = target - cur; cur += still ? d : d * 0.085;
+      draw(now);
+      if (Math.abs(target - cur) > 0.0004 || !still) raf = requestAnimationFrame(loop);
+    }
+    const kick = () => { if (!raf && visible) raf = requestAnimationFrame(loop); };
+    const onScroll = () => { const r = stage.getBoundingClientRect(); target = clamp(-r.top / Math.max(1, stage.offsetHeight - window.innerHeight)); kick(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => { if (stage.clientWidth !== lastW || Math.abs(window.innerHeight - lastH) > 140) { build(); } onScroll(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) kick(); }, { rootMargin: '120px' }).observe(stage);
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { build(); onScroll(); });
+    build(); onScroll(); cur = target; kick();
+  }
+
   function setupHeroCard(site) {
     const art = $('#hero-art'), fly = $('#fly');
     document.querySelectorAll('form.fly').forEach((f) => f.addEventListener('submit', (e) => {
@@ -876,6 +960,7 @@ ${ctaBand(site)}`;
       setupPortfolioFilter();
       setupContactForm(site);
       setupHeroCard(site);
+      setupStage();
       setupFlow();
       injectSEO(site, data);
       setupReveal();

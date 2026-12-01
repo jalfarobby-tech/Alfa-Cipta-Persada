@@ -912,7 +912,7 @@ h1,h2,h3,h4{color:#fff}
 
 
 /* Beranda: hero logo butiran yang terurai menjadi tumpukan karya */
-.stage{position:relative;height:400vh}
+.stage{position:relative;height:400vh;margin-top:calc(var(--header-h) * -1)}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .stage #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage .copy{position:absolute;left:0;right:0;bottom:max(10vh,24px);text-align:center;padding:0 20px;will-change:opacity,transform}
@@ -940,7 +940,7 @@ h1,h2,h3,h4{color:#fff}
   .stage .copy .tagline{font-size:.7rem;letter-spacing:.18em}
   .stage .copy .desc{font-size:.88rem;line-height:1.6;margin-top:10px}
   .stage .copy .btn-row{margin-top:16px;gap:10px}
-  .stage .hint{bottom:84px}
+  .stage .hint{display:none}
   .stage .cap{bottom:15vh}
 }
 @media (prefers-reduced-motion:reduce){.stage .hint i{animation:none}}

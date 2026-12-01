@@ -381,7 +381,10 @@
       "blog": "Blog"
     },
     "cardTitle": "Ceritakan kebutuhan Anda",
-    "cardSub": "Ceritakan secara singkat, kami bantu memetakan solusinya."
+    "cardSub": "Ceritakan secara singkat, kami bantu memetakan solusinya.",
+    "stageTitle": "Dari ide menjadi karya",
+    "stageSub": "Beberapa proyek yang sudah berjalan",
+    "scrollHint": "Gulir untuk melanjutkan"
   },
   "blogPage": {
     "hero": {

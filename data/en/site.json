@@ -281,7 +281,10 @@
       "blog": "Blog"
     },
     "cardTitle": "Tell us what you need",
-    "cardSub": "Tell us briefly, we will help map out the solution."
+    "cardSub": "Tell us briefly, we will help map out the solution.",
+    "stageTitle": "From idea to finished work",
+    "stageSub": "A few projects already running",
+    "scrollHint": "Scroll to continue"
   },
   "seo": {
     "pages": {

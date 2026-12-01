@@ -744,6 +744,7 @@ ${ctaBand(site)}`;
     let W = 0, H = 0, P = [], target = 0, cur = 0, seed = 7, lastW = 0, lastH = 0, visible = true, raf = 0;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     const t0 = performance.now();
+    const INTRO = still ? 0 : 2000; let it0 = null;
 
     function build() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -771,8 +772,11 @@ ${ctaBand(site)}`;
       const tt = (now - t0) / 1000, p = cur;
       ctx.clearRect(0, 0, W, H);
       const q = clamp((p - 0.2) / 0.36), r = clamp((p - 0.5) / 0.34);
+      if (it0 === null) it0 = now;
+      const it = INTRO ? clamp((now - it0) / INTRO) : 1;
       for (let i = 0; i < P.length; i++) {
-        const o = P[i], u = ease(clamp((q - o.d * 0.6) / (1 - o.d * 0.6)));
+        const o = P[i], us = ease(clamp((q - o.d * 0.6) / (1 - o.d * 0.6)));
+        const iu = ease(clamp((it - o.d * 0.5) / (1 - o.d * 0.5))), u = Math.max(us, 1 - iu);
         let x = o.hx + (o.sx - o.hx) * u, y = o.hy + (o.sy - o.hy) * u;
         const dr = u * (1 - r) * 10; x += Math.sin(tt * o.sp + o.ph) * dr; y += Math.cos(tt * o.sp * 0.8 + o.ph) * dr;
         const s = o.s + (o.ss - o.s) * u, tw = Math.sin(tt * 1.6 + o.ph) * 0.5 + 0.5;

@@ -265,7 +265,7 @@
     <h1>${esc(site.brand.wordmark.join(' '))}</h1>
     <p class="tagline">${esc(site.brand.tagline)}</p>
     <p class="desc">${esc(h.desc)}</p>
-    <div class="btn-row">${button(h.ctaPrimary.label, h.ctaPrimary.href)}${button(h.ctaSecondary.label, waLink(site, site.contact.waGreeting), { ghost: true, ext: true, ico: 'message' })}</div>
+    <div class="btn-row">${button(h.ctaPrimary.label, h.ctaPrimary.href)}</div>
   </div>
   <div class="cap" id="cap" aria-hidden="true"><div class="t">${esc(UI.stageTitle)}</div><div class="n">${esc(UI.stageSub)}</div></div>
   <div class="hint" id="hint" aria-hidden="true"><i></i>${esc(UI.scrollHint)}</div>

@@ -945,3 +945,16 @@ h1,h2,h3,h4{color:#fff}
   .stage .cap{bottom:150px}
 }
 @media (prefers-reduced-motion:reduce){.stage .hint i{animation:none}}
+
+/* Pembuka: logo tersusun dari butiran, lalu teks muncul bergantian */
+@media (prefers-reduced-motion:no-preference){
+  .stage .copy>*{animation:stg-in .9s var(--ease,cubic-bezier(.22,.61,.36,1)) backwards}
+  .stage .copy>.eyebrow{animation-delay:1.1s}
+  .stage .copy>h1{animation-delay:1.25s}
+  .stage .copy>.tagline{animation-delay:1.45s}
+  .stage .copy>.desc{animation-delay:1.6s}
+  .stage .copy>.btn-row{animation-delay:1.8s}
+  .stage .hint{animation:stg-fade 1s ease 2.4s backwards}
+}
+@keyframes stg-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes stg-fade{from{opacity:0}}

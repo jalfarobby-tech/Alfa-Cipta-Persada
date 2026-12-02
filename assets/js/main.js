@@ -421,6 +421,11 @@ ${pageHero(cp.hero.eyebrow, cp.hero.title, cp.hero.text)}
     </ul>
     ${social ? `<div class="social">${social}</div>` : ''}
   </aside>
+</div></section>
+
+<section class="section"><div class="container">
+  <h2 class="steps3-title reveal">${esc(cp.steps.title)}</h2>
+  <ol class="steps3">${cp.steps.items.map((it, i) => `<li class="reveal" style="--d:${i * 0.08}s"><span class="no">${String(i + 1).padStart(2, '0')}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('')}</ol>
 </div></section>`;
   }
 
@@ -919,6 +924,12 @@ ${ctaBand(site)}`;
       let queued = false;
       const paint = () => {
         queued = false;
+        const prose = document.body.dataset.page === 'article' ? $('.prose') : null;
+        if (prose) {
+          const r = prose.getBoundingClientRect();
+          bar.style.transform = `scaleX(${Math.max(0, Math.min(1, (window.innerHeight * 0.3 - r.top) / Math.max(1, r.height)))})`;
+          return;
+        }
         const max = document.documentElement.scrollHeight - window.innerHeight;
         bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
       };

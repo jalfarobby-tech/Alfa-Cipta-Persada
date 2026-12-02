@@ -240,6 +240,23 @@
     "info": {
       "title": "Informasi Kontak",
       "response": "Biasanya dibalas dalam 1x24 jam"
+    },
+    "steps": {
+      "title": "Cara bekerja sama",
+      "items": [
+        {
+          "title": "Kirim kebutuhan",
+          "text": "Ceritakan tujuan dan kebutuhan Anda lewat formulir atau WhatsApp. Singkat saja sudah cukup."
+        },
+        {
+          "title": "Kami pelajari dan balas",
+          "text": "Kami membalas dengan pertanyaan lanjutan, gambaran solusi, dan estimasi tertulis."
+        },
+        {
+          "title": "Mulai bekerja",
+          "text": "Setelah lingkup dan estimasi disepakati bersama, pengerjaan dimulai bertahap dengan kabar perkembangan."
+        }
+      ]
     }
   },
   "notFound": {

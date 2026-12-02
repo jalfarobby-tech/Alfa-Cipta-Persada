@@ -995,3 +995,29 @@ h1,h2,h3,h4{color:#fff}
   [data-page=portfolio] .filters .chip{padding:6px 0 9px}
   [data-page=portfolio] .filters .chip[aria-pressed=true]::after{bottom:0}
 }
+
+/* Layanan di HP: ringkas, tetap mudah dipindai */
+@media (max-width:640px){
+  [data-page=services]{--section-y:44px}
+  [data-page=services] .page-hero{padding-block:40px 18px}
+  [data-page=services] .page-hero p{margin-top:14px}
+  [data-page=services] .page-hero::after{height:60px}
+  [data-page=services] .service-detail{padding:26px 0 24px}
+  [data-page=services] .service-detail::before{padding-bottom:8px}
+  [data-page=services] .service-detail h2{font-size:1.08rem;margin-bottom:8px}
+  [data-page=services] .service-detail .lead{font-size:.92rem;line-height:1.65}
+  [data-page=services] .service-detail .checklist{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
+  [data-page=services] .service-detail .checklist li{font-size:.8rem;gap:0;color:var(--gray);align-items:center}
+  [data-page=services] .service-detail .checklist li::before{content:"";width:3px;height:3px;background:var(--silver);margin-right:8px;flex:none;opacity:.7}
+  [data-page=services] .service-detail .checklist svg{display:none}
+  [data-page=services] .service-detail .card-foot{padding-top:16px}
+  [data-page=services] .service-detail .card-foot .btn{padding:10px 18px;font-size:.66rem}
+  [data-page=services] .process{display:block;gap:0;margin-left:4px;border-left:1px solid var(--line-strong)}
+  [data-page=services] .process li{padding:0 0 22px 22px;border-top:0}
+  [data-page=services] .process li:last-child{padding-bottom:0}
+  [data-page=services] .process li::before{top:6px;left:-4px}
+  [data-page=services] .process .step-no{display:inline;font-size:.9rem;margin-right:10px}
+  [data-page=services] .process h3{display:inline;margin:0;font-size:.82rem}
+  [data-page=services] .process p{margin-top:6px;font-size:.84rem;line-height:1.6}
+  [data-page=services] .section-head,[data-page=services] .sec-head{margin-bottom:26px}
+}

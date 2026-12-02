@@ -195,6 +195,23 @@
     "info": {
       "title": "Contact Information",
       "response": "Usually replied to within 24 hours"
+    },
+    "steps": {
+      "title": "How we work together",
+      "items": [
+        {
+          "title": "Send your need",
+          "text": "Tell us your goal and what you need through the form or WhatsApp. A short note is enough."
+        },
+        {
+          "title": "We study it and reply",
+          "text": "We reply with follow-up questions, an outline of the solution, and a written estimate."
+        },
+        {
+          "title": "Work begins",
+          "text": "Once scope and estimate are agreed together, work starts in stages with regular progress updates."
+        }
+      ]
     }
   },
   "blogPage": {

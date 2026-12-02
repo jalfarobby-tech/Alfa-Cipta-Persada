@@ -1064,3 +1064,21 @@ h1,h2,h3,h4{color:#fff}
   [data-page=blog] .post-list h3{grid-column:2;grid-row:2}
   [data-page=blog] .post-list .card-link{grid-column:3;grid-row:1/3}
 }
+
+/* Kontak: tiga langkah bekerja sama */
+.steps3-title{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gray);font-weight:400;margin:0 0 28px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);counter-reset:none}
+.steps3 li{padding-top:22px;border-top:1px solid var(--line-strong);position:relative}
+.steps3 li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--silver);transform:rotate(45deg)}
+.steps3 .no{display:block;font-size:1.7rem;font-weight:300;letter-spacing:.1em;color:transparent;-webkit-text-stroke:1px rgba(236,238,242,.55);line-height:1.1}
+.steps3 h3{font-size:.9rem;letter-spacing:.14em;margin:16px 0 8px}
+.steps3 p{font-size:.9rem;line-height:1.7;max-width:36ch}
+@media (max-width:760px){
+  .steps3{display:block;margin-left:4px;border-left:1px solid var(--line-strong)}
+  .steps3 li{padding:0 0 24px 22px;border-top:0}
+  .steps3 li:last-child{padding-bottom:0}
+  .steps3 li::before{top:6px;left:-4px}
+  .steps3 .no{display:inline;font-size:1rem;margin-right:10px;-webkit-text-stroke:0;color:var(--silver)}
+  .steps3 h3{display:inline;margin:0;font-size:.84rem}
+  .steps3 p{margin-top:6px;font-size:.86rem;line-height:1.6}
+}

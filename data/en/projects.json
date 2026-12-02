@@ -24,7 +24,7 @@
   "projects": [
     {
       "id": "icabeee-website",
-      "summary": "Company website for a live-commerce agency: services, team, awards, brand partners, and job openings. Optimized for mobile and SEO.",
+      "summary": "Company website for a live-commerce agency: services, team, brand partners, and job openings. Fast on phones and optimized for Google.",
       "linkLabel": "Visit site"
     },
     {
@@ -32,9 +32,9 @@
       "title": "KOMPAK: Photo Compressor & PDF Tools",
       "summary": "A site with 25 free tools to compress photos, merge PDFs, convert Word to PDF, and more. Runs on the user's device, with no upload and no sign-up.",
       "linkLabel": "Open KOMPAK",
-      "need": "Online photo and PDF tools usually ask you to upload files and create an account.",
-      "solution": "25 tools that run on the user's own device: photo compression, PDF merge, Word to PDF, and more.",
-      "result": "Documents never leave the device, no account is needed, and it installs like an app (PWA)."
+      "need": "Many photo and PDF tools make you upload files to a server or sign up first.",
+      "solution": "25 tools that process files on your own device, with no upload and no account.",
+      "result": "Personal files such as ID cards or diplomas never leave the device."
     },
     {
       "id": "icabeee-dashboard",
@@ -42,15 +42,25 @@
       "summary": "An internal system to monitor live-selling staff: live sessions, attendance, finance, leaderboard, and real-time notifications.",
       "linkLabel": "Login page",
       "note": "Account owner name is blurred. Access is limited to registered accounts.",
-      "need": "An agency owner had to track live sessions, attendance, and team finances scattered across many records.",
-      "solution": "One dashboard for live sessions, attendance, finance, and a leaderboard, with real-time notifications.",
-      "result": "Team monitoring runs from one place and is used directly for daily operations."
+      "need": "Live sessions, attendance, and staff finances were recorded in different places, so it was hard to see how the team was doing today.",
+      "solution": "A web dashboard: who is live now, attendance, daily earnings, and a staff leaderboard on one screen.",
+      "result": "The owner can see the state of the team without asking people one by one."
     },
     {
       "id": "jastipkuy",
-      "summary": "A fast, light link-in-bio page for two shopping-service brands: WhatsApp orders, promo group, TikTok, and Instagram.",
-      "linkLabel": "Open sample",
-      "title": "Link-in-Bio Page for a Shopping-Service Brand"
+      "summary": "Link-in-bio pages for two shopping-service brands: WhatsApp orders, promo group, TikTok, and Instagram on one page.",
+      "linkLabel": "Open jastipkuy",
+      "title": "Link in Bio: jastipkuy & titipkuyy",
+      "links": [
+        {
+          "url": "https://info-jastipkuyy.netlify.app",
+          "label": "Open jastipkuy"
+        },
+        {
+          "url": "https://info-titipkuyy.netlify.app",
+          "label": "Open titipkuyy"
+        }
+      ]
     },
     {
       "id": "kost-almadinah",
@@ -61,7 +71,7 @@
     {
       "id": "icabeee-lamaran",
       "title": "Online Job Application Form",
-      "summary": "A step-by-step job application flow with document upload and automatic saving to a spreadsheet.",
+      "summary": "A step-by-step job application form. Files are uploaded through the form and the data goes into a spreadsheet automatically.",
       "linkLabel": "View openings"
     },
     {
@@ -69,9 +79,9 @@
       "summary": "An app to run a jastip (personal shopper) business from a phone: shopping lists per store, customer payment status, and invoices sent via WhatsApp.",
       "note": "Names and figures shown are sample data.",
       "linkLabel": "View app",
-      "need": "Personal shoppers track purchases, payments, and receipts by hand across several places.",
-      "solution": "A phone app with per-store shopping lists, customer payment status, and receipts sent via WhatsApp.",
-      "result": "Purchases and bills are kept in one app, and receipts reach customers right away.",
+      "need": "Personal shoppers usually track purchases and payments in chats or notebooks, then chase each customer.",
+      "solution": "A phone app: shopping lists per store, payment status per customer, and receipts sent via WhatsApp.",
+      "result": "Each customer's payment status is clear, and receipts go out in a few taps.",
       "label": "Own product"
     }
   ]

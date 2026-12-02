@@ -117,7 +117,7 @@
 
   /* Kartu proyek di halaman Portfolio (bisa difilter) */
   const projectItem = (p, cats = [], i = 0) => {
-    const link = p.link ? `<a class="card-link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || UI.viewProject)} ${icon('arrow')}</a>` : '';
+    const link = (p.links || (p.link ? [{ url: p.link, label: p.linkLabel }] : [])).map((l) => `<a class="card-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || UI.viewProject)} ${icon('arrow')}</a>`).join('');
     const meta = p.note ? `<p class="meta">${esc(p.note)}</p>` : '';
     return `<article class="card project-card reveal${p.lead ? ' is-lead' : ''}" id="${esc(p.id)}" data-cat="${esc(p.category)}" style="--d:${(i % 3) * 0.06}s">${thumbOf(p.image, p.title, p.link)}<div class="project-body"><span class="tag">${esc(catLabel(p, cats))}</span><h3>${esc(p.title)}</h3>${p.need ? `<dl class="case"><div><dt>${esc(UI.caseNeed)}</dt><dd>${esc(p.need)}</dd></div><div><dt>${esc(UI.caseSolution)}</dt><dd>${esc(p.solution)}</dd></div><div><dt>${esc(UI.caseResult)}</dt><dd>${esc(p.result)}</dd></div></dl>` : `<p>${esc(p.summary)}</p>`}<div class="tags">${(p.stack || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>${meta}${link ? `<div class="links">${link}</div>` : ''}</div></article>`;
   };

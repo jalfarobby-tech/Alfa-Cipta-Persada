@@ -37,9 +37,9 @@
       "linkLabel": "Halaman login",
       "note": "Nama pemilik akun disamarkan. Akses hanya untuk akun terdaftar.",
       "featured": true,
-      "need": "Pemilik agensi perlu memantau sesi live, absensi, dan keuangan tim yang tersebar di banyak catatan.",
-      "solution": "Satu dashboard untuk sesi live, absensi, keuangan, dan leaderboard, lengkap dengan notifikasi real-time.",
-      "result": "Pemantauan tim berjalan dari satu tempat dan dipakai langsung untuk operasional harian.",
+      "need": "Sesi live, absensi, dan keuangan karyawan dicatat di tempat berbeda, jadi sulit melihat kondisi tim hari ini.",
+      "solution": "Dashboard web: siapa yang sedang live, absensi, penghasilan harian, dan peringkat karyawan di satu layar.",
+      "result": "Pemilik bisa melihat kondisi tim tanpa menanyakan satu per satu.",
       "lead": true
     },
     {
@@ -56,9 +56,9 @@
       "link": "https://kompak.biz.id",
       "linkLabel": "Buka KOMPAK",
       "featured": true,
-      "need": "Alat kompres foto dan olah PDF online umumnya meminta unggah file dan pendaftaran akun.",
-      "solution": "25 alat yang berjalan langsung di perangkat pengguna: kompres foto, gabung PDF, Word ke PDF, dan lainnya.",
-      "result": "Dokumen tidak meninggalkan perangkat, tanpa akun, dan bisa dipasang seperti aplikasi (PWA).",
+      "need": "Banyak situs kompres foto dan PDF meminta file diunggah ke server atau meminta Anda mendaftar dulu.",
+      "solution": "25 alat yang memproses file di perangkat Anda sendiri, tanpa unggah dan tanpa akun.",
+      "result": "File pribadi seperti KTP atau ijazah tidak pernah keluar dari perangkat.",
       "lead": true
     },
     {
@@ -76,9 +76,9 @@
       "linkLabel": "Lihat aplikasi",
       "note": "Nama dan angka di tampilan adalah data contoh.",
       "featured": false,
-      "need": "Pelaku jastip mencatat belanjaan, pembayaran, dan nota secara manual di banyak tempat.",
-      "solution": "Aplikasi HP untuk daftar belanja per toko, status bayar pelanggan, dan nota yang dikirim lewat WhatsApp.",
-      "result": "Rekap belanja dan tagihan rapi dalam satu aplikasi, dan nota langsung terkirim ke pelanggan.",
+      "need": "Pelaku jastip biasanya mencatat belanjaan dan pembayaran di chat atau buku, lalu menagih satu per satu.",
+      "solution": "Aplikasi di HP: daftar belanja per toko, status bayar tiap pelanggan, dan nota yang dikirim lewat WhatsApp.",
+      "result": "Status bayar tiap pelanggan terlihat jelas, dan nota terkirim dengan beberapa ketukan.",
       "lead": true,
       "label": "Produk sendiri"
     },
@@ -86,7 +86,7 @@
       "id": "icabeee-website",
       "title": "ICABEEE TEAM Company Website",
       "category": "website",
-      "summary": "Website perusahaan agensi live commerce: layanan, tim, penghargaan, brand partner, dan lowongan. Dioptimalkan untuk mobile dan SEO.",
+      "summary": "Website perusahaan agensi live commerce: layanan, tim, brand partner, dan lowongan. Cepat dibuka di HP dan sudah dioptimalkan untuk Google.",
       "stack": [
         "HTML",
         "CSS",
@@ -118,7 +118,7 @@
       "id": "icabeee-lamaran",
       "title": "Form Lamaran Kerja Online",
       "category": "system",
-      "summary": "Alur lamaran kerja langkah demi langkah dengan unggah dokumen dan penyimpanan data otomatis ke spreadsheet.",
+      "summary": "Form lamaran kerja yang diisi bertahap. Berkas diunggah lewat form dan datanya masuk otomatis ke spreadsheet.",
       "stack": [
         "JavaScript",
         "Google Apps Script"
@@ -130,9 +130,9 @@
     },
     {
       "id": "jastipkuy",
-      "title": "Halaman Link in Bio untuk Brand Jastip",
+      "title": "Link in Bio: jastipkuy & titipkuyy",
       "category": "linkinbio",
-      "summary": "Halaman link-in-bio yang cepat dan ringan untuk dua brand jastip: order lewat WhatsApp, grup promo, TikTok, dan Instagram.",
+      "summary": "Halaman link-in-bio untuk dua brand jastip: order WhatsApp, grup promo, TikTok, dan Instagram dalam satu halaman.",
       "stack": [
         "HTML",
         "CSS",
@@ -141,8 +141,18 @@
       ],
       "image": "assets/img/projects/jastipkuy.webp",
       "link": "https://info-jastipkuyy.netlify.app",
-      "linkLabel": "Buka contoh",
-      "featured": false
+      "linkLabel": "Buka jastipkuy",
+      "featured": false,
+      "links": [
+        {
+          "url": "https://info-jastipkuyy.netlify.app",
+          "label": "Buka jastipkuy"
+        },
+        {
+          "url": "https://info-titipkuyy.netlify.app",
+          "label": "Buka titipkuyy"
+        }
+      ]
     }
   ]
 }

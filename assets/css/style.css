@@ -974,3 +974,28 @@ h1,h2,h3,h4{color:#fff}
   [data-page=portfolio] .pf-gallery .project-card.is-lead:nth-of-type(even) .thumb{order:0}
   .case>div{grid-template-columns:1fr;gap:4px}
 }
+
+[data-page=portfolio] .pf-gallery .links{display:flex;flex-wrap:wrap;gap:8px 28px}
+/* Portofolio di HP: studi kasus rapat, proyek lain berupa baris kecil */
+@media (max-width:640px){
+  [data-page=portfolio] .pf-gallery{gap:0}
+  [data-page=portfolio] .pf-gallery .project-card.is-lead{padding:30px 0 32px;gap:16px}
+  [data-page=portfolio] .pf-gallery .is-lead h3{font-size:1.15rem;margin-top:8px}
+  .case{margin-top:12px;gap:12px}
+  .case>div{grid-template-columns:78px 1fr;gap:10px}
+  .case dt{font-size:.6rem;letter-spacing:.16em;padding-top:3px}
+  .case dd{font-size:.86rem;line-height:1.6}
+  [data-page=portfolio] .pf-gallery .project-card:not(.is-lead){display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line)}
+  [data-page=portfolio] .pf-gallery .project-card:not(.is-lead) .thumb{aspect-ratio:1/1;height:auto}
+  [data-page=portfolio] .pf-gallery .project-card:not(.is-lead) .thumb-bar{display:none}
+  [data-page=portfolio] .pf-gallery .project-card:not(.is-lead) .thumb-img,[data-page=portfolio] .pf-gallery .project-card:not(.is-lead) .thumb img{height:100%}
+  [data-page=portfolio] .pf-gallery .project-card:not(.is-lead) .thumb img{width:100%;object-fit:cover;object-position:top left}
+  [data-page=portfolio] .pf-gallery .project-card:not(.is-lead) .project-body{padding:0}
+  [data-page=portfolio] .pf-gallery .project-card:not(.is-lead) h3{font-size:.98rem;margin:6px 0 0}
+  [data-page=portfolio] .pf-gallery .project-card:not(.is-lead) p{font-size:.84rem;line-height:1.55;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  [data-page=portfolio] .pf-gallery .project-card:not(.is-lead) .tags{display:none}
+  [data-page=portfolio] .pf-gallery .project-card:not(.is-lead) .links{margin-top:8px;gap:4px 18px}
+  [data-page=portfolio] .filters{margin-bottom:8px;gap:2px 20px;padding-bottom:6px}
+  [data-page=portfolio] .filters .chip{padding:6px 0 9px}
+  [data-page=portfolio] .filters .chip[aria-pressed=true]::after{bottom:0}
+}

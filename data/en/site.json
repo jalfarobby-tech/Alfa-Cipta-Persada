@@ -181,10 +181,10 @@
   "portfolioPage": {
     "hero": {
       "eyebrow": "Portfolio",
-      "title": "Selected Work",
-      "text": "Examples of websites, systems, dashboards, and automation. Use the filter to browse by category."
+      "title": "Work Already Running",
+      "text": "A few projects we built for real businesses, from company websites to internal team systems."
     },
-    "note": "For client internal systems, screens are censored to protect data privacy."
+    "note": "For client internal systems, names and personal data are blurred."
   },
   "contactPage": {
     "hero": {
@@ -284,7 +284,10 @@
     "cardSub": "Tell us briefly, we will help map out the solution.",
     "stageTitle": "From idea to finished work",
     "stageSub": "A few projects already running",
-    "scrollHint": "Scroll to continue"
+    "scrollHint": "Scroll to continue",
+    "caseNeed": "Need",
+    "caseSolution": "Solution",
+    "caseResult": "Outcome"
   },
   "seo": {
     "pages": {

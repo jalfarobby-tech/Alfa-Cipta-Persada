@@ -958,3 +958,19 @@ h1,h2,h3,h4{color:#fff}
 }
 @keyframes stg-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes stg-fade{from{opacity:0}}
+
+/* Portofolio: tiga proyek unggulan berupa studi kasus singkat, sisanya ringkas */
+[data-page=portfolio] .pf-gallery .project-card.is-lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:clamp(36px,5vw,64px);border-bottom:1px solid var(--line)}
+[data-page=portfolio] .pf-gallery .project-card.is-lead:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+[data-page=portfolio] .pf-gallery .project-card.is-lead:nth-of-type(even) .thumb{order:2}
+[data-page=portfolio] .pf-gallery .is-lead .project-body{padding:0}
+[data-page=portfolio] .pf-gallery .is-lead h3{font-size:clamp(1.2rem,2.4vw,1.6rem)}
+.case{margin:16px 0 4px;display:grid;gap:14px}
+.case>div{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:baseline}
+.case dt{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.case dd{margin:0;font-size:.92rem;line-height:1.65;color:#b4b7bd}
+@media (max-width:860px){
+  [data-page=portfolio] .pf-gallery .project-card.is-lead,[data-page=portfolio] .pf-gallery .project-card.is-lead:nth-of-type(even){grid-template-columns:1fr;gap:20px;padding-bottom:36px}
+  [data-page=portfolio] .pf-gallery .project-card.is-lead:nth-of-type(even) .thumb{order:0}
+  .case>div{grid-template-columns:1fr;gap:4px}
+}

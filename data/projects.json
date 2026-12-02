@@ -23,20 +23,24 @@
   ],
   "projects": [
     {
-      "id": "icabeee-website",
-      "title": "ICABEEE TEAM Company Website",
-      "category": "website",
-      "summary": "Website perusahaan agensi live commerce: layanan, tim, penghargaan, brand partner, dan lowongan. Dioptimalkan untuk mobile dan SEO.",
+      "id": "icabeee-dashboard",
+      "title": "Dashboard Manajemen Tim Live",
+      "category": "dashboard",
+      "summary": "Sistem internal untuk memantau karyawan live selling: sesi live, absensi, keuangan, leaderboard, dan notifikasi real-time.",
       "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "SEO"
+        "Firebase",
+        "Firestore",
+        "Chart.js"
       ],
-      "image": "assets/img/projects/icabeee-website.webp",
-      "link": "https://icabeee.id",
-      "linkLabel": "Kunjungi situs",
-      "featured": true
+      "image": "assets/img/projects/dashboard.webp",
+      "link": "https://icabeee.id/login.html",
+      "linkLabel": "Halaman login",
+      "note": "Nama pemilik akun disamarkan. Akses hanya untuk akun terdaftar.",
+      "featured": true,
+      "need": "Pemilik agensi perlu memantau sesi live, absensi, dan keuangan tim yang tersebar di banyak catatan.",
+      "solution": "Satu dashboard untuk sesi live, absensi, keuangan, dan leaderboard, lengkap dengan notifikasi real-time.",
+      "result": "Pemantauan tim berjalan dari satu tempat dan dipakai langsung untuk operasional harian.",
+      "lead": true
     },
     {
       "id": "kompak",
@@ -51,23 +55,11 @@
       "image": "assets/img/projects/kompak.webp",
       "link": "https://kompak.biz.id",
       "linkLabel": "Buka KOMPAK",
-      "featured": true
-    },
-    {
-      "id": "icabeee-dashboard",
-      "title": "Dashboard Manajemen Tim Live",
-      "category": "dashboard",
-      "summary": "Sistem internal untuk memantau karyawan live selling: sesi live, absensi, keuangan, leaderboard, dan notifikasi real-time.",
-      "stack": [
-        "Firebase",
-        "Firestore",
-        "Chart.js"
-      ],
-      "image": "assets/img/projects/dashboard.webp",
-      "link": "https://icabeee.id/login.html",
-      "linkLabel": "Halaman login",
-      "note": "Nama pemilik akun disamarkan. Akses hanya untuk akun terdaftar.",
-      "featured": true
+      "featured": true,
+      "need": "Alat kompres foto dan olah PDF online umumnya meminta unggah file dan pendaftaran akun.",
+      "solution": "25 alat yang berjalan langsung di perangkat pengguna: kompres foto, gabung PDF, Word ke PDF, dan lainnya.",
+      "result": "Dokumen tidak meninggalkan perangkat, tanpa akun, dan bisa dipasang seperti aplikasi (PWA).",
+      "lead": true
     },
     {
       "id": "jastip-manager",
@@ -83,39 +75,28 @@
       "link": "https://jalfarobby-tech.github.io/Jastip-Manager/",
       "linkLabel": "Lihat aplikasi",
       "note": "Nama dan angka di tampilan adalah data contoh.",
-      "featured": false
+      "featured": false,
+      "need": "Pelaku jastip mencatat belanjaan, pembayaran, dan nota secara manual di banyak tempat.",
+      "solution": "Aplikasi HP untuk daftar belanja per toko, status bayar pelanggan, dan nota yang dikirim lewat WhatsApp.",
+      "result": "Rekap belanja dan tagihan rapi dalam satu aplikasi, dan nota langsung terkirim ke pelanggan.",
+      "lead": true,
+      "label": "Produk sendiri"
     },
     {
-      "id": "jastipkuy",
-      "title": "Link in Bio: jastipkuy",
-      "category": "linkinbio",
-      "summary": "Halaman link-in-bio untuk brand jastip: order via WhatsApp, grup promo, TikTok, dan Instagram dalam satu halaman yang cepat dan ringan.",
+      "id": "icabeee-website",
+      "title": "ICABEEE TEAM Company Website",
+      "category": "website",
+      "summary": "Website perusahaan agensi live commerce: layanan, tim, penghargaan, brand partner, dan lowongan. Dioptimalkan untuk mobile dan SEO.",
       "stack": [
         "HTML",
         "CSS",
         "JavaScript",
-        "Netlify"
+        "SEO"
       ],
-      "image": "assets/img/projects/jastipkuy.webp",
-      "link": "https://info-jastipkuyy.netlify.app",
-      "linkLabel": "Buka halaman",
-      "featured": false
-    },
-    {
-      "id": "titipkuyy",
-      "title": "Link in Bio: titipkuyy",
-      "category": "linkinbio",
-      "summary": "Halaman link-in-bio dengan identitas warna sendiri untuk brand titip belanja: order WhatsApp, grup promo, TikTok, dan Instagram.",
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Netlify"
-      ],
-      "image": "assets/img/projects/titipkuyy.webp",
-      "link": "https://info-titipkuyy.netlify.app",
-      "linkLabel": "Buka halaman",
-      "featured": false
+      "image": "assets/img/projects/icabeee-website.webp",
+      "link": "https://icabeee.id",
+      "linkLabel": "Kunjungi situs",
+      "featured": true
     },
     {
       "id": "kost-almadinah",
@@ -145,6 +126,22 @@
       "image": "assets/img/projects/icabeee-lamaran.webp",
       "link": "https://icabeee.id/lowongan.html",
       "linkLabel": "Lihat lowongan",
+      "featured": false
+    },
+    {
+      "id": "jastipkuy",
+      "title": "Halaman Link in Bio untuk Brand Jastip",
+      "category": "linkinbio",
+      "summary": "Halaman link-in-bio yang cepat dan ringan untuk dua brand jastip: order lewat WhatsApp, grup promo, TikTok, dan Instagram.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Netlify"
+      ],
+      "image": "assets/img/projects/jastipkuy.webp",
+      "link": "https://info-jastipkuyy.netlify.app",
+      "linkLabel": "Buka contoh",
       "featured": false
     }
   ]

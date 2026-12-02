@@ -1021,3 +1021,21 @@ h1,h2,h3,h4{color:#fff}
   [data-page=services] .process p{margin-top:6px;font-size:.84rem;line-height:1.6}
   [data-page=services] .section-head,[data-page=services] .sec-head{margin-bottom:26px}
 }
+
+/* Layanan: ilustrasi garis tipis per layanan, satu gaya dengan "Cara Kami Bekerja" */
+.svc-art{display:none;color:var(--silver)}
+.svc-art svg{width:100%;height:auto;display:block}
+.svc-art .d{stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .js .svc-art .d{stroke-dashoffset:1}
+  .js .service-detail.is-visible .svc-art .d{animation:fl-draw 1.1s var(--ease) forwards;animation-delay:calc(var(--i,0)*.1s + .25s)}
+}
+@media (min-width:1021px){
+  [data-page=services] .service-detail{grid-template-columns:64px minmax(0,.9fr) minmax(0,1.1fr) 150px}
+  [data-page=services] .svc-art{display:block;grid-column:4;grid-row:1/4;align-self:center;opacity:.9}
+}
+@media (max-width:640px){
+  [data-page=services] .service-detail{position:relative}
+  [data-page=services] .svc-art{display:block;position:absolute;right:0;top:22px;width:84px;opacity:.85}
+  [data-page=services] .service-detail h2{padding-right:92px}
+}

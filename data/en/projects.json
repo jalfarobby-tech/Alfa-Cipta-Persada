@@ -31,24 +31,26 @@
       "id": "kompak",
       "title": "KOMPAK: Photo Compressor & PDF Tools",
       "summary": "A site with 25 free tools to compress photos, merge PDFs, convert Word to PDF, and more. Runs on the user's device, with no upload and no sign-up.",
-      "linkLabel": "Open KOMPAK"
+      "linkLabel": "Open KOMPAK",
+      "need": "Online photo and PDF tools usually ask you to upload files and create an account.",
+      "solution": "25 tools that run on the user's own device: photo compression, PDF merge, Word to PDF, and more.",
+      "result": "Documents never leave the device, no account is needed, and it installs like an app (PWA)."
     },
     {
       "id": "icabeee-dashboard",
       "title": "Live Team Management Dashboard",
       "summary": "An internal system to monitor live-selling staff: live sessions, attendance, finance, leaderboard, and real-time notifications.",
       "linkLabel": "Login page",
-      "note": "Account owner name is blurred. Access is limited to registered accounts."
+      "note": "Account owner name is blurred. Access is limited to registered accounts.",
+      "need": "An agency owner had to track live sessions, attendance, and team finances scattered across many records.",
+      "solution": "One dashboard for live sessions, attendance, finance, and a leaderboard, with real-time notifications.",
+      "result": "Team monitoring runs from one place and is used directly for daily operations."
     },
     {
       "id": "jastipkuy",
-      "summary": "A link-in-bio page for a personal-shopper brand: WhatsApp orders, promo group, TikTok, and Instagram on one fast, light page.",
-      "linkLabel": "Open page"
-    },
-    {
-      "id": "titipkuyy",
-      "summary": "A link-in-bio page with its own color identity for a shopping-errand brand: WhatsApp orders, promo group, TikTok, and Instagram.",
-      "linkLabel": "Open page"
+      "summary": "A fast, light link-in-bio page for two shopping-service brands: WhatsApp orders, promo group, TikTok, and Instagram.",
+      "linkLabel": "Open sample",
+      "title": "Link-in-Bio Page for a Shopping-Service Brand"
     },
     {
       "id": "kost-almadinah",
@@ -66,7 +68,11 @@
       "id": "jastip-manager",
       "summary": "An app to run a jastip (personal shopper) business from a phone: shopping lists per store, customer payment status, and invoices sent via WhatsApp.",
       "note": "Names and figures shown are sample data.",
-      "linkLabel": "View app"
+      "linkLabel": "View app",
+      "need": "Personal shoppers track purchases, payments, and receipts by hand across several places.",
+      "solution": "A phone app with per-store shopping lists, customer payment status, and receipts sent via WhatsApp.",
+      "result": "Purchases and bills are kept in one app, and receipts reach customers right away.",
+      "label": "Own product"
     }
   ]
 }

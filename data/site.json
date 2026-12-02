@@ -226,10 +226,10 @@
   "portfolioPage": {
     "hero": {
       "eyebrow": "Portfolio",
-      "title": "Karya Pilihan",
-      "text": "Contoh proyek website, sistem, dashboard, dan otomasi. Gunakan filter untuk melihat kategori tertentu."
+      "title": "Karya yang Sudah Berjalan",
+      "text": "Beberapa proyek yang kami bangun untuk usaha nyata, dari situs perusahaan sampai sistem internal tim."
     },
-    "note": "Untuk sistem internal klien, tampilan disensor demi privasi data."
+    "note": "Pada sistem internal klien, nama dan data pribadi disamarkan."
   },
   "contactPage": {
     "hero": {
@@ -384,7 +384,10 @@
     "cardSub": "Ceritakan secara singkat, kami bantu memetakan solusinya.",
     "stageTitle": "Dari ide menjadi karya",
     "stageSub": "Beberapa proyek yang sudah berjalan",
-    "scrollHint": "Gulir untuk melanjutkan"
+    "scrollHint": "Gulir untuk melanjutkan",
+    "caseNeed": "Kebutuhan",
+    "caseSolution": "Solusi",
+    "caseResult": "Hasil"
   },
   "blogPage": {
     "hero": {

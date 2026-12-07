@@ -23,7 +23,7 @@
       "page": "services"
     },
     {
-      "label": "Portfolio",
+      "label": "Selected Work",
       "href": "portfolio.html",
       "page": "portfolio"
     },
@@ -180,7 +180,7 @@
   },
   "portfolioPage": {
     "hero": {
-      "eyebrow": "Portfolio",
+      "eyebrow": "Selected Work",
       "title": "Work Already Running",
       "text": "Finished projects you can open and try yourself."
     },
@@ -234,13 +234,13 @@
     "hire": "Contact",
     "detail": "Details",
     "allServices": "All Services",
-    "viewPortfolio": "View Portfolio",
+    "viewPortfolio": "View Selected Work",
     "allFaq": "All Questions",
     "chatWa": "Chat on WhatsApp",
     "contactPage": "Contact Page",
     "consult": "Consult",
     "servicesEyebrow": "Services",
-    "portfolioEyebrow": "Portfolio",
+    "portfolioEyebrow": "Work",
     "allArticles": "All Articles",
     "readMore": "Read article",
     "minRead": "min read",
@@ -288,12 +288,12 @@
     "loading": "Loading content…",
     "breadHome": "Home",
     "offerCatalog": "Services",
-    "portfolioList": "Project portfolio",
+    "portfolioList": "Project list",
     "pageNames": {
       "home": "Home",
       "about": "About",
       "services": "Services",
-      "portfolio": "Portfolio",
+      "portfolio": "Selected Work",
       "contact": "Contact",
       "blog": "Blog"
     },
@@ -304,7 +304,8 @@
     "scrollHint": "Scroll to continue",
     "caseNeed": "Need",
     "caseSolution": "Solution",
-    "caseResult": "Outcome"
+    "caseResult": "Outcome",
+    "tabWork": "Work"
   },
   "seo": {
     "pages": {
@@ -321,7 +322,7 @@
         "description": "Web development, information systems, applications, business dashboards, automation, and digital solutions, with a clear workflow from consultation to launch."
       },
       "portfolio": {
-        "title": "Website, Dashboard & System Portfolio | Alfa Cipta Persada",
+        "title": "Selected Work: Websites, Dashboards & Systems | Alfa Cipta Persada",
         "description": "Real projects: a company website, a team management dashboard, a PDF tools site, link-in-bio pages, and an online job application system, with the technology behind each."
       },
       "contact": {

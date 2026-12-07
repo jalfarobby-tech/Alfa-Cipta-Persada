@@ -67,7 +67,7 @@
       "page": "services"
     },
     {
-      "label": "Portfolio",
+      "label": "Pilihan Karya",
       "href": "portfolio.html",
       "page": "portfolio"
     },
@@ -105,7 +105,7 @@
       "text": "Dari website company profile sampai sistem internal dan otomasi, semuanya dibangun sesuai kebutuhan bisnis Anda."
     },
     "portfolioIntro": {
-      "title": "Portfolio Pilihan",
+      "title": "Pilihan Karya",
       "text": "Beberapa contoh pekerjaan yang menunjukkan pendekatan kami: rapi, fungsional, dan terukur."
     },
     "cta": {
@@ -225,7 +225,7 @@
   },
   "portfolioPage": {
     "hero": {
-      "eyebrow": "Portfolio",
+      "eyebrow": "Pilihan Karya",
       "title": "Karya yang Sudah Berjalan",
       "text": "Proyek yang sudah selesai dan bisa Anda buka sendiri."
     },
@@ -294,7 +294,7 @@
       },
       "portfolio": {
         "path": "portfolio.html",
-        "title": "Portfolio Website, Dashboard & Sistem | Alfa Cipta Persada",
+        "title": "Pilihan Karya: Website, Dashboard & Sistem | Alfa Cipta Persada",
         "description": "Contoh proyek nyata: website perusahaan, dashboard manajemen tim, situs alat PDF, link in bio, dan sistem lamaran kerja online beserta teknologinya."
       },
       "contact": {
@@ -334,13 +334,13 @@
     "hire": "Hubungi",
     "detail": "Detail",
     "allServices": "Semua Layanan",
-    "viewPortfolio": "Lihat Portfolio",
+    "viewPortfolio": "Lihat Pilihan Karya",
     "allFaq": "Semua Pertanyaan",
     "chatWa": "Chat WhatsApp",
     "contactPage": "Halaman Kontak",
     "consult": "Konsultasi",
     "servicesEyebrow": "Layanan",
-    "portfolioEyebrow": "Portfolio",
+    "portfolioEyebrow": "Karya",
     "allArticles": "Semua Artikel",
     "readMore": "Baca artikel",
     "minRead": "menit baca",
@@ -388,12 +388,12 @@
     "loading": "Memuat konten…",
     "breadHome": "Beranda",
     "offerCatalog": "Layanan",
-    "portfolioList": "Portfolio proyek",
+    "portfolioList": "Daftar karya",
     "pageNames": {
       "home": "Beranda",
       "about": "Tentang",
       "services": "Layanan",
-      "portfolio": "Portfolio",
+      "portfolio": "Pilihan Karya",
       "contact": "Kontak",
       "blog": "Blog"
     },
@@ -404,7 +404,8 @@
     "scrollHint": "Gulir untuk melanjutkan",
     "caseNeed": "Kebutuhan",
     "caseSolution": "Solusi",
-    "caseResult": "Hasil"
+    "caseResult": "Hasil",
+    "tabWork": "Karya"
   },
   "blogPage": {
     "hero": {

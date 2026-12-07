@@ -83,6 +83,23 @@
       "label": "Produk sendiri"
     },
     {
+      "id": "invoice-generator",
+      "title": "Invoice Generator",
+      "category": "system",
+      "summary": "Pembuat invoice di browser: isi item, diskon, pajak, dan DP, lalu simpan sebagai PDF atau salin pesan WhatsApp. Data tetap di perangkat Anda.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "PDF"
+      ],
+      "image": "assets/img/projects/invoice-generator.webp",
+      "link": "https://jalfarobby-tech.github.io/Invoice-Generator/",
+      "linkLabel": "Coba aplikasi",
+      "note": "Nama dan angka di tampilan adalah data contoh.",
+      "featured": false
+    },
+    {
       "id": "icabeee-website",
       "title": "ICABEEE TEAM Company Website",
       "category": "website",
@@ -97,6 +114,22 @@
       "link": "https://icabeee.id",
       "linkLabel": "Kunjungi situs",
       "featured": true
+    },
+    {
+      "id": "joanda-alfarobby",
+      "title": "Joanda Alfarobby: Website Profil Pribadi",
+      "category": "website",
+      "summary": "Website profil satu halaman untuk menampilkan proyek, keahlian, dan sertifikat. Tanpa framework, jadi ringan dan cepat dibuka.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "SEO"
+      ],
+      "image": "assets/img/projects/joanda-alfarobby.webp",
+      "link": "https://jalfarobby-tech.github.io/Joanda-Alfarobby/",
+      "linkLabel": "Kunjungi situs",
+      "featured": false
     },
     {
       "id": "kost-almadinah",

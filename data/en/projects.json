@@ -28,6 +28,12 @@
       "linkLabel": "Visit site"
     },
     {
+      "id": "joanda-alfarobby",
+      "title": "Joanda Alfarobby: Personal Profile Website",
+      "summary": "A one-page profile site showing projects, skills, and certificates. No framework, so it stays light and opens fast.",
+      "linkLabel": "Visit site"
+    },
+    {
       "id": "kompak",
       "title": "KOMPAK: Photo Compressor & PDF Tools",
       "summary": "A site with 25 free tools to compress photos, merge PDFs, convert Word to PDF, and more. Runs on the user's device, with no upload and no sign-up.",
@@ -83,6 +89,13 @@
       "solution": "A phone app: shopping lists per store, payment status per customer, and receipts sent via WhatsApp.",
       "result": "Each customer's payment status is clear, and receipts go out in a few taps.",
       "label": "Own product"
+    },
+    {
+      "id": "invoice-generator",
+      "title": "Invoice Generator",
+      "summary": "A browser-based invoice maker: add items, discounts, tax, and a down payment, then save as PDF or copy a WhatsApp message. Data stays on your device.",
+      "linkLabel": "Try the app",
+      "note": "Names and figures shown are sample data."
     }
   ]
 }

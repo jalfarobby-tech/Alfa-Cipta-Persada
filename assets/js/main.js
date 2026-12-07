@@ -209,7 +209,7 @@
     nav.innerHTML =
       item('index.html', 'home', label('home'), page === 'home') +
       item('services.html', 'layers', label('services'), page === 'services') +
-      item('portfolio.html', 'code', label('portfolio'), page === 'portfolio') +
+      item('portfolio.html', 'code', UI.tabWork || label('portfolio'), page === 'portfolio') +
       `<a class="tab tab--wa" href="${esc(waLink(site, site.contact.waGreeting))}" target="_blank" rel="noopener">${icon('message')}<span>${esc(UI.wa)}</span></a>` +
       `<button class="tab tab--menu" type="button" aria-expanded="false" aria-controls="nav-menu">${icon('menu')}<span>Menu</span></button>`;
     document.body.appendChild(nav);

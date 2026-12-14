@@ -40,6 +40,11 @@
   },
   "social": [
     {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/jalfarobby-tech"
+    },
+    {
       "name": "Instagram",
       "icon": "instagram",
       "url": ""

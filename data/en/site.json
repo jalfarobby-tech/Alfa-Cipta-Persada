@@ -23,7 +23,7 @@
       "page": "services"
     },
     {
-      "label": "Selected Work",
+      "label": "Selected Works",
       "href": "portfolio.html",
       "page": "portfolio"
     },
@@ -60,7 +60,7 @@
       "text": "From company websites to internal systems and automation, everything is built around your business needs."
     },
     "portfolioIntro": {
-      "title": "Selected Work",
+      "title": "Selected Works",
       "text": "A few examples that show how we work: clean, functional, and measurable."
     },
     "cta": {
@@ -197,7 +197,7 @@
   },
   "portfolioPage": {
     "hero": {
-      "eyebrow": "Selected Work",
+      "eyebrow": "Selected Works",
       "title": "Work Already Running",
       "text": "Finished projects you can open and try yourself."
     },
@@ -251,7 +251,7 @@
     "hire": "Contact",
     "detail": "Details",
     "allServices": "All Services",
-    "viewPortfolio": "View Selected Work",
+    "viewPortfolio": "View Selected Works",
     "allFaq": "All Questions",
     "chatWa": "Chat on WhatsApp",
     "contactPage": "Contact Page",
@@ -310,7 +310,7 @@
       "home": "Home",
       "about": "About",
       "services": "Services",
-      "portfolio": "Selected Work",
+      "portfolio": "Selected Works",
       "contact": "Contact",
       "blog": "Blog",
       "creative": "Creative & Brand Solutions"
@@ -345,7 +345,7 @@
         "description": "Web development, information systems, apps, dashboards, automation, plus creative and branding services: visual identity, design, motion graphics, and audio."
       },
       "portfolio": {
-        "title": "Selected Work: Websites, Dashboards & Systems | Alfa Cipta Persada",
+        "title": "Selected Works: Websites, Dashboards & Systems | Alfa Cipta Persada",
         "description": "Real projects: a company website, a team management dashboard, a PDF tools site, link-in-bio pages, and an online job application system, with the technology behind each."
       },
       "contact": {
@@ -392,8 +392,8 @@
     "work": {
       "eyebrow": "Work",
       "title": "Creative work examples",
-      "text": "Creative work will appear in Selected Work once the material is final and approved for publishing.",
-      "cta": "View Selected Work"
+      "text": "Creative work will appear in Selected Works once the material is final and approved for publishing.",
+      "cta": "View Selected Works"
     }
   }
 }

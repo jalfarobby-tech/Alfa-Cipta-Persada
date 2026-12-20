@@ -27,6 +27,54 @@
   ],
   "projects": [
     {
+      "id": "jastipkuy-campaign",
+      "title": "jastipkuy: Integrated Promotional Campaign",
+      "category": "creative",
+      "summary": "Materi promosi digital untuk jastipkuy dengan fokus pada konsistensi identitas visual dan komunikasi layanan: adaptasi identitas brand ke materi promosi, poster vertikal dan persegi, serta motion graphic dengan audio.",
+      "stack": [
+        "Brand Identity Adaptation",
+        "Graphic Design",
+        "Promotional Poster Design",
+        "Motion Graphics"
+      ],
+      "role": "Adaptasi identitas brand, desain poster, dan motion graphic",
+      "deliverables": [
+        "Poster vertikal 1080 × 1920",
+        "Poster persegi 1080 × 1080",
+        "Motion promo vertikal (MP4)"
+      ],
+      "featured": false,
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/img/projects/justipkuy-poster-vertical.webp",
+          "w": 720,
+          "h": 1280,
+          "alt": "Poster vertikal jastipkuy bertuliskan “Tinggal titip. Biar kami yang cari.” dengan foto tas belanja dan kotak hadiah, label pesanan, serta tombol Order via WhatsApp.",
+          "caption": "Poster vertikal · 1080 × 1920"
+        },
+        {
+          "type": "video",
+          "poster": "assets/img/projects/justipkuy-video-poster.webp",
+          "mp4": "assets/video/justipkuy-motion-promo.mp4",
+          "webm": "assets/video/justipkuy-motion-promo.webm",
+          "alt": "Motion promo vertikal jastipkuy: balon chat “Kak, titip ini ya”, label pesanan, lalu poster Tinggal titip.",
+          "caption": "Motion promo · 14 detik",
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "type": "image",
+          "src": "assets/img/projects/justipkuy-poster-square.webp",
+          "w": 720,
+          "h": 720,
+          "center": true,
+          "alt": "Poster persegi jastipkuy dengan judul “Tinggal titip.”, label pesanan, dan foto tas belanja di sisi kanan.",
+          "caption": "Poster persegi · 1080 × 1080"
+        }
+      ]
+    },
+    {
       "id": "icabeee-dashboard",
       "title": "Dashboard Manajemen Tim Live",
       "category": "dashboard",

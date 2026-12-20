@@ -27,6 +27,45 @@
   ],
   "projects": [
     {
+      "id": "jastipkuy-campaign",
+      "summary": "Digital promotional material for jastipkuy, focused on a consistent visual identity and clear service communication: the brand identity adapted into promo material, vertical and square posters, and motion graphics with audio.",
+      "role": "Brand identity adaptation, poster design, and motion graphics",
+      "deliverables": [
+        "Vertical poster 1080 × 1920",
+        "Square poster 1080 × 1080",
+        "Vertical motion promo (MP4)"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/img/projects/justipkuy-poster-vertical.webp",
+          "w": 720,
+          "h": 1280,
+          "alt": "Vertical jastipkuy poster reading “Tinggal titip. Biar kami yang cari.” (“Just hand it over. We’ll do the finding.”) with shopping bags and a gift box, an order label, and an Order via WhatsApp button.",
+          "caption": "Vertical poster · 1080 × 1920"
+        },
+        {
+          "type": "video",
+          "poster": "assets/img/projects/justipkuy-video-poster.webp",
+          "mp4": "assets/video/justipkuy-motion-promo.mp4",
+          "webm": "assets/video/justipkuy-motion-promo.webm",
+          "alt": "Vertical jastipkuy motion promo: a chat bubble “Kak, titip ini ya”, an order label, then the Tinggal titip poster.",
+          "caption": "Motion promo · 14 seconds",
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "type": "image",
+          "src": "assets/img/projects/justipkuy-poster-square.webp",
+          "w": 720,
+          "h": 720,
+          "center": true,
+          "alt": "Square jastipkuy poster with the headline “Tinggal titip.”, an order label, and shopping bags on the right.",
+          "caption": "Square poster · 1080 × 1080"
+        }
+      ]
+    },
+    {
       "id": "icabeee-website",
       "summary": "Company website for a live-commerce agency: services, team, brand partners, and job openings. Fast on phones and optimized for Google.",
       "linkLabel": "Visit site"

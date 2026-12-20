@@ -328,7 +328,8 @@
     "formGroupSoftware": "Software & Digital Solutions",
     "formGroupCreative": "Creative & Brand Solutions",
     "projClient": "Client",
-    "projRole": "Role and scope"
+    "projRole": "Role and scope",
+    "projDeliverables": "Deliverables"
   },
   "seo": {
     "pages": {

@@ -1090,29 +1090,27 @@ h1,h2,h3,h4{color:#fff}
 .group-head h2{font-size:clamp(1.25rem,2.6vw,1.8rem);margin:0 0 10px}
 .group-head p{max-width:58ch;margin:0}
 .group-head .group-tag{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);margin:0 0 12px}
-.cr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.cr-card{position:relative;display:flex;flex-direction:column;padding:30px 24px 30px 0;border-bottom:1px solid var(--line);transition:border-color .35s}
-.cr-card:hover{border-bottom-color:var(--silver)}
-.cr-art{color:var(--silver);width:100%;max-width:190px;margin-bottom:22px;opacity:.9}
-.cr-art svg{width:100%;height:auto;display:block}
+.cr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
+.cr-card{position:relative;display:flex;flex-direction:column}
+.cr-art{position:relative;aspect-ratio:4/3;display:grid;place-items:center;margin-bottom:20px;color:var(--silver);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  background:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.07),transparent 60%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 28px,#0c0c0e;
+  transition:border-color .4s,transform .5s var(--ease)}
+.cr-art::after{content:"";position:absolute;left:12px;right:12px;bottom:12px;height:1px;background:linear-gradient(90deg,var(--silver),transparent);opacity:.35}
+.cr-art svg{width:66%;height:auto;display:block;transition:transform .6s var(--ease)}
 .cr-art .d{stroke-dasharray:1;stroke-dashoffset:0}
 @media (prefers-reduced-motion:no-preference){
   .js .cr-art .d{stroke-dashoffset:1}
   .js .cr-card.is-visible .cr-art .d{animation:fl-draw 1.1s var(--ease) forwards;animation-delay:calc(var(--i,0)*.1s + .25s)}
 }
-.cr-no{font-size:.72rem;letter-spacing:.2em;color:var(--gray);margin-bottom:10px}
+.cr-card:hover .cr-art{border-color:var(--silver)}
+.cr-card:hover .cr-art svg{transform:scale(1.04)}
+.cr-no{position:absolute;top:14px;left:16px;z-index:1;font-size:.7rem;letter-spacing:.2em;color:var(--gray)}
 .cr-card h3{font-size:1.02rem;margin:0 0 8px}
 .cr-card p{font-size:.9rem;max-width:34ch;margin:0}
-.cr-card .card-link{margin-top:auto;padding-top:22px}
+.cr-card .card-link{margin-top:auto;padding-top:20px}
 .cr-card .card-link::after{content:"";position:absolute;inset:0}
-.cr-all{margin-top:34px}
-@media (min-width:1021px){
-  .cr-card:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
-}
-@media (max-width:1020px){
-  .cr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cr-card:nth-child(2n){padding-left:24px;border-left:1px solid var(--line)}
-}
+.cr-all{margin-top:38px}
+@media (max-width:1020px){.cr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cr-intro{max-width:64ch}
 .cr-intro h2{font-size:clamp(1.3rem,2.8vw,1.9rem);margin:12px 0 16px}
 .cr-intro p{font-size:1rem;line-height:1.8}
@@ -1135,10 +1133,14 @@ h1,h2,h3,h4{color:#fff}
 @media (max-width:640px){
   .group-head{grid-template-columns:34px minmax(0,1fr);column-gap:16px;padding-bottom:24px}
   .group-no{font-size:1.5rem}
-  .cr-grid{grid-template-columns:1fr}
-  .cr-card,.cr-card:nth-child(2n){padding:24px 0 22px;border-left:0}
-  .cr-art{position:absolute;right:0;top:22px;width:84px;margin:0;opacity:.85}
-  .cr-card h3,.cr-card p{padding-right:96px}
-  .cr-card p{font-size:.88rem}
-  .cr-card .card-link{padding-top:14px}
+  .cr-grid{grid-template-columns:1fr;gap:0}
+  .cr-card{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:18px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+  .cr-card:last-child{border-bottom:1px solid var(--line)}
+  .cr-art{grid-row:1/5;margin:0;border-radius:8px;background-size:auto,18px 18px,18px 18px,auto}
+  .cr-art svg{width:78%}
+  .cr-no{top:8px;left:10px;font-size:.62rem}
+  .cr-card h3,.cr-card p,.cr-card .card-link{grid-column:2}
+  .cr-card h3{margin:2px 0 6px;font-size:.98rem}
+  .cr-card p{font-size:.86rem;line-height:1.55}
+  .cr-card .card-link{padding-top:10px}
 }

@@ -119,9 +119,9 @@
   /* Media karya kreatif (poster, desain, video) di Pilihan Karya */
   const mediaItem = (m, p) => {
     const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : '';
-    const cls = `cm${m.wide ? ' cm--wide' : ''}${m.type === 'video' ? ' cm--video' : ''}`;
+    const cls = `cm${m.wide ? ' cm--wide' : ''}${m.center ? ' cm--mid' : ''}${m.type === 'video' ? ' cm--video' : ''}`;
     if (m.type === 'video') {
-      return `<figure class="${cls}"><video controls preload="none" playsinline${m.poster ? ` poster="${esc(url(m.poster))}"` : ''} aria-label="${esc(m.alt || p.title)}">${m.webm ? `<source src="${esc(url(m.webm))}" type="video/webm">` : ''}${m.mp4 ? `<source src="${esc(url(m.mp4))}" type="video/mp4">` : ''}</video>${cap}</figure>`;
+      return `<figure class="${cls}"><video controls preload="none" playsinline${m.w && m.h ? ` style="aspect-ratio:${m.w}/${m.h}"` : ''}${m.poster ? ` poster="${esc(url(m.poster))}"` : ''} aria-label="${esc(m.alt || p.title)}">${m.webm ? `<source src="${esc(url(m.webm))}" type="video/webm">` : ''}${m.mp4 ? `<source src="${esc(url(m.mp4))}" type="video/mp4">` : ''}</video>${cap}</figure>`;
     }
     return `<figure class="${cls}"><img src="${esc(url(m.src))}" alt="${esc(m.alt || p.title)}" loading="lazy" decoding="async"${m.w && m.h ? ` width="${m.w}" height="${m.h}"` : ''}>${cap}</figure>`;
   };
@@ -129,9 +129,14 @@
   /* Kartu proyek di halaman Portfolio (bisa difilter) */
   const projectItem = (p, cats = [], i = 0) => {
     const link = (p.links || (p.link ? [{ url: p.link, label: p.linkLabel }] : [])).map((l) => `<a class="card-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || UI.viewProject)} ${icon('arrow')}</a>`).join('');
-    const meta = [p.client ? `<p class="meta"><b>${esc(UI.projClient)}:</b> ${esc(p.client)}</p>` : '', p.role ? `<p class="meta"><b>${esc(UI.projRole)}:</b> ${esc(p.role)}</p>` : '', p.note ? `<p class="meta">${esc(p.note)}</p>` : ''].join('');
+    const meta = [p.client ? `<p class="meta"><b>${esc(UI.projClient)}:</b> ${esc(p.client)}</p>` : '', p.role ? `<p class="meta"><b>${esc(UI.projRole)}:</b> ${esc(p.role)}</p>` : '', (p.deliverables || []).length ? `<div class="deliv"><b>${esc(UI.projDeliverables)}</b><ul>${p.deliverables.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '', p.note ? `<p class="meta">${esc(p.note)}</p>` : ''].join('');
     const gallery = (p.media || []).length ? `<div class="case-media">${p.media.map((m) => mediaItem(m, p)).join('')}</div>` : '';
-    return `<article class="card project-card reveal${p.lead || gallery ? ' is-lead' : ''}${gallery ? ' is-creative' : ''}" id="${esc(p.id)}" data-cat="${esc(p.category)}" style="--d:${(i % 3) * 0.06}s">${gallery ? '' : thumbOf(p.image, p.title, p.link)}<div class="project-body"><span class="tag">${esc(catLabel(p, cats))}</span><h3>${esc(p.title)}</h3>${p.need ? `<dl class="case"><div><dt>${esc(UI.caseNeed)}</dt><dd>${esc(p.need)}</dd></div><div><dt>${esc(UI.caseSolution)}</dt><dd>${esc(p.solution)}</dd></div><div><dt>${esc(UI.caseResult)}</dt><dd>${esc(p.result)}</dd></div></dl>` : `<p>${esc(p.summary)}</p>`}<div class="tags">${(p.stack || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>${meta}${link ? `<div class="links">${link}</div>` : ''}</div>${gallery}</article>`;
+    const tagsHtml = `<div class="tags">${(p.stack || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`;
+    const head = `<span class="tag">${esc(catLabel(p, cats))}</span><h3>${esc(p.title)}</h3>`;
+    const linksHtml = link ? `<div class="links">${link}</div>` : '';
+    const open = `<article class="card project-card reveal${p.lead || gallery ? ' is-lead' : ''}${gallery ? ' is-creative' : ''}" id="${esc(p.id)}" data-cat="${esc(p.category)}" style="--d:${(i % 3) * 0.06}s">`;
+    if (gallery) return `${open}<div class="project-body cb"><div class="cb-main">${head}<p>${esc(p.summary)}</p></div><div class="cb-side">${tagsHtml}${meta}${linksHtml}</div></div>${gallery}</article>`;
+    return `${open}${thumbOf(p.image, p.title, p.link)}<div class="project-body">${head}${p.need ? `<dl class="case"><div><dt>${esc(UI.caseNeed)}</dt><dd>${esc(p.need)}</dd></div><div><dt>${esc(UI.caseSolution)}</dt><dd>${esc(p.solution)}</dd></div><div><dt>${esc(UI.caseResult)}</dt><dd>${esc(p.result)}</dd></div></dl>` : `<p>${esc(p.summary)}</p>`}${tagsHtml}${meta}${linksHtml}</div></article>`;
   };
 
   const stackSection = (stack, intro, alt = false) => `

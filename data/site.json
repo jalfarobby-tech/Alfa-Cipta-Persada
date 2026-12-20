@@ -152,6 +152,12 @@
           "text": "Data yang jelas dan proses yang rapi membantu usaha berkembang dengan lebih terukur."
         }
       ]
+    },
+    "creativeIntro": {
+      "eyebrow": "Layanan Kreatif",
+      "title": "Creative & Brand Solutions",
+      "text": "Selain website dan sistem, kami juga menangani identitas brand, desain, motion graphic, dan audio. Ideas shaped into experiences.",
+      "cta": "Lihat Layanan Kreatif"
     }
   },
   "about": {
@@ -220,12 +226,26 @@
     "hero": {
       "eyebrow": "Layanan",
       "title": "Layanan Kami",
-      "text": "Enam layanan yang dapat dipakai terpisah atau digabung sesuai tahap pertumbuhan bisnis Anda."
+      "text": "Dua kelompok keahlian yang saling melengkapi: membangun sistem digitalnya, lalu membentuk identitas dan materi yang mengomunikasikannya."
     },
     "process": {
       "eyebrow": "Alur Kerja",
       "title": "Dari Ide Sampai Rilis",
       "text": "Proses yang jelas membuat proyek berjalan tepat waktu dan minim kejutan."
+    },
+    "groups": {
+      "a": {
+        "no": "A",
+        "title": "Software & Digital Solutions",
+        "text": "Website, sistem, aplikasi, dashboard, dan otomasi untuk operasional dan pertumbuhan bisnis."
+      },
+      "b": {
+        "no": "B",
+        "title": "Creative & Brand Solutions",
+        "tagline": "Ideas shaped into experiences.",
+        "text": "Identitas visual dan materi komunikasi yang membuat bisnis lebih mudah dikenali dan dipercaya.",
+        "all": "Semua Layanan Kreatif"
+      }
     }
   },
   "portfolioPage": {
@@ -294,8 +314,8 @@
       },
       "services": {
         "path": "services.html",
-        "title": "Layanan Website, Sistem & Aplikasi | Alfa Cipta Persada",
-        "description": "Web development, sistem informasi, aplikasi, dashboard bisnis, otomasi, dan digital solutions, dengan alur kerja jelas dari konsultasi sampai rilis."
+        "title": "Layanan Website, Sistem, Aplikasi & Kreatif | Alfa Cipta Persada",
+        "description": "Web development, sistem informasi, aplikasi, dashboard, otomasi, serta layanan kreatif dan branding: identitas visual, desain, motion graphic, dan audio."
       },
       "portfolio": {
         "path": "portfolio.html",
@@ -323,6 +343,11 @@
         "path": "blog/",
         "title": "Blog: Panduan Website, Sistem & SEO | Alfa Cipta Persada",
         "description": "Artikel praktis seputar biaya website, sistem informasi untuk bisnis, dan SEO (Search Engine Optimization) dari Alfa Cipta Persada."
+      },
+      "creative": {
+        "path": "creative.html",
+        "title": "Creative & Brand Solutions: Branding, Desain & Motion | Alfa Cipta Persada",
+        "description": "Creative direction, brand identity, graphic design, motion graphics, dan audio production dari Alfa Cipta Persada. Ideas shaped into experiences."
       }
     }
   },
@@ -400,7 +425,8 @@
       "services": "Layanan",
       "portfolio": "Pilihan Karya",
       "contact": "Kontak",
-      "blog": "Blog"
+      "blog": "Blog",
+      "creative": "Creative & Brand Solutions"
     },
     "cardTitle": "Ceritakan kebutuhan Anda",
     "cardSub": "Ceritakan secara singkat, kami bantu memetakan solusinya.",
@@ -410,13 +436,52 @@
     "caseNeed": "Kebutuhan",
     "caseSolution": "Solusi",
     "caseResult": "Hasil",
-    "tabWork": "Karya"
+    "tabWork": "Karya",
+    "learnService": "Pelajari Layanan",
+    "formGroupSoftware": "Software & Digital Solutions",
+    "formGroupCreative": "Creative & Brand Solutions",
+    "projClient": "Klien",
+    "projRole": "Peran dan lingkup"
   },
   "blogPage": {
     "hero": {
       "eyebrow": "Blog",
       "title": "Catatan & Panduan",
       "text": "Tulisan singkat dan praktis seputar website, sistem informasi, dan SEO (Search Engine Optimization) untuk pemilik bisnis."
+    }
+  },
+  "creativePage": {
+    "hero": {
+      "eyebrow": "Creative & Brand Solutions",
+      "title": "Ideas shaped into experiences.",
+      "text": "Layanan kreatif dan branding yang menyatu dengan Software & Digital Solutions, dari identitas visual sampai campaign."
+    },
+    "intro": {
+      "eyebrow": "Pendekatan",
+      "title": "Satu arah untuk semua materi",
+      "text": "Kami membantu bisnis membangun kehadiran digital dan identitas visual yang lebih kuat. Layanan kreatif ini bagian dari pekerjaan kami di website dan sistem, jadi identitas, materi promosi, dan produk digital Anda lahir dari arah yang sama."
+    },
+    "servicesTitle": {
+      "eyebrow": "Enam Layanan",
+      "title": "Dari konsep sampai siap tayang",
+      "text": "Pakai satu layanan saja atau gabungkan sesuai kebutuhan."
+    },
+    "campaign": {
+      "eyebrow": "Complete Creative Campaign",
+      "title": "Satu campaign, satu alur kerja",
+      "text": "Untuk kebutuhan yang melibatkan beberapa layanan sekaligus, kami menyatukan semuanya dalam satu alur supaya hasil akhirnya konsisten.",
+      "items": [
+        "Arah kreatif dan konsep campaign",
+        "Identitas dan desain materi",
+        "Motion graphic dan audio",
+        "Pemeriksaan kualitas sebelum dipublikasikan"
+      ]
+    },
+    "work": {
+      "eyebrow": "Karya",
+      "title": "Contoh karya kreatif",
+      "text": "Karya kreatif akan ditampilkan di Pilihan Karya setelah materinya final dan disetujui untuk dipublikasikan.",
+      "cta": "Lihat Pilihan Karya"
     }
   }
 }

@@ -13,7 +13,7 @@
 
   /* ---------- Helpers ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|portfolio\.html|contact\.html|blog\/)/;
+  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|portfolio\.html|contact\.html|blog\/)/;
   const url = (p) => {
     if (/^(https?:|mailto:|tel:|#)/.test(p)) return p;
     return lang === 'en' && PAGE_ROUTE.test(p) ? `${root}en/${p}` : root + p;
@@ -46,6 +46,7 @@
     home: ['services', 'projects', 'stack', 'faq', 'blog'],
     about: ['stack'],
     services: ['services', 'stack', 'faq'],
+    creative: ['services', 'stack'],
     portfolio: ['projects', 'stack'],
     contact: ['services', 'stack'],
     products: ['products'],
@@ -118,7 +119,7 @@
   /* Kartu proyek di halaman Portfolio (bisa difilter) */
   const projectItem = (p, cats = [], i = 0) => {
     const link = (p.links || (p.link ? [{ url: p.link, label: p.linkLabel }] : [])).map((l) => `<a class="card-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || UI.viewProject)} ${icon('arrow')}</a>`).join('');
-    const meta = p.note ? `<p class="meta">${esc(p.note)}</p>` : '';
+    const meta = [p.client ? `<p class="meta"><b>${esc(UI.projClient)}:</b> ${esc(p.client)}</p>` : '', p.role ? `<p class="meta"><b>${esc(UI.projRole)}:</b> ${esc(p.role)}</p>` : '', p.note ? `<p class="meta">${esc(p.note)}</p>` : ''].join('');
     return `<article class="card project-card reveal${p.lead ? ' is-lead' : ''}" id="${esc(p.id)}" data-cat="${esc(p.category)}" style="--d:${(i % 3) * 0.06}s">${thumbOf(p.image, p.title, p.link)}<div class="project-body"><span class="tag">${esc(catLabel(p, cats))}</span><h3>${esc(p.title)}</h3>${p.need ? `<dl class="case"><div><dt>${esc(UI.caseNeed)}</dt><dd>${esc(p.need)}</dd></div><div><dt>${esc(UI.caseSolution)}</dt><dd>${esc(p.solution)}</dd></div><div><dt>${esc(UI.caseResult)}</dt><dd>${esc(p.result)}</dd></div></dl>` : `<p>${esc(p.summary)}</p>`}<div class="tags">${(p.stack || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>${meta}${link ? `<div class="links">${link}</div>` : ''}</div></article>`;
   };
 
@@ -165,10 +166,17 @@
 </div></section>`;
   };
 
+  /* Pilihan layanan di formulir: dikelompokkan Software / Creative */
+  const svcOptions = (services) => {
+    const o = (t) => `<option value="${esc(t)}">${esc(t)}</option>`;
+    const cr = (services.creative && services.creative.formOptions) || [];
+    return `<option value="">${esc(UI.formServicePh)}</option><optgroup label="${esc(UI.formGroupSoftware)}">${services.services.map((x) => o(x.title)).join('')}</optgroup>${cr.length ? `<optgroup label="${esc(UI.formGroupCreative)}">${cr.map(o).join('')}</optgroup>` : ''}${o(UI.formOther)}`;
+  };
+
   const flyForm = (id, hero, services) => `<form class="fly${hero ? ' fly--hero' : ''}" id="${id}" aria-label="${esc(UI.cardTitle)}"><div class="fly-form">
       <h3>${esc(UI.cardTitle)}</h3><p>${esc(UI.cardSub)}</p>
       <div class="field"><label for="${id}-name">${esc(UI.formName)}</label><input id="${id}-name" name="name" type="text" autocomplete="name" required placeholder="${esc(UI.formNamePh)}"></div>
-      <div class="field"><label for="${id}-svc">${esc(UI.formService)}</label><select id="${id}-svc" name="service"><option value="">${esc(UI.formServicePh)}</option>${services.services.map((s) => `<option value="${esc(s.title)}">${esc(s.title)}</option>`).join('')}<option value="${esc(UI.formOther)}">${esc(UI.formOther)}</option></select></div>
+      <div class="field"><label for="${id}-svc">${esc(UI.formService)}</label><select id="${id}-svc" name="service">${svcOptions(services)}</select></div>
       <div class="field"><label for="${id}-msg">${esc(UI.formMessage)}</label><input id="${id}-msg" name="message" type="text" required placeholder="${esc(UI.formMessagePh)}"></div>
       <button class="btn" type="submit">${esc(UI.sendWa)}</button></div></form>`;
 
@@ -181,7 +189,7 @@
 
   /* ---------- Header & Footer ---------- */
   /* Pengalih bahasa: tampil hanya di halaman yang punya padanan */
-  const REL = { home: 'index.html', about: 'about.html', services: 'services.html', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/' };
+  const REL = { home: 'index.html', about: 'about.html', services: 'services.html', creative: 'creative.html', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/' };
   const relPath = () => (page === 'article' ? `blog/${slug}.html` : REL[page]);
   const langSwitch = () => {
     const rel = relPath();
@@ -193,7 +201,7 @@
   function renderHeader(site) {
     const links = site.nav
       .filter((n) => !n.hidden)
-      .map((n) => `<li><a href="${esc(url(n.href))}"${n.page === page || (n.page === 'blog' && page === 'article') ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
+      .map((n) => `<li><a href="${esc(url(n.href))}"${n.page === page || (n.page === 'blog' && page === 'article') || (n.page === 'services' && page === 'creative') ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
       .join('');
     $('#site-header').innerHTML = `<div class="container nav">${brand(site)}<nav id="nav-menu" class="nav-menu" aria-label="${esc(UI.menuLabel)}"><ul>${links}</ul><a class="btn btn--sm nav-cta" href="${esc(url('contact.html'))}">${esc(UI.hire)}</a></nav>${langSwitch()}<button class="burger" type="button" aria-label="${esc(UI.menuOpen)}" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button></div>`;
   }
@@ -208,7 +216,7 @@
     nav.setAttribute('aria-label', UI.menuLabel);
     nav.innerHTML =
       item('index.html', 'home', label('home'), page === 'home') +
-      item('services.html', 'layers', label('services'), page === 'services') +
+      item('services.html', 'layers', label('services'), page === 'services' || page === 'creative') +
       item('portfolio.html', 'code', UI.tabWork || label('portfolio'), page === 'portfolio') +
       `<a class="tab tab--wa" href="${esc(waLink(site, site.contact.waGreeting))}" target="_blank" rel="noopener">${icon('message')}<span>${esc(UI.wa)}</span></a>` +
       `<button class="tab tab--menu" type="button" aria-expanded="false" aria-controls="nav-menu">${icon('menu')}<span>Menu</span></button>`;
@@ -244,6 +252,16 @@
     'digital-solutions': `<svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="d" pathLength="1" style="--i:0" x="18" y="24" width="124" height="70" rx="10"/><rect class="d" pathLength="1" style="--i:1" x="34" y="40" width="22" height="18" rx="3"/><path class="d" pathLength="1" style="--i:2" d="M34 49h22M45 40v18"/><path class="d" pathLength="1" style="--i:3" d="M34 76h42M34 84h26"/><path class="d" pathLength="1" style="--i:4" d="M96 54c5 4 5 12 0 16"/><path class="d" pathLength="1" style="--i:5" d="M105 47c9 8 9 20 0 28"/><path class="d" pathLength="1" style="--i:6" d="M114 40c13 12 13 28 0 40"/></svg>`,
   };
 
+  const CR_ART = {
+    'creative-direction': `<svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="d" pathLength="1" style="--i:0" x="18" y="14" width="124" height="80" rx="6"/><rect class="d" pathLength="1" style="--i:1" x="30" y="26" width="36" height="28" rx="3"/><rect class="d" pathLength="1" style="--i:2" x="74" y="26" width="56" height="12" rx="2"/><rect class="d" pathLength="1" style="--i:3" x="74" y="46" width="26" height="22" rx="2"/><circle class="d" pathLength="1" style="--i:4" cx="118" cy="58" r="10"/><path class="d" pathLength="1" style="--i:5" d="M30 66h30M30 76h20"/><path class="d" pathLength="1" style="--i:6" d="M24 100h112"/></svg>`,
+    'brand-identity': `<svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="d" pathLength="1" style="--i:0" x="18" y="16" width="58" height="58" rx="9"/><path class="d" pathLength="1" style="--i:1" d="M32 58 47 30 62 58"/><path class="d" pathLength="1" style="--i:2" d="M39 58h16"/><circle class="d" pathLength="1" style="--i:3" cx="102" cy="30" r="11"/><circle class="d" pathLength="1" style="--i:4" cx="126" cy="30" r="11"/><circle class="d" pathLength="1" style="--i:5" cx="114" cy="54" r="11"/><path class="d" pathLength="1" style="--i:6" d="M92 78h44M92 88h28"/><path class="d" pathLength="1" style="--i:7" d="M18 88h58"/></svg>`,
+    'graphic-design': `<svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="d" pathLength="1" style="--i:0" x="46" y="8" width="68" height="94" rx="5"/><circle class="d" pathLength="1" style="--i:1" cx="80" cy="40" r="14"/><path class="d" pathLength="1" style="--i:2" d="M60 70h40M60 80h28M60 90h34"/><rect class="d" pathLength="1" style="--i:3" x="10" y="58" width="28" height="28" rx="5"/><path class="d" pathLength="1" style="--i:4" d="M10 86 38 58"/><rect class="d" pathLength="1" style="--i:5" x="122" y="26" width="28" height="28" rx="5"/><path class="d" pathLength="1" style="--i:6" d="M130 40h12"/></svg>`,
+    'motion-graphics': `<svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="d" pathLength="1" style="--i:0" x="14" y="12" width="132" height="62" rx="6"/><path class="d" pathLength="1" style="--i:1" d="M70 28 96 43 70 58z"/><path class="d" pathLength="1" style="--i:2" d="M14 90h132"/><path class="d" pathLength="1" style="--i:3" d="M36 90l4-6 4 6-4 6z"/><path class="d" pathLength="1" style="--i:4" d="M80 90l4-6 4 6-4 6z"/><path class="d" pathLength="1" style="--i:5" d="M118 90l4-6 4 6-4 6z"/><path class="d" pathLength="1" style="--i:6" d="M40 98h40"/></svg>`,
+    'audio-production': `<svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="d" pathLength="1" style="--i:0" d="M18 55h124"/><path class="d" pathLength="1" style="--i:1" d="M26 47V63"/><path class="d" pathLength="1" style="--i:2" d="M36 37V73"/><path class="d" pathLength="1" style="--i:3" d="M46 27V83"/><path class="d" pathLength="1" style="--i:4" d="M56 41V69"/><path class="d" pathLength="1" style="--i:5" d="M66 21V89"/><path class="d" pathLength="1" style="--i:6" d="M76 33V77"/><path class="d" pathLength="1" style="--i:7" d="M86 17V93"/><path class="d" pathLength="1" style="--i:8" d="M96 39V71"/><path class="d" pathLength="1" style="--i:9" d="M106 27V83"/><path class="d" pathLength="1" style="--i:10" d="M116 43V67"/><path class="d" pathLength="1" style="--i:11" d="M126 35V75"/><path class="d" pathLength="1" style="--i:12" d="M136 47V63"/><circle class="d" pathLength="1" style="--i:13" cx="40" cy="92" r="6"/><path class="d" pathLength="1" style="--i:14" d="M52 92h28"/><circle class="d" pathLength="1" style="--i:15" cx="100" cy="92" r="6"/><path class="d" pathLength="1" style="--i:16" d="M80 92h8M112 92h26"/></svg>`,
+    'creative-quality-control': `<svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="d" pathLength="1" style="--i:0" x="16" y="14" width="92" height="70" rx="6"/><path class="d" pathLength="1" style="--i:1" d="M28 32h44M28 44h64M28 56h36"/><circle class="d" pathLength="1" style="--i:3" cx="112" cy="66" r="22"/><path class="d" pathLength="1" style="--i:4" d="M128 82l16 16"/><path class="d" pathLength="1" style="--i:5" d="M102 66l7 7 13-15"/></svg>`
+  };
+  Object.assign(SVC_ART, CR_ART);
+
   const FLOW_ART = {
     build: `<svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect class="d" pathLength="1" style="--i:0" x="22" y="20" width="156" height="104" rx="8"/><path class="d" pathLength="1" style="--i:1" d="M22 42h156"/>
@@ -262,6 +280,10 @@
       <rect class="b hot" style="--i:5" x="180" y="32" width="22" height="96" rx="3" fill="currentColor" fill-opacity=".28"/>
       <path class="d" pathLength="1" style="--i:6" d="M30 88 76 72l36-16 36-18 40-16"/><path class="d" pathLength="1" style="--i:8" d="m196 18 10 4-4 10"/></svg>`
   };
+
+  const groupHead = (g) => `<div class="group-head reveal"><span class="group-no" aria-hidden="true">${esc(g.no || '')}</span><div><h2>${esc(g.title)}</h2>${g.tagline ? `<p class="group-tag">${esc(g.tagline)}</p>` : ''}<p>${esc(g.text)}</p></div></div>`;
+
+  const creativeCard = (v, i) => `<article class="cr-card reveal" style="--d:${(i % 3) * 0.07}s"><div class="cr-art" aria-hidden="true">${SVC_ART[v.id] || ''}</div><span class="cr-no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${esc(v.title)}</h3><p>${esc(v.short)}</p><a class="card-link" href="${esc(url('creative.html'))}#${esc(v.id)}" aria-label="${esc(UI.learnService)}: ${esc(v.title)}">${esc(UI.learnService)} ${icon('arrow')}</a></article>`;
 
   const flowSection = (f) => `<section class="section section--alt flow"><div class="container">
   ${sectionHead(f.eyebrow, f.title, f.text)}
@@ -289,6 +311,13 @@
 <section class="section section--alt"><div class="container">
   ${sectionHead(UI.servicesEyebrow, site.home.servicesIntro.title, site.home.servicesIntro.text, button(UI.allServices, 'services.html', { ghost: true, ico: 'arrow' }))}
   <div class="grid grid--3 svc-list">${services.services.map(serviceCard).join('')}</div>
+</div></section>
+
+<section class="section cr-band"><div class="container">
+  <div class="cr-band-in reveal">
+    <div><span class="eyebrow">${esc(site.home.creativeIntro.eyebrow)}</span><h2>${esc(site.home.creativeIntro.title)}</h2><p>${esc(site.home.creativeIntro.text)}</p><div class="btn-row">${button(site.home.creativeIntro.cta, 'creative.html', { ghost: true, ico: 'arrow' })}</div></div>
+    <ol class="cr-list">${services.creative.items.map((v) => `<li><a href="${esc(url('creative.html'))}#${esc(v.id)}">${esc(v.title)}</a></li>`).join('')}</ol>
+  </div>
 </div></section>
 
 <section class="section"><div class="container">
@@ -340,13 +369,7 @@ ${ctaBand(site)}`;
   }
 
   /* ---------- Halaman: Services ---------- */
-  function renderServices({ site, services, faq }) {
-    const s = site.servicesPage;
-    return `
-${pageHero(s.hero.eyebrow, s.hero.title, s.hero.text)}
-
-<section class="section"><div class="container">
-  <div class="grid grid--3 svc-detail">${services.services.map((v, i) => `
+  const detailRows = (list, site) => list.map((v, i) => `
     <article class="card service-detail reveal" id="${esc(v.id)}" style="--d:${(i % 3) * 0.07}s">
       <span class="icon">${icon(v.icon)}</span>
       <div class="svc-art" aria-hidden="true">${SVC_ART[v.id] || ''}</div>
@@ -354,16 +377,59 @@ ${pageHero(s.hero.eyebrow, s.hero.title, s.hero.text)}
       <p class="lead">${esc(v.description)}</p>
       ${checklist(v.features)}
       <div class="card-foot">${button(UI.consult, waLink(site, UI.waConsult.replace('{layanan}', v.title)), { ghost: true, ext: true, ico: 'message' })}</div>
-    </article>`).join('')}
+    </article>`).join('');
+
+  function renderServices({ site, services, faq }) {
+    const s = site.servicesPage, g = s.groups, cr = services.creative;
+    return `
+${pageHero(s.hero.eyebrow, s.hero.title, s.hero.text)}
+
+<section class="section"><div class="container">
+  ${groupHead(g.a)}
+  <div class="grid grid--3 svc-detail">${detailRows(services.services, site)}
   </div>
 </div></section>
 
-<section class="section section--alt"><div class="container">
+<section class="section section--alt cr-group" id="creative"><div class="container">
+  ${groupHead(g.b)}
+  <div class="cr-grid">${cr.items.map(creativeCard).join('')}</div>
+  <div class="cr-all reveal">${button(g.b.all, 'creative.html', { ghost: true, ico: 'arrow' })}</div>
+</div></section>
+
+<section class="section"><div class="container">
   ${sectionHead(s.process.eyebrow, s.process.title, s.process.text)}
   <ol class="process">${services.process.map((p, i) => `<li class="reveal" style="--d:${i * 0.06}s"><span class="step-no">${esc(p.step)}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></li>`).join('')}</ol>
 </div></section>
 
 ${faqSection({ faq })}
+${ctaBand(site)}`;
+  }
+
+  /* ---------- Halaman: Creative & Brand Solutions ---------- */
+  function renderCreative({ site, services }) {
+    const c = site.creativePage, cr = services.creative;
+    return `
+${pageHero(c.hero.eyebrow, c.hero.title, c.hero.text)}
+
+<section class="section"><div class="container">
+  <div class="cr-intro reveal"><span class="eyebrow">${esc(c.intro.eyebrow)}</span><h2>${esc(c.intro.title)}</h2><p>${esc(c.intro.text)}</p></div>
+</div></section>
+
+<section class="section section--alt"><div class="container">
+  ${sectionHead(c.servicesTitle.eyebrow, c.servicesTitle.title, c.servicesTitle.text)}
+  <div class="grid grid--3 svc-detail">${detailRows(cr.items, site)}
+  </div>
+</div></section>
+
+<section class="section"><div class="container cr-campaign">
+  <div class="reveal"><span class="eyebrow">${esc(c.campaign.eyebrow)}</span><h2>${esc(c.campaign.title)}</h2><p>${esc(c.campaign.text)}</p></div>
+  <div class="reveal">${checklist(c.campaign.items)}</div>
+</div></section>
+
+<section class="section section--alt"><div class="container">
+  ${sectionHead(c.work.eyebrow, c.work.title, c.work.text, button(c.work.cta, 'portfolio.html', { ghost: true, ico: 'arrow' }))}
+</div></section>
+
 ${ctaBand(site)}`;
   }
 
@@ -374,7 +440,7 @@ ${ctaBand(site)}`;
 ${pageHero(p.hero.eyebrow, p.hero.title, p.hero.text)}
 
 <section class="section"><div class="container">
-  <div class="filters reveal" role="group" aria-label="${esc(UI.filterLabel)}">${projects.categories.map((c, i) => `<button class="chip" type="button" data-filter="${esc(c.id)}" aria-pressed="${i === 0}">${esc(c.label)}</button>`).join('')}</div>
+  <div class="filters reveal" role="group" aria-label="${esc(UI.filterLabel)}">${projects.categories.filter((c) => c.id === 'all' || projects.projects.some((x) => x.category === c.id)).map((c, i) => `<button class="chip" type="button" data-filter="${esc(c.id)}" aria-pressed="${i === 0}">${esc(c.label)}</button>`).join('')}</div>
   <div class="grid grid--3 pf-gallery" id="project-grid">${projects.projects.map((x, i) => projectItem(x, projects.categories, i)).join('')}</div>
   <p class="empty" id="project-empty" hidden>${esc(UI.emptyCat)}</p>
   <p class="note">${esc(p.note)}</p>
@@ -403,7 +469,7 @@ ${pageHero(cp.hero.eyebrow, cp.hero.title, cp.hero.text)}
         <div class="field"><label for="f-email">${esc(UI.formEmail)}</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="nama@email.com"></div>
       </div>
       <div class="field"><label for="f-service">${esc(UI.formService)}</label>
-        <select id="f-service" name="service"><option value="">${esc(UI.formServicePh)}</option>${services.services.map((s) => `<option value="${esc(s.title)}">${esc(s.title)}</option>`).join('')}<option value="${esc(UI.formOther)}">${esc(UI.formOther)}</option></select></div>
+        <select id="f-service" name="service">${svcOptions(services)}</select></div>
       <div class="field"><label for="f-message">${esc(UI.formMessage)}</label><textarea id="f-message" name="message" required placeholder="${esc(UI.formMessagePh)}"></textarea></div>
       <input type="hidden" name="_subject" value="${esc(UI.formSubject)}">
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -515,6 +581,7 @@ ${ctaBand(site)}`;
     home: renderHome,
     about: renderAbout,
     services: renderServices,
+    creative: renderCreative,
     portfolio: renderPortfolio,
     contact: renderContact,
     products: renderProducts,
@@ -524,8 +591,8 @@ ${ctaBand(site)}`;
   };
 
   /* ---------- SEO: JSON-LD (disusun dari site.json + data halaman) ---------- */
-  const PAGE_PATH = { home: '', about: 'about.html', services: 'services.html', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/', article: '' };
-  const PAGE_TYPE = { home: 'WebPage', about: 'AboutPage', services: 'WebPage', portfolio: 'CollectionPage', contact: 'ContactPage', blog: 'Blog', article: 'WebPage' };
+  const PAGE_PATH = { home: '', about: 'about.html', services: 'services.html', creative: 'creative.html', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/', article: '' };
+  const PAGE_TYPE = { home: 'WebPage', about: 'AboutPage', services: 'WebPage', creative: 'WebPage', portfolio: 'CollectionPage', contact: 'ContactPage', blog: 'Blog', article: 'WebPage' };
 
   function injectSEO(site, data = {}) {
     if (!(page in PAGE_PATH)) return;                       // 404 & katalog tersembunyi: tanpa JSON-LD
@@ -556,7 +623,7 @@ ${ctaBand(site)}`;
         sameAs: sameAs.length ? sameAs : undefined, knowsAbout: knows,
         hasOfferCatalog: data.services ? {
           '@type': 'OfferCatalog', name: UI.offerCatalog,
-          itemListElement: data.services.services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.description } }))
+          itemListElement: [...data.services.services, ...((data.services.creative || {}).items || [])].map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.description } }))
         } : undefined
       },
       {
@@ -604,9 +671,11 @@ ${ctaBand(site)}`;
         mainEntity: qs.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } }))
       });
     }
-    if (page === 'services' && data.services) {
-      data.services.services.forEach((s) => graph.push({
-        '@type': 'Service', '@id': abs(`${lp}services.html#${s.id}`), url: abs(`${lp}services.html#${s.id}`),
+    if ((page === 'services' || page === 'creative') && data.services) {
+      const items = page === 'creative' ? data.services.creative.items : data.services.services;
+      const pth = page === 'creative' ? 'creative.html' : 'services.html';
+      items.forEach((s) => graph.push({
+        '@type': 'Service', '@id': abs(`${lp}${pth}#${s.id}`), url: abs(`${lp}${pth}#${s.id}`),
         name: s.title, serviceType: s.title, description: s.description,
         provider: { '@id': orgId }, areaServed: { '@type': 'Country', name: 'Indonesia' }
       }));

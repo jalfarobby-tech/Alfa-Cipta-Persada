@@ -93,5 +93,77 @@
       "title": "Support",
       "text": "Guidance and fixes after the site goes live."
     }
-  ]
+  ],
+  "creative": {
+    "label": "Creative & Brand Solutions",
+    "tagline": "Ideas shaped into experiences.",
+    "items": [
+      {
+        "id": "creative-direction",
+        "short": "Creative concepts, visual strategy, and campaign direction.",
+        "description": "A clear creative direction before any design starts, so every piece tells the same story.",
+        "features": [
+          "Creative concept development",
+          "Visual communication strategy and art direction",
+          "Visual storytelling",
+          "Campaign planning"
+        ]
+      },
+      {
+        "id": "brand-identity",
+        "short": "Visual identity and brand consistency.",
+        "description": "An identity that stays consistent everywhere, from the logo to promotional material.",
+        "features": [
+          "Visual identity and logo application",
+          "Brand guidelines",
+          "Color and typography selection",
+          "Brand visual consistency"
+        ]
+      },
+      {
+        "id": "graphic-design",
+        "short": "Posters, social media content, and promotional material.",
+        "description": "Visual communication that is tidy, easy to read, and ready for any channel.",
+        "features": [
+          "Promotional posters",
+          "Social media design",
+          "Advertising materials and digital campaign assets",
+          "Catalogs and visual communication material"
+        ]
+      },
+      {
+        "id": "motion-graphics",
+        "short": "Promo videos, animation, and visual storytelling.",
+        "description": "Motion that makes the message clearer, not just decoration.",
+        "features": [
+          "Motion graphics and animated advertising",
+          "Promotional videos",
+          "Kinetic typography",
+          "Logo animation"
+        ]
+      },
+      {
+        "id": "audio-production",
+        "short": "Voice-over, music, and sound design.",
+        "description": "Clean, balanced audio that completes your videos and promotional material.",
+        "features": [
+          "Voice-over direction",
+          "Audio editing and mixing",
+          "Background music selection and sound design",
+          "Final audio optimization"
+        ]
+      },
+      {
+        "id": "creative-quality-control",
+        "short": "Quality checks before anything is published.",
+        "description": "A final check so material is consistent, readable, and ready to publish.",
+        "features": [
+          "Visual consistency and design quality",
+          "Readability, proportion, and color",
+          "Audio and rendering checks",
+          "Readiness before publishing"
+        ]
+      }
+    ]
+  }
 }

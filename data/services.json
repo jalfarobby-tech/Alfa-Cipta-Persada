@@ -105,5 +105,97 @@
       "title": "Dukungan",
       "text": "Pendampingan dan perbaikan setelah situs berjalan."
     }
-  ]
+  ],
+  "creative": {
+    "label": "Creative & Brand Solutions",
+    "tagline": "Ideas shaped into experiences.",
+    "formOptions": [
+      "Creative Direction",
+      "Brand Identity",
+      "Graphic Design",
+      "Motion Graphics",
+      "Audio Production",
+      "Complete Creative Campaign"
+    ],
+    "items": [
+      {
+        "id": "creative-direction",
+        "title": "Creative Direction",
+        "icon": "layers",
+        "short": "Konsep kreatif, strategi visual, dan arah campaign.",
+        "description": "Arah kreatif yang jelas sebelum desain dikerjakan, supaya setiap materi bercerita dengan konsisten.",
+        "features": [
+          "Pengembangan konsep kreatif",
+          "Strategi komunikasi visual dan art direction",
+          "Visual storytelling",
+          "Perencanaan campaign"
+        ]
+      },
+      {
+        "id": "brand-identity",
+        "title": "Brand Identity",
+        "icon": "globe",
+        "short": "Identitas visual dan konsistensi brand.",
+        "description": "Identitas yang dipakai konsisten di semua tempat, dari logo sampai materi promosi.",
+        "features": [
+          "Identitas visual dan logo application",
+          "Brand guidelines",
+          "Pemilihan warna dan tipografi",
+          "Konsistensi visual brand"
+        ]
+      },
+      {
+        "id": "graphic-design",
+        "title": "Graphic Design",
+        "icon": "code",
+        "short": "Poster, konten sosial media, dan materi promosi.",
+        "description": "Materi komunikasi visual yang rapi, mudah dibaca, dan siap dipakai di berbagai kanal.",
+        "features": [
+          "Poster promosi",
+          "Desain sosial media",
+          "Advertising materials dan digital campaign assets",
+          "Katalog dan materi komunikasi visual"
+        ]
+      },
+      {
+        "id": "motion-graphics",
+        "title": "Motion Graphics",
+        "icon": "zap",
+        "short": "Video promosi, animasi, dan visual storytelling.",
+        "description": "Gerak yang memperjelas pesan, bukan sekadar menghias.",
+        "features": [
+          "Motion graphic dan animated advertising",
+          "Promotional video",
+          "Kinetic typography",
+          "Logo animation"
+        ]
+      },
+      {
+        "id": "audio-production",
+        "title": "Audio Production",
+        "icon": "message",
+        "short": "Voice-over, musik, dan sound design.",
+        "description": "Audio yang bersih dan seimbang untuk melengkapi video dan materi promosi.",
+        "features": [
+          "Voice-over direction",
+          "Audio editing dan mixing",
+          "Pemilihan background music dan sound design",
+          "Final audio optimization"
+        ]
+      },
+      {
+        "id": "creative-quality-control",
+        "title": "Creative Quality Control",
+        "icon": "check",
+        "short": "Pemeriksaan kualitas sebelum materi dipublikasikan.",
+        "description": "Pemeriksaan akhir agar materi konsisten, terbaca, dan siap dipublikasikan.",
+        "features": [
+          "Konsistensi visual dan kualitas desain",
+          "Keterbacaan, proporsi, dan warna",
+          "Pemeriksaan audio dan rendering",
+          "Kesiapan materi sebelum publikasi"
+        ]
+      }
+    ]
+  }
 }

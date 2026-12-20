@@ -19,6 +19,10 @@
     {
       "id": "linkinbio",
       "label": "Link in Bio"
+    },
+    {
+      "id": "creative",
+      "label": "Creative"
     }
   ],
   "projects": [

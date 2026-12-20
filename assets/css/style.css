@@ -739,116 +739,116 @@ h1,h2,h3,h4{color:#fff}
 }
 
 /* ========== Beranda: tampilan editorial tanpa kotak, tiap bagian punya bentuk sendiri ========== */
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card,:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card,:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .post-card,:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card,:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .faq-item{
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card,:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card,:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .post-card,:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card,:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .faq-item{
   background:none!important;box-shadow:none!important;border-radius:0;transform:none!important}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card::after,:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card::after,:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .post-card::after,:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card::after{display:none}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card::after,:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card::after,:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .post-card::after,:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card::after{display:none}
 
 /* 1. Layanan: indeks bernomor, dua kolom */
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 72px;counter-reset:svc}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card{counter-increment:svc;display:grid;grid-template-columns:46px 1fr 20px;column-gap:16px;align-items:start;padding:28px 0 30px;border:0;border-top:1px solid var(--line);transition:border-color .35s}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card::before{content:counter(svc,decimal-leading-zero);grid-row:1/3;font-size:.72rem;letter-spacing:.2em;color:var(--gray);padding-top:5px;transition:color .35s}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card .icon{display:none}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card h3{grid-column:2;margin:0;font-size:.95rem;transition:transform .35s var(--ease),color .35s}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card p{grid-column:2;margin:8px 0 0;font-size:.88rem;max-width:44ch}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card .card-link{grid-column:3;grid-row:1/3;margin:3px 0 0;font-size:0;gap:0;color:var(--gray);transition:color .35s}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card:hover{border-top-color:var(--silver)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card:hover::before,:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card:hover .card-link{color:#fff}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card:hover h3{transform:translateX(4px)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 72px;counter-reset:svc}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card{counter-increment:svc;display:grid;grid-template-columns:46px 1fr 20px;column-gap:16px;align-items:start;padding:28px 0 30px;border:0;border-top:1px solid var(--line);transition:border-color .35s}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card::before{content:counter(svc,decimal-leading-zero);grid-row:1/3;font-size:.72rem;letter-spacing:.2em;color:var(--gray);padding-top:5px;transition:color .35s}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card .icon{display:none}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card h3{grid-column:2;margin:0;font-size:.95rem;transition:transform .35s var(--ease),color .35s}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card p{grid-column:2;margin:8px 0 0;font-size:.88rem;max-width:44ch}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card .card-link{grid-column:3;grid-row:1/3;margin:3px 0 0;font-size:0;gap:0;color:var(--gray);transition:color .35s}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card:hover{border-top-color:var(--silver)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card:hover::before,:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card:hover .card-link{color:#fff}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card:hover h3{transform:translateX(4px)}
 
 /* 2. Portfolio: satu karya besar, dua karya pendamping, keterangan di bawah gambar */
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid{grid-template-columns:1.45fr 1fr;grid-template-rows:auto auto;gap:40px 48px}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card{display:block;padding:0;border:0;overflow:visible}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card:first-child{grid-row:1/3}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .thumb{border:1px solid var(--line-strong);border-radius:6px;transition:border-color .35s}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card:hover .thumb{border-color:var(--silver)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-body{padding:16px 2px 0}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-body h3{margin:8px 0 0;font-size:.92rem}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card:not(:first-child) .project-body p,:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-body .tags{display:none}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card:first-child .project-body h3{font-size:1.05rem}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card:first-child .project-body p{margin-top:10px;max-width:52ch}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .tag{border:0;padding:0;background:none;color:var(--gray);letter-spacing:.2em}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid{grid-template-columns:1.45fr 1fr;grid-template-rows:auto auto;gap:40px 48px}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card{display:block;padding:0;border:0;overflow:visible}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card:first-child{grid-row:1/3}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .thumb{border:1px solid var(--line-strong);border-radius:6px;transition:border-color .35s}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card:hover .thumb{border-color:var(--silver)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-body{padding:16px 2px 0}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-body h3{margin:8px 0 0;font-size:.92rem}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card:not(:first-child) .project-body p,:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-body .tags{display:none}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card:first-child .project-body h3{font-size:1.05rem}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card:first-child .project-body p{margin-top:10px;max-width:52ch}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .tag{border:0;padding:0;background:none;color:var(--gray);letter-spacing:.2em}
 
 /* 3. Stack: daftar definisi, nama kelompok di kiri dan isi mengalir di kanan */
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-grid{display:block;border-top:1px solid var(--line)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card{display:grid;grid-template-columns:230px 1fr;gap:12px 32px;align-items:baseline;padding:22px 0;border:0;border-bottom:1px solid var(--line)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card .icon{display:none}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card h3{margin:0;font-size:.74rem;letter-spacing:.22em;color:var(--gray)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card .chips{gap:6px 0}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card .chips li{padding:0;border:0;border-radius:0;background:none;font-size:.92rem;color:var(--silver)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card .chips li:not(:last-child)::after{content:"/";margin:0 12px;color:var(--line-strong)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card .chips li:hover{background:none;color:#fff}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-grid{display:block;border-top:1px solid var(--line)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card{display:grid;grid-template-columns:230px 1fr;gap:12px 32px;align-items:baseline;padding:22px 0;border:0;border-bottom:1px solid var(--line)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card .icon{display:none}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card h3{margin:0;font-size:.74rem;letter-spacing:.22em;color:var(--gray)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card .chips{gap:6px 0}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card .chips li{padding:0;border:0;border-radius:0;background:none;font-size:.92rem;color:var(--silver)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card .chips li:not(:last-child)::after{content:"/";margin:0 12px;color:var(--line-strong)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card .chips li:hover{background:none;color:#fff}
 
 /* 4. Blog: daftar dengan tanggal di kiri */
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list{display:block;border-top:1px solid var(--line)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .post-card{display:grid;grid-template-columns:170px 1fr 20px;column-gap:32px;row-gap:8px;align-items:start;padding:28px 0;border:0;border-bottom:1px solid var(--line);transition:border-color .35s}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .post-meta{grid-column:1;grid-row:1/3;flex-direction:column;gap:4px}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .post-meta span+span::before{display:none}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list h3{grid-column:2;margin:0;font-size:1.02rem;transition:transform .35s var(--ease)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list p{grid-column:2;margin:0;max-width:62ch}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .tags{display:none}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .card-link{grid-column:3;grid-row:1/3;margin:2px 0 0;font-size:0;gap:0;color:var(--gray)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .post-card:hover{border-bottom-color:var(--silver)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .post-card:hover h3{transform:translateX(4px)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .post-card:hover .card-link{color:#fff}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list{display:block;border-top:1px solid var(--line)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .post-card{display:grid;grid-template-columns:170px 1fr 20px;column-gap:32px;row-gap:8px;align-items:start;padding:28px 0;border:0;border-bottom:1px solid var(--line);transition:border-color .35s}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .post-meta{grid-column:1;grid-row:1/3;flex-direction:column;gap:4px}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .post-meta span+span::before{display:none}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list h3{grid-column:2;margin:0;font-size:1.02rem;transition:transform .35s var(--ease)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list p{grid-column:2;margin:0;max-width:62ch}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .tags{display:none}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .card-link{grid-column:3;grid-row:1/3;margin:2px 0 0;font-size:0;gap:0;color:var(--gray)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .post-card:hover{border-bottom-color:var(--silver)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .post-card:hover h3{transform:translateX(4px)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .post-card:hover .card-link{color:#fff}
 
 /* 5. FAQ: baris bergaris, tanpa kotak */
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .faq{gap:0;border-bottom:1px solid var(--line)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .faq-item{border:0;border-top:1px solid var(--line)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .faq-item[open]{border-top-color:var(--silver)}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .faq-item summary{padding:22px 0}
-:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .faq-a{padding:0 0 22px}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .faq{gap:0;border-bottom:1px solid var(--line)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .faq-item{border:0;border-top:1px solid var(--line)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .faq-item[open]{border-top-color:var(--silver)}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .faq-item summary{padding:22px 0}
+:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .faq-a{padding:0 0 22px}
 
 @media (max-width:860px){
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list{display:block}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card{grid-template-columns:30px 1fr 16px;column-gap:12px;padding:16px 0;align-items:center}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card::before{grid-row:1/3;padding-top:0}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card .icon{display:none}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card h3{font-size:.8rem}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card p{margin-top:3px}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list .service-card:last-child{border-bottom:1px solid var(--line)}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list{display:block}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card{grid-template-columns:30px 1fr 16px;column-gap:12px;padding:16px 0;align-items:center}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card::before{grid-row:1/3;padding-top:0}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card .icon{display:none}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card h3{font-size:.8rem}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card p{margin-top:3px}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list .service-card:last-child{border-bottom:1px solid var(--line)}
 
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid{display:block}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card,:is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card:first-child{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card:last-child{border-bottom:1px solid var(--line)}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .thumb{height:68px;aspect-ratio:auto;border-radius:6px}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-body{padding:0}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card:first-child .project-body h3{font-size:.8rem}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .pf-grid .project-card:first-child .project-body p{display:none}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid{display:block}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card,:is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card:first-child{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card:last-child{border-bottom:1px solid var(--line)}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .thumb{height:68px;aspect-ratio:auto;border-radius:6px}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-body{padding:0}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card:first-child .project-body h3{font-size:.8rem}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .pf-grid .project-card:first-child .project-body p{display:none}
 
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card{grid-template-columns:1fr;gap:8px;padding:16px 0}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card .chips li{font-size:.84rem}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card .chips li:not(:last-child)::after{margin:0 9px}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card{grid-template-columns:1fr;gap:8px;padding:16px 0}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card .chips li{font-size:.84rem}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card .chips li:not(:last-child)::after{margin:0 9px}
 
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .post-card{grid-template-columns:1fr 16px;column-gap:14px;padding:16px 0;align-items:center}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .post-meta{grid-column:1;grid-row:1;flex-direction:row;gap:4px 12px}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list h3{grid-column:1;grid-row:2;font-size:.88rem;margin-top:2px}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list p{display:none}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .card-link{grid-column:2;grid-row:1/3}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .post-card{grid-template-columns:1fr 16px;column-gap:14px;padding:16px 0;align-items:center}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .post-meta{grid-column:1;grid-row:1;flex-direction:row;gap:4px 12px}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list h3{grid-column:1;grid-row:2;font-size:.88rem;margin-top:2px}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list p{display:none}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .card-link{grid-column:2;grid-row:1/3}
 
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .faq-item summary{padding:16px 0}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .faq-item summary{padding:16px 0}
 }
 @media (min-width:861px) and (max-width:1020px){
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .svc-list{gap:0 40px}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .stack-card{grid-template-columns:170px 1fr}
-  :is([data-page=home],[data-page=about],[data-page=services],[data-page=blog]) .post-list .post-card{grid-template-columns:130px 1fr 20px;column-gap:24px}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .svc-list{gap:0 40px}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .stack-card{grid-template-columns:170px 1fr}
+  :is([data-page=home],[data-page=about],:is([data-page=services],[data-page=creative]),[data-page=blog]) .post-list .post-card{grid-template-columns:130px 1fr 20px;column-gap:24px}
 }
 
 
 /* ========== Halaman lain: editorial, masing-masing dengan bentuk sendiri ========== */
-:is([data-page=about],[data-page=services],[data-page=portfolio],[data-page=contact]) :is(.service-detail,.project-card,.values-list .card,.info-card){
+:is([data-page=about],:is([data-page=services],[data-page=creative]),[data-page=portfolio],[data-page=contact]) :is(.service-detail,.project-card,.values-list .card,.info-card){
   background:none!important;box-shadow:none!important;border-radius:0;transform:none!important}
-:is([data-page=about],[data-page=services],[data-page=portfolio],[data-page=contact]) :is(.service-detail,.project-card,.values-list .card,.info-card)::after{display:none}
+:is([data-page=about],:is([data-page=services],[data-page=creative]),[data-page=portfolio],[data-page=contact]) :is(.service-detail,.project-card,.values-list .card,.info-card)::after{display:none}
 
 /* Layanan: buku besar, nomor di kiri, uraian di tengah, rincian di kanan */
-[data-page=services] .svc-detail{display:block;counter-reset:sd;border-top:1px solid var(--line)}
-[data-page=services] .service-detail{counter-increment:sd;display:grid;grid-template-columns:64px minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,4vw,56px);padding:46px 0;border:0;border-bottom:1px solid var(--line);overflow:visible;transition:border-color .35s}
-[data-page=services] .service-detail::before{content:counter(sd,decimal-leading-zero);grid-column:1;grid-row:1/4;font-size:.74rem;letter-spacing:.2em;color:var(--gray);padding-top:8px}
-[data-page=services] .service-detail .icon{display:none}
-[data-page=services] .service-detail h2{grid-column:2;grid-row:1;margin:0 0 12px;font-size:clamp(1.15rem,2.2vw,1.45rem)}
-[data-page=services] .service-detail .lead{grid-column:2;grid-row:2;max-width:46ch}
-[data-page=services] .service-detail .checklist{grid-column:3;grid-row:1/4;margin:0;padding-top:6px;align-content:start}
-[data-page=services] .service-detail .card-foot{grid-column:2;grid-row:3;padding-top:26px;align-self:end}
-[data-page=services] .service-detail:hover{border-bottom-color:var(--silver)}
+:is([data-page=services],[data-page=creative]) .svc-detail{display:block;counter-reset:sd;border-top:1px solid var(--line)}
+:is([data-page=services],[data-page=creative]) .service-detail{counter-increment:sd;display:grid;grid-template-columns:64px minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,4vw,56px);padding:46px 0;border:0;border-bottom:1px solid var(--line);overflow:visible;transition:border-color .35s}
+:is([data-page=services],[data-page=creative]) .service-detail::before{content:counter(sd,decimal-leading-zero);grid-column:1;grid-row:1/4;font-size:.74rem;letter-spacing:.2em;color:var(--gray);padding-top:8px}
+:is([data-page=services],[data-page=creative]) .service-detail .icon{display:none}
+:is([data-page=services],[data-page=creative]) .service-detail h2{grid-column:2;grid-row:1;margin:0 0 12px;font-size:clamp(1.15rem,2.2vw,1.45rem)}
+:is([data-page=services],[data-page=creative]) .service-detail .lead{grid-column:2;grid-row:2;max-width:46ch}
+:is([data-page=services],[data-page=creative]) .service-detail .checklist{grid-column:3;grid-row:1/4;margin:0;padding-top:6px;align-content:start}
+:is([data-page=services],[data-page=creative]) .service-detail .card-foot{grid-column:2;grid-row:3;padding-top:26px;align-self:end}
+:is([data-page=services],[data-page=creative]) .service-detail:hover{border-bottom-color:var(--silver)}
 
 /* Portofolio: galeri dua kolom, gambar besar dan keterangan di bawahnya */
 [data-page=portfolio] .pf-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px clamp(28px,5vw,64px)}
@@ -880,10 +880,10 @@ h1,h2,h3,h4{color:#fff}
 [data-page=contact] .info-list li+li{margin-top:26px}
 
 @media (max-width:860px){
-  [data-page=services] .service-detail{grid-template-columns:1fr;grid-template-rows:none;padding:30px 0}
-  [data-page=services] .service-detail::before{grid-row:auto;grid-column:1;padding:0 0 12px}
-  [data-page=services] .service-detail h2,[data-page=services] .service-detail .lead,[data-page=services] .service-detail .checklist,[data-page=services] .service-detail .card-foot{grid-column:1;grid-row:auto}
-  [data-page=services] .service-detail .checklist{margin-top:20px;padding-top:0}
+  :is([data-page=services],[data-page=creative]) .service-detail{grid-template-columns:1fr;grid-template-rows:none;padding:30px 0}
+  :is([data-page=services],[data-page=creative]) .service-detail::before{grid-row:auto;grid-column:1;padding:0 0 12px}
+  :is([data-page=services],[data-page=creative]) .service-detail h2,:is([data-page=services],[data-page=creative]) .service-detail .lead,:is([data-page=services],[data-page=creative]) .service-detail .checklist,:is([data-page=services],[data-page=creative]) .service-detail .card-foot{grid-column:1;grid-row:auto}
+  :is([data-page=services],[data-page=creative]) .service-detail .checklist{margin-top:20px;padding-top:0}
   [data-page=portfolio] .pf-gallery{grid-template-columns:1fr;gap:40px}
   [data-page=portfolio] .filters{gap:4px 20px;margin-bottom:32px}
   [data-page=about] .values-list{display:block}
@@ -998,28 +998,28 @@ h1,h2,h3,h4{color:#fff}
 
 /* Layanan di HP: ringkas, tetap mudah dipindai */
 @media (max-width:640px){
-  [data-page=services]{--section-y:44px}
-  [data-page=services] .page-hero{padding-block:40px 18px}
-  [data-page=services] .page-hero p{margin-top:14px}
-  [data-page=services] .page-hero::after{height:60px}
-  [data-page=services] .service-detail{padding:26px 0 24px}
-  [data-page=services] .service-detail::before{padding-bottom:8px}
-  [data-page=services] .service-detail h2{font-size:1.08rem;margin-bottom:8px}
-  [data-page=services] .service-detail .lead{font-size:.92rem;line-height:1.65}
-  [data-page=services] .service-detail .checklist{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
-  [data-page=services] .service-detail .checklist li{font-size:.8rem;gap:0;color:var(--gray);align-items:center}
-  [data-page=services] .service-detail .checklist li::before{content:"";width:3px;height:3px;background:var(--silver);margin-right:8px;flex:none;opacity:.7}
-  [data-page=services] .service-detail .checklist svg{display:none}
-  [data-page=services] .service-detail .card-foot{padding-top:16px}
-  [data-page=services] .service-detail .card-foot .btn{padding:10px 18px;font-size:.66rem}
-  [data-page=services] .process{display:block;gap:0;margin-left:4px;border-left:1px solid var(--line-strong)}
-  [data-page=services] .process li{padding:0 0 22px 22px;border-top:0}
-  [data-page=services] .process li:last-child{padding-bottom:0}
-  [data-page=services] .process li::before{top:6px;left:-4px}
-  [data-page=services] .process .step-no{display:inline;font-size:.9rem;margin-right:10px}
-  [data-page=services] .process h3{display:inline;margin:0;font-size:.82rem}
-  [data-page=services] .process p{margin-top:6px;font-size:.84rem;line-height:1.6}
-  [data-page=services] .section-head,[data-page=services] .sec-head{margin-bottom:26px}
+  :is([data-page=services],[data-page=creative]){--section-y:44px}
+  :is([data-page=services],[data-page=creative]) .page-hero{padding-block:40px 18px}
+  :is([data-page=services],[data-page=creative]) .page-hero p{margin-top:14px}
+  :is([data-page=services],[data-page=creative]) .page-hero::after{height:60px}
+  :is([data-page=services],[data-page=creative]) .service-detail{padding:26px 0 24px}
+  :is([data-page=services],[data-page=creative]) .service-detail::before{padding-bottom:8px}
+  :is([data-page=services],[data-page=creative]) .service-detail h2{font-size:1.08rem;margin-bottom:8px}
+  :is([data-page=services],[data-page=creative]) .service-detail .lead{font-size:.92rem;line-height:1.65}
+  :is([data-page=services],[data-page=creative]) .service-detail .checklist{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
+  :is([data-page=services],[data-page=creative]) .service-detail .checklist li{font-size:.8rem;gap:0;color:var(--gray);align-items:center}
+  :is([data-page=services],[data-page=creative]) .service-detail .checklist li::before{content:"";width:3px;height:3px;background:var(--silver);margin-right:8px;flex:none;opacity:.7}
+  :is([data-page=services],[data-page=creative]) .service-detail .checklist svg{display:none}
+  :is([data-page=services],[data-page=creative]) .service-detail .card-foot{padding-top:16px}
+  :is([data-page=services],[data-page=creative]) .service-detail .card-foot .btn{padding:10px 18px;font-size:.66rem}
+  :is([data-page=services],[data-page=creative]) .process{display:block;gap:0;margin-left:4px;border-left:1px solid var(--line-strong)}
+  :is([data-page=services],[data-page=creative]) .process li{padding:0 0 22px 22px;border-top:0}
+  :is([data-page=services],[data-page=creative]) .process li:last-child{padding-bottom:0}
+  :is([data-page=services],[data-page=creative]) .process li::before{top:6px;left:-4px}
+  :is([data-page=services],[data-page=creative]) .process .step-no{display:inline;font-size:.9rem;margin-right:10px}
+  :is([data-page=services],[data-page=creative]) .process h3{display:inline;margin:0;font-size:.82rem}
+  :is([data-page=services],[data-page=creative]) .process p{margin-top:6px;font-size:.84rem;line-height:1.6}
+  :is([data-page=services],[data-page=creative]) .section-head,:is([data-page=services],[data-page=creative]) .sec-head{margin-bottom:26px}
 }
 
 /* Layanan: ilustrasi garis tipis per layanan, satu gaya dengan "Cara Kami Bekerja" */
@@ -1031,13 +1031,13 @@ h1,h2,h3,h4{color:#fff}
   .js .service-detail.is-visible .svc-art .d{animation:fl-draw 1.1s var(--ease) forwards;animation-delay:calc(var(--i,0)*.1s + .25s)}
 }
 @media (min-width:1021px){
-  [data-page=services] .service-detail{grid-template-columns:64px minmax(0,.9fr) minmax(0,1.1fr) 150px}
-  [data-page=services] .svc-art{display:block;grid-column:4;grid-row:1/4;align-self:center;opacity:.9}
+  :is([data-page=services],[data-page=creative]) .service-detail{grid-template-columns:64px minmax(0,.9fr) minmax(0,1.1fr) 150px}
+  :is([data-page=services],[data-page=creative]) .svc-art{display:block;grid-column:4;grid-row:1/4;align-self:center;opacity:.9}
 }
 @media (max-width:640px){
-  [data-page=services] .service-detail{position:relative}
-  [data-page=services] .svc-art{display:block;position:absolute;right:0;top:22px;width:84px;opacity:.85}
-  [data-page=services] .service-detail h2{padding-right:92px}
+  :is([data-page=services],[data-page=creative]) .service-detail{position:relative}
+  :is([data-page=services],[data-page=creative]) .svc-art{display:block;position:absolute;right:0;top:22px;width:84px;opacity:.85}
+  :is([data-page=services],[data-page=creative]) .service-detail h2{padding-right:92px}
 }
 
 /* Blog: ilustrasi garis tipis per artikel */
@@ -1081,4 +1081,64 @@ h1,h2,h3,h4{color:#fff}
   .steps3 .no{display:inline;font-size:1rem;margin-right:10px;-webkit-text-stroke:0;color:var(--silver)}
   .steps3 h3{display:inline;margin:0;font-size:.84rem}
   .steps3 p{margin-top:6px;font-size:.86rem;line-height:1.6}
+}
+
+
+/* Creative & Brand Solutions: dua kelompok layanan, kartu enam pilar, halaman detail */
+.group-head{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:clamp(24px,4vw,56px);align-items:start;padding-bottom:36px}
+.group-no{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:200;line-height:1;letter-spacing:-.02em;color:var(--silver)}
+.group-head h2{font-size:clamp(1.25rem,2.6vw,1.8rem);margin:0 0 10px}
+.group-head p{max-width:58ch;margin:0}
+.group-head .group-tag{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);margin:0 0 12px}
+.cr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.cr-card{position:relative;display:flex;flex-direction:column;padding:30px 24px 30px 0;border-bottom:1px solid var(--line);transition:border-color .35s}
+.cr-card:hover{border-bottom-color:var(--silver)}
+.cr-art{color:var(--silver);width:100%;max-width:190px;margin-bottom:22px;opacity:.9}
+.cr-art svg{width:100%;height:auto;display:block}
+.cr-art .d{stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .js .cr-art .d{stroke-dashoffset:1}
+  .js .cr-card.is-visible .cr-art .d{animation:fl-draw 1.1s var(--ease) forwards;animation-delay:calc(var(--i,0)*.1s + .25s)}
+}
+.cr-no{font-size:.72rem;letter-spacing:.2em;color:var(--gray);margin-bottom:10px}
+.cr-card h3{font-size:1.02rem;margin:0 0 8px}
+.cr-card p{font-size:.9rem;max-width:34ch;margin:0}
+.cr-card .card-link{margin-top:auto;padding-top:22px}
+.cr-card .card-link::after{content:"";position:absolute;inset:0}
+.cr-all{margin-top:34px}
+@media (min-width:1021px){
+  .cr-card:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+}
+@media (max-width:1020px){
+  .cr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cr-card:nth-child(2n){padding-left:24px;border-left:1px solid var(--line)}
+}
+.cr-intro{max-width:64ch}
+.cr-intro h2{font-size:clamp(1.3rem,2.8vw,1.9rem);margin:12px 0 16px}
+.cr-intro p{font-size:1rem;line-height:1.8}
+.cr-campaign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.cr-campaign h2{font-size:clamp(1.2rem,2.4vw,1.6rem);margin:12px 0 14px}
+.cr-campaign p{max-width:46ch}
+.cr-band-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;border-top:1px solid var(--line);padding-top:48px}
+.cr-band h2{font-size:clamp(1.25rem,2.6vw,1.8rem);margin:12px 0 14px}
+.cr-band p{max-width:46ch}
+.cr-band .btn-row{margin-top:26px}
+.cr-list{list-style:none;margin:0;padding:0;counter-reset:cr;border-top:1px solid var(--line)}
+.cr-list li{counter-increment:cr;border-bottom:1px solid var(--line)}
+.cr-list a{display:flex;gap:18px;align-items:baseline;padding:15px 0;color:var(--silver);font-size:.92rem;transition:color .3s,padding-left .3s var(--ease)}
+.cr-list a::before{content:counter(cr,decimal-leading-zero);font-size:.7rem;letter-spacing:.2em;color:var(--gray)}
+.cr-list a:hover{color:#fff;padding-left:6px}
+@media (max-width:860px){
+  .cr-campaign,.cr-band-in{grid-template-columns:1fr;gap:28px}
+  .cr-band-in{padding-top:36px}
+}
+@media (max-width:640px){
+  .group-head{grid-template-columns:34px minmax(0,1fr);column-gap:16px;padding-bottom:24px}
+  .group-no{font-size:1.5rem}
+  .cr-grid{grid-template-columns:1fr}
+  .cr-card,.cr-card:nth-child(2n){padding:24px 0 22px;border-left:0}
+  .cr-art{position:absolute;right:0;top:22px;width:84px;margin:0;opacity:.85}
+  .cr-card h3,.cr-card p{padding-right:96px}
+  .cr-card p{font-size:.88rem}
+  .cr-card .card-link{padding-top:14px}
 }

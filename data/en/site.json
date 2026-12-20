@@ -102,6 +102,12 @@
           "text": "Clear data and tidy processes help the business grow in a more measurable way."
         }
       ]
+    },
+    "creativeIntro": {
+      "eyebrow": "Creative Services",
+      "title": "Creative & Brand Solutions",
+      "text": "Besides websites and systems, we also handle brand identity, design, motion graphics, and audio. Ideas shaped into experiences.",
+      "cta": "View Creative Services"
     }
   },
   "about": {
@@ -170,12 +176,23 @@
     "hero": {
       "eyebrow": "Services",
       "title": "Our Services",
-      "text": "Six services you can use separately or combine as your business grows."
+      "text": "Two sets of skills that complement each other: building the digital system, then shaping the identity and material that communicates it."
     },
     "process": {
       "eyebrow": "Workflow",
       "title": "From Idea to Launch",
       "text": "A clear process keeps projects on schedule with few surprises."
+    },
+    "groups": {
+      "a": {
+        "title": "Software & Digital Solutions",
+        "text": "Websites, systems, applications, dashboards, and automation for how a business runs and grows."
+      },
+      "b": {
+        "title": "Creative & Brand Solutions",
+        "text": "Visual identity and communication material that makes a business easier to recognize and trust.",
+        "all": "All Creative Services"
+      }
     }
   },
   "portfolioPage": {
@@ -295,7 +312,8 @@
       "services": "Services",
       "portfolio": "Selected Work",
       "contact": "Contact",
-      "blog": "Blog"
+      "blog": "Blog",
+      "creative": "Creative & Brand Solutions"
     },
     "cardTitle": "Tell us what you need",
     "cardSub": "Tell us briefly, we will help map out the solution.",
@@ -305,7 +323,12 @@
     "caseNeed": "Need",
     "caseSolution": "Solution",
     "caseResult": "Outcome",
-    "tabWork": "Work"
+    "tabWork": "Work",
+    "learnService": "Learn More",
+    "formGroupSoftware": "Software & Digital Solutions",
+    "formGroupCreative": "Creative & Brand Solutions",
+    "projClient": "Client",
+    "projRole": "Role and scope"
   },
   "seo": {
     "pages": {
@@ -318,8 +341,8 @@
         "description": "Meet Joanda Alfarobby, the Software Developer behind Alfa Cipta Persada: how we work, the technology we use (MySQL, Supabase, Firebase), and what we have built."
       },
       "services": {
-        "title": "Website, System & Application Services | Alfa Cipta Persada",
-        "description": "Web development, information systems, applications, business dashboards, automation, and digital solutions, with a clear workflow from consultation to launch."
+        "title": "Website, System, App & Creative Services | Alfa Cipta Persada",
+        "description": "Web development, information systems, apps, dashboards, automation, plus creative and branding services: visual identity, design, motion graphics, and audio."
       },
       "portfolio": {
         "title": "Selected Work: Websites, Dashboards & Systems | Alfa Cipta Persada",
@@ -332,7 +355,45 @@
       "blog": {
         "title": "Blog: Website, System & SEO Guides | Alfa Cipta Persada",
         "description": "Practical articles on website costs, information systems for business, and SEO (Search Engine Optimization) from Alfa Cipta Persada."
+      },
+      "creative": {
+        "title": "Creative & Brand Solutions: Branding, Design & Motion | Alfa Cipta Persada",
+        "description": "Creative direction, brand identity, graphic design, motion graphics, and audio production from Alfa Cipta Persada. Ideas shaped into experiences."
       }
+    }
+  },
+  "creativePage": {
+    "hero": {
+      "eyebrow": "Creative & Brand Solutions",
+      "title": "Ideas shaped into experiences.",
+      "text": "Creative and branding services that work together with Software & Digital Solutions, from visual identity to full campaigns."
+    },
+    "intro": {
+      "eyebrow": "Approach",
+      "title": "One direction for every piece",
+      "text": "We help businesses build a stronger digital presence and visual identity. These creative services are part of our website and system work, so your identity, promotional material, and digital products come from the same direction."
+    },
+    "servicesTitle": {
+      "eyebrow": "Six Services",
+      "title": "From concept to ready to publish",
+      "text": "Use one service on its own or combine them to fit what you need."
+    },
+    "campaign": {
+      "eyebrow": "Complete Creative Campaign",
+      "title": "One campaign, one workflow",
+      "text": "When a need spans several services, we bring them together in one workflow so the final result stays consistent.",
+      "items": [
+        "Creative direction and campaign concept",
+        "Identity and design of the material",
+        "Motion graphics and audio",
+        "Quality check before publishing"
+      ]
+    },
+    "work": {
+      "eyebrow": "Work",
+      "title": "Creative work examples",
+      "text": "Creative work will appear in Selected Work once the material is final and approved for publishing.",
+      "cta": "View Selected Work"
     }
   }
 }

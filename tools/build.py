@@ -18,9 +18,9 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGS = ['id', 'en']
 SKIP = {'id': 'Lewati ke konten', 'en': 'Skip to content'}
 # halaman dasar yang punya padanan di semua bahasa: kunci -> (file, kedalaman folder)
-BASE = {'home': ('index.html', 0), 'about': ('about.html', 0), 'services': ('services.html', 0),
+BASE = {'home': ('index.html', 0), 'about': ('about.html', 0), 'services': ('services.html', 0), 'creative': ('creative.html', 0),
         'portfolio': ('portfolio.html', 0), 'contact': ('contact.html', 0), 'blog': ('blog/index.html', 1)}
-PRIO = {'home': '1.0', 'services': '0.9', 'portfolio': '0.8', 'contact': '0.8', 'about': '0.7', 'blog': '0.7'}
+PRIO = {'home': '1.0', 'services': '0.9', 'creative': '0.8', 'portfolio': '0.8', 'contact': '0.8', 'about': '0.7', 'blog': '0.7'}
 esc = lambda s: (s or '').replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;').replace('>', '&gt;')
 
 def load(p): return json.loads((ROOT / p).read_text(encoding='utf8'))

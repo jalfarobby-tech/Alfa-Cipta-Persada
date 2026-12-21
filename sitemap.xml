@@ -57,6 +57,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alfacipta.my.id/blog/"/>
   </url>
   <url>
+    <loc>https://alfacipta.my.id/work/jastipkuy-campaign.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://alfacipta.my.id/work/jastipkuy-campaign.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alfacipta.my.id/en/work/jastipkuy-campaign.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alfacipta.my.id/work/jastipkuy-campaign.html"/>
+  </url>
+  <url>
     <loc>https://alfacipta.my.id/blog/biaya-membuat-website-company-profile.html</loc>
     <lastmod>2026-10-30</lastmod>
     <priority>0.6</priority>
@@ -135,6 +143,14 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://alfacipta.my.id/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://alfacipta.my.id/en/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alfacipta.my.id/blog/"/>
+  </url>
+  <url>
+    <loc>https://alfacipta.my.id/en/work/jastipkuy-campaign.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://alfacipta.my.id/work/jastipkuy-campaign.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alfacipta.my.id/en/work/jastipkuy-campaign.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alfacipta.my.id/work/jastipkuy-campaign.html"/>
   </url>
   <url>
     <loc>https://alfacipta.my.id/en/blog/biaya-membuat-website-company-profile.html</loc>

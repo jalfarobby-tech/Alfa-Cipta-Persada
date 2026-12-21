@@ -48,6 +48,7 @@
         {
           "type": "image",
           "src": "assets/img/projects/justipkuy-poster-vertical.webp",
+          "small": "assets/img/projects/justipkuy-poster-vertical-360.webp",
           "w": 720,
           "h": 1280,
           "alt": "Poster vertikal jastipkuy bertuliskan “Tinggal titip. Biar kami yang cari.” dengan foto tas belanja dan kotak hadiah, label pesanan, serta tombol Order via WhatsApp.",
@@ -56,23 +57,113 @@
         {
           "type": "video",
           "poster": "assets/img/projects/justipkuy-video-poster.webp",
+          "posterSmall": "assets/img/projects/justipkuy-video-poster-360.webp",
           "mp4": "assets/video/justipkuy-motion-promo.mp4",
-          "webm": "assets/video/justipkuy-motion-promo.webm",
-          "alt": "Motion promo vertikal jastipkuy: balon chat “Kak, titip ini ya”, label pesanan, lalu poster Tinggal titip.",
-          "caption": "Motion promo · 14 detik",
+          "mp4Small": "assets/video/justipkuy-motion-promo-480.mp4",
           "w": 720,
-          "h": 1280
+          "h": 1280,
+          "alt": "Motion promo vertikal jastipkuy: balon chat “Kak, titip ini ya”, label pesanan, lalu poster Tinggal titip.",
+          "caption": "Motion promo · 14 detik"
         },
         {
           "type": "image",
           "src": "assets/img/projects/justipkuy-poster-square.webp",
+          "small": "assets/img/projects/justipkuy-poster-square-360.webp",
           "w": 720,
           "h": 720,
-          "center": true,
           "alt": "Poster persegi jastipkuy dengan judul “Tinggal titip.”, label pesanan, dan foto tas belanja di sisi kanan.",
           "caption": "Poster persegi · 1080 × 1080"
         }
-      ]
+      ],
+      "caseStudy": {
+        "slug": "jastipkuy-campaign",
+        "og": "assets/img/projects/justipkuy-og.jpg",
+        "seo": {
+          "title": "jastipkuy: Poster & Motion Graphics | Alfa Cipta Persada",
+          "description": "Studi kasus promosi jastipkuy: adaptasi identitas brand, poster vertikal dan persegi, plus motion graphic 14 detik dari Creative & Brand Solutions ACP."
+        },
+        "eyebrow": "Studi Kasus · Creative & Brand Solutions",
+        "scope": {
+          "title": "Lingkup pekerjaan",
+          "items": [
+            {
+              "title": "Brand Identity Adaptation",
+              "text": "Identitas jastipkuy (krem, oranye, huruf tebal, dan label pesanan) diterapkan konsisten di semua materi."
+            },
+            {
+              "title": "Graphic Design",
+              "text": "Tata letak dengan hierarki jelas: judul, tagline, foto produk, lalu ajakan memesan."
+            },
+            {
+              "title": "Promotional Poster Design",
+              "text": "Satu konsep dalam dua format, vertikal dan persegi, dengan komposisi yang disesuaikan."
+            },
+            {
+              "title": "Motion Graphics",
+              "text": "Animasi 14 detik yang menyampaikan pesan bertahap: pesan masuk, label pesanan, lalu poster utama."
+            }
+          ]
+        },
+        "deliverables": {
+          "title": "Output",
+          "items": [
+            {
+              "title": "Poster vertikal",
+              "spec": "1080 × 1920 px"
+            },
+            {
+              "title": "Poster persegi",
+              "spec": "1080 × 1080 px"
+            },
+            {
+              "title": "Motion promo vertikal",
+              "spec": "MP4 · 14 detik"
+            }
+          ]
+        },
+        "video": {
+          "title": "Motion promo",
+          "text": "Pesan masuk lebih dulu, disusul label pesanan, lalu poster utama muncul penuh. Urutan ini membuat satu ide dibaca dalam hitungan detik.",
+          "hint": "Video tidak diputar otomatis. Ketuk untuk memutar.",
+          "play": "Putar video",
+          "duration": "0:14"
+        },
+        "square": {
+          "title": "Poster persegi",
+          "text": "Konsep yang sama untuk feed: judul di kiri, foto produk di kanan, dan tombol pesan di bagian bawah."
+        },
+        "palette": {
+          "title": "Palet dan huruf",
+          "text": "Warna dan gaya huruf yang dipakai di seluruh materi.",
+          "colors": [
+            {
+              "name": "Krem",
+              "hex": "#F3ECE0"
+            },
+            {
+              "name": "Oranye",
+              "hex": "#D65A28"
+            },
+            {
+              "name": "Arang",
+              "hex": "#1C1814"
+            },
+            {
+              "name": "Putih",
+              "hex": "#FFFFFF"
+            }
+          ],
+          "type": "Judul sans-serif tebal, tagline serif miring."
+        },
+        "cta": {
+          "title": "Butuh materi promosi yang konsisten?",
+          "text": "Ceritakan kebutuhan Anda. Kami bantu dari arah kreatif sampai materi siap tayang.",
+          "services": "Layanan terkait",
+          "cta": "Lihat Creative & Brand Solutions"
+        },
+        "back": "Kembali ke Pilihan Karya",
+        "view": "Lihat studi kasus"
+      }
     },
     {
       "id": "icabeee-dashboard",

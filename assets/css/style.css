@@ -1146,13 +1146,12 @@ h1,h2,h3,h4{color:#fff}
   .group-head{grid-template-columns:34px minmax(0,1fr);column-gap:16px;padding-bottom:24px}
   .group-no{font-size:1.5rem}
   .cr-grid{grid-template-columns:1fr;gap:0}
-  .cr-card{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:18px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+  .cr-card{display:block;padding:22px 0;border-top:1px solid var(--line)}
   .cr-card:last-child{border-bottom:1px solid var(--line)}
   .cr-art{grid-row:1/5;margin:0;border-radius:8px}
   .cr-art svg{width:78%}
   .cr-no{top:8px;left:10px;font-size:.62rem}
-  .cr-card h3,.cr-card p,.cr-card .card-link{grid-column:2}
-  .cr-card h3{margin:2px 0 6px;font-size:.98rem}
+    .cr-card h3{margin:2px 0 6px;font-size:.98rem}
   .cr-card p{font-size:.86rem;line-height:1.55}
   .cr-card .card-link{padding-top:10px}
 }
@@ -1182,7 +1181,7 @@ h1,h2,h3,h4{color:#fff}
 @media (min-width:861px){.case-media{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Studi kasus karya (mobile-first): halaman /work/ */
-[data-page=work]{--jk:#d65a28}
+[data-page=work]{--jk:var(--silver)}
 .eyebrow:empty{display:none}
 .cs-hero-grid{display:grid;gap:36px}
 .cs-hero h1{font-size:clamp(1.45rem,6vw,2.5rem);line-height:1.25;letter-spacing:.05em}
@@ -1190,9 +1189,10 @@ h1,h2,h3,h4{color:#fff}
 .cs-meta{margin:26px 0 0}
 .cs-meta dt{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
 .cs-meta dd{margin:6px 0 0;font-size:.92rem;line-height:1.6;color:var(--silver)}
-.cs-tags{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.cs-tags li{font-size:.68rem;letter-spacing:.08em;padding:6px 11px;border:1px solid var(--line-strong);border-radius:999px;color:var(--silver)}
-.cs-poster,.cs-sq,.cs-vid{margin:0;border-radius:10px;overflow:hidden;background:#1c1814;box-shadow:0 40px 80px -44px rgba(0,0,0,.95),0 0 0 1px var(--line-strong)}
+.cs-tags{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0}
+.cs-tags li{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+.cs-tags li+li::before{content:"/";margin:0 .8em;color:var(--line-strong)}
+.cs-poster,.cs-sq,.cs-vid{margin:0;overflow:hidden;background:#1c1814;outline:1px solid var(--line-strong);outline-offset:0}
 .cs-poster{width:min(78vw,420px);aspect-ratio:9/16;margin:0 auto}
 .cs-poster img,.cs-sq img,.cs-vid img,.cs-vid video{display:block;width:100%;height:100%;object-fit:cover}
 .cs-two,.cs-pair,.cs-next{display:grid;gap:44px}
@@ -1208,25 +1208,25 @@ h1,h2,h3,h4{color:#fff}
 .cs-item .cs-h{margin:26px 0 10px;font-size:1rem;letter-spacing:.14em;color:#fff}
 .cs-item p{margin:0 0 10px;max-width:46ch;font-size:.92rem;line-height:1.7;color:var(--silver)}
 .cs-item .cs-hint{font-size:.78rem;color:var(--gray)}
-.cs-vid{position:relative;width:min(78vw,360px);aspect-ratio:var(--ar,9/16)}
+.cs-vid{position:relative;width:min(100%,360px);aspect-ratio:var(--ar,9/16)}
 .cs-sq{width:100%;max-width:460px;aspect-ratio:1}
 .cs-vid .vp{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;color:#fff;cursor:pointer}
-.vp-play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(11,11,11,.74);border:1px solid rgba(255,255,255,.35);transition:transform .35s var(--ease),background .3s}
-.vp-play svg{width:26px;height:26px;margin-left:3px;fill:currentColor}
-.vp-dur{position:absolute;right:10px;bottom:10px;padding:3px 8px;border-radius:4px;background:rgba(11,11,11,.74);font-size:.7rem;letter-spacing:.1em}
+.vp-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:0 16px;height:52px;background:#0b0b0b;border-top:1px solid var(--line-strong);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;transition:background .3s}
+.vp-bar svg{width:13px;height:13px;fill:currentColor}
+.vp-dur{margin-left:auto;color:var(--gray);font-variant-numeric:tabular-nums;letter-spacing:.1em}
 .vp:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-@media (hover:hover){.vp:hover .vp-play{transform:scale(1.07);background:var(--jk)}}
-.cs-swatches{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
-.cs-swatches li{display:grid;gap:3px}
-.cs-swatches .sw{display:block;aspect-ratio:3/2;margin-bottom:8px;border-radius:8px;box-shadow:0 0 0 1px var(--line-strong)}
-.cs-swatches strong{font-size:.9rem;font-weight:500}
-.cs-swatches code{font-family:inherit;font-size:.74rem;letter-spacing:.08em;color:var(--gray)}
+@media (hover:hover){.vp:hover .vp-bar{background:#fff;color:#0b0b0b}.vp:hover .vp-dur{color:#555}}
+.cs-swatches{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cs-swatches li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cs-swatches .sw{display:block;width:44px;height:28px;outline:1px solid var(--line-strong)}
+.cs-swatches strong{font-size:.9rem;font-weight:400}
+.cs-swatches code{font-family:inherit;font-size:.74rem;letter-spacing:.1em;color:var(--gray)}
 .cs-type{margin:28px 0 0;font-size:.92rem;color:var(--silver)}
 .cs-next .cs-h{margin-bottom:14px;font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:500;letter-spacing:.06em;text-transform:none;color:#fff}
 .cs-next p{max-width:46ch}
 .cs-next .btn-row{margin-top:24px}
 .cs-next .eyebrow{display:block;margin-bottom:14px}
-@media (min-width:700px){.cs-swatches{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:700px){.cs-swatches{max-width:520px}}
 @media (min-width:861px){
   .cs-hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
   .cs-poster{margin:0 0 0 auto}
@@ -1235,7 +1235,7 @@ h1,h2,h3,h4{color:#fff}
   .cs-next{grid-template-columns:repeat(2,minmax(0,1fr));gap:80px;align-items:start}
 }
 /* Kartu studi kasus di Pilihan Karya */
-.cs-cover{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#1c1814;box-shadow:0 0 0 1px var(--line-strong)}
+.cs-cover{display:block;aspect-ratio:4/5;overflow:hidden;background:#1c1814;outline:1px solid var(--line-strong)}
 .cs-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s var(--ease)}
 [data-page=portfolio] .pf-gallery .project-card.is-creative{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 [data-page=portfolio] .pf-gallery .is-creative .cs-cover+.project-body.cb{display:block}
@@ -1246,11 +1246,15 @@ h1,h2,h3,h4{color:#fff}
   [data-page=portfolio] .pf-gallery .project-card.is-creative{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(32px,5vw,72px);align-items:center}
 }
 /* Tautan ke studi kasus dari halaman Creative */
-.cs-teaser{display:flex;align-items:center;gap:18px;max-width:520px;margin-top:34px;padding:14px;border:1px solid var(--line-strong);border-radius:10px;transition:border-color .35s}
+.cs-teaser{display:flex;align-items:center;gap:18px;max-width:520px;margin-top:34px;padding:14px;border:1px solid var(--line-strong);transition:border-color .35s}
 .cs-teaser-img{flex:none;width:56px}
-.cs-teaser-img img{display:block;width:100%;height:auto;border-radius:4px}
+.cs-teaser-img img{display:block;width:100%;height:auto}
 .cs-teaser strong{display:block;font-size:.95rem;font-weight:500}
 .cs-teaser em{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-style:normal;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
 .cs-teaser em svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.cs-teaser:hover{border-color:var(--silver)}}
-@media (prefers-reduced-motion:reduce){.vp-play,.cs-cover img{transition:none}}
+@media (prefers-reduced-motion:reduce){.vp-bar,.cs-cover img{transition:none}}
+
+/* Ilustrasi ikon pada pilar kreatif dilepas: tampilan dibuat tipografis */
+.cr-art:empty,.svc-art:empty{display:none!important}
+@media (min-width:641px){.cr-card:has(.cr-art:empty){display:block}}

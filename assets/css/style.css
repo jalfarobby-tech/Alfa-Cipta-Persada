@@ -1146,23 +1146,21 @@ h1,h2,h3,h4{color:#fff}
   .group-head{grid-template-columns:34px minmax(0,1fr);column-gap:16px;padding-bottom:24px}
   .group-no{font-size:1.5rem}
   .cr-grid{grid-template-columns:1fr;gap:0}
-  .cr-card{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:18px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+  .cr-card{display:block;padding:22px 0;border-top:1px solid var(--line)}
   .cr-card:last-child{border-bottom:1px solid var(--line)}
   .cr-art{grid-row:1/5;margin:0;border-radius:8px}
   .cr-art svg{width:78%}
   .cr-no{top:8px;left:10px;font-size:.62rem}
-  .cr-card h3,.cr-card p,.cr-card .card-link{grid-column:2}
-  .cr-card h3{margin:2px 0 6px;font-size:.98rem}
+    .cr-card h3{margin:2px 0 6px;font-size:.98rem}
   .cr-card p{font-size:.86rem;line-height:1.55}
   .cr-card .card-link{padding-top:10px}
 }
 
 /* Pilihan Karya: kartu karya kreatif dengan galeri media */
 [data-page=portfolio] .pf-gallery .project-card.is-creative{display:block}
-[data-page=portfolio] .pf-gallery .is-creative .project-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px clamp(24px,4vw,56px);align-items:start}
-[data-page=portfolio] .pf-gallery .is-creative .project-body>.tag,[data-page=portfolio] .pf-gallery .is-creative .project-body>h3,[data-page=portfolio] .pf-gallery .is-creative .project-body>p:not(.meta){grid-column:1}
-[data-page=portfolio] .pf-gallery .is-creative .project-body>.tags,[data-page=portfolio] .pf-gallery .is-creative .project-body>.meta,[data-page=portfolio] .pf-gallery .is-creative .project-body>.links{grid-column:2}
-[data-page=portfolio] .pf-gallery .is-creative .project-body>.tags{grid-row:1/3}
+[data-page=portfolio] .pf-gallery .is-creative .project-body.cb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(24px,4vw,56px);align-items:start}
+.cb-side .tags{margin-bottom:18px}
+.cb-side .meta{margin:0 0 14px}
 .case-media{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:start;margin-top:28px}
 .case-media .cm{margin:0;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden;background:#0c0c0e}
 .case-media .cm--wide{grid-column:1/-1}
@@ -1170,6 +1168,97 @@ h1,h2,h3,h4{color:#fff}
 .case-media video{aspect-ratio:16/9;background:#000}
 .case-media figcaption{padding:10px 14px;font-size:.74rem;letter-spacing:.06em;color:var(--gray);border-top:1px solid var(--line)}
 @media (max-width:860px){
-  [data-page=portfolio] .pf-gallery .is-creative .project-body{display:block}
+  [data-page=portfolio] .pf-gallery .is-creative .project-body.cb{display:block}
+  .cb-side{margin-top:18px}
   .case-media{margin-top:22px;gap:12px}
 }
+.deliv{margin-top:6px}
+.deliv b{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--gray);margin-bottom:8px}
+.deliv ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.deliv li{font-size:.86rem;color:var(--silver);padding-left:14px;position:relative}
+.deliv li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;background:var(--silver);opacity:.6}
+.case-media .cm--mid{align-self:center}
+@media (min-width:861px){.case-media{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Studi kasus karya (mobile-first): halaman /work/ */
+[data-page=work]{--jk:var(--silver)}
+.eyebrow:empty{display:none}
+.cs-hero-grid{display:grid;gap:36px}
+.cs-hero h1{font-size:clamp(1.45rem,6vw,2.5rem);line-height:1.25;letter-spacing:.05em}
+.cs-lead{margin:22px 0 0;font-size:1rem;line-height:1.75;color:var(--silver);max-width:54ch}
+.cs-meta{margin:26px 0 0}
+.cs-meta dt{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.cs-meta dd{margin:6px 0 0;font-size:.92rem;line-height:1.6;color:var(--silver)}
+.cs-tags{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0}
+.cs-tags li{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+.cs-tags li+li::before{content:"/";margin:0 .8em;color:var(--line-strong)}
+.cs-poster,.cs-sq,.cs-vid{margin:0;overflow:hidden;background:#1c1814;outline:1px solid var(--line-strong);outline-offset:0}
+.cs-poster{width:min(78vw,420px);aspect-ratio:9/16;margin:0 auto}
+.cs-poster img,.cs-sq img,.cs-vid img,.cs-vid video{display:block;width:100%;height:100%;object-fit:cover}
+.cs-two,.cs-pair,.cs-next{display:grid;gap:44px}
+.cs-h{margin:0 0 22px;font-size:.74rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gray)}
+.cs-ledger{list-style:none;margin:0;padding:0;counter-reset:cs;border-top:1px solid var(--line)}
+.cs-ledger li{counter-increment:cs;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.cs-ledger li::before{content:counter(cs,decimal-leading-zero);grid-row:1/3;padding-top:4px;font-size:.7rem;letter-spacing:.2em;color:var(--jk)}
+.cs-ledger h3{grid-column:2;margin:0 0 6px;font-size:.98rem}
+.cs-ledger p{grid-column:2;margin:0;max-width:52ch;font-size:.88rem;line-height:1.65;color:var(--silver)}
+.cs-deliv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cs-deliv li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--silver)}
+.cs-deliv b{font-weight:400;color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.cs-item .cs-h{margin:26px 0 10px;font-size:1rem;letter-spacing:.14em;color:#fff}
+.cs-item p{margin:0 0 10px;max-width:46ch;font-size:.92rem;line-height:1.7;color:var(--silver)}
+.cs-item .cs-hint{font-size:.78rem;color:var(--gray)}
+.cs-vid{position:relative;width:min(100%,360px);aspect-ratio:var(--ar,9/16)}
+.cs-sq{width:100%;max-width:460px;aspect-ratio:1}
+.cs-vid .vp{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+.vp-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:0 16px;height:52px;background:#0b0b0b;border-top:1px solid var(--line-strong);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;transition:background .3s}
+.vp-bar svg{width:13px;height:13px;fill:currentColor}
+.vp-dur{margin-left:auto;color:var(--gray);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.vp:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media (hover:hover){.vp:hover .vp-bar{background:#fff;color:#0b0b0b}.vp:hover .vp-dur{color:#555}}
+.cs-swatches{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cs-swatches li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cs-swatches .sw{display:block;width:44px;height:28px;outline:1px solid var(--line-strong)}
+.cs-swatches strong{font-size:.9rem;font-weight:400}
+.cs-swatches code{font-family:inherit;font-size:.74rem;letter-spacing:.1em;color:var(--gray)}
+.cs-type{margin:28px 0 0;font-size:.92rem;color:var(--silver)}
+.cs-next .cs-h{margin-bottom:14px;font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:500;letter-spacing:.06em;text-transform:none;color:#fff}
+.cs-next p{max-width:46ch}
+.cs-next .btn-row{margin-top:24px}
+.cs-next .eyebrow{display:block;margin-bottom:14px}
+@media (min-width:700px){.cs-swatches{max-width:520px}}
+@media (min-width:861px){
+  .cs-hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
+  .cs-poster{margin:0 0 0 auto}
+  .cs-two{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:80px}
+  .cs-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;align-items:start}
+  .cs-next{grid-template-columns:repeat(2,minmax(0,1fr));gap:80px;align-items:start}
+}
+/* Kartu studi kasus di Pilihan Karya */
+.cs-cover{display:block;aspect-ratio:4/5;overflow:hidden;background:#1c1814;outline:1px solid var(--line-strong)}
+.cs-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s var(--ease)}
+[data-page=portfolio] .pf-gallery .project-card.is-creative{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+[data-page=portfolio] .pf-gallery .is-creative .cs-cover+.project-body.cb{display:block}
+.cs-cover+.project-body .card-link{margin-top:20px}
+.cs-cover+.project-body .cb-side{margin-top:22px}
+@media (hover:hover){.is-creative:hover .cs-cover img{transform:scale(1.03)}}
+@media (min-width:861px){
+  [data-page=portfolio] .pf-gallery .project-card.is-creative{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(32px,5vw,72px);align-items:center}
+}
+/* Tautan ke studi kasus dari halaman Creative */
+.cs-teaser{display:flex;align-items:center;gap:18px;max-width:520px;margin-top:34px;padding:14px;border:1px solid var(--line-strong);transition:border-color .35s}
+.cs-teaser-img{flex:none;width:56px}
+.cs-teaser-img img{display:block;width:100%;height:auto}
+.cs-teaser strong{display:block;font-size:.95rem;font-weight:500}
+.cs-teaser em{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-style:normal;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+.cs-teaser em svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.cs-teaser:hover{border-color:var(--silver)}}
+@media (prefers-reduced-motion:reduce){.vp-bar,.cs-cover img{transition:none}}
+
+/* Ilustrasi ikon pada pilar kreatif dilepas: tampilan dibuat tipografis */
+.cr-art:empty,.svc-art:empty{display:none!important}
+@media (min-width:641px){.cr-card:has(.cr-art:empty){display:block}}
+/* Studi kasus: jarak lebih rapat di mobile, tautan akhir */
+[data-page=work] .section{padding-block:clamp(44px,9vw,96px)}
+.cs-links{display:grid;gap:22px;align-content:start}
+.cs-links .btn-row{margin:0}

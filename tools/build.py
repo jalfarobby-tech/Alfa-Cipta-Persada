@@ -51,7 +51,7 @@ def load_lang(name, lang):
     p = ROOT / f'data/{lang}/{name}.json'
     return merge(base, json.loads(p.read_text(encoding='utf8'))) if p.exists() else base
 
-def page_defs(sites, blogs, products):
+def page_defs(sites, blogs, products, projects):
     """Semua halaman yang dikelola build: dict berisi key, lang, file, pre (awalan path relatif), cfg, alt (padanan bahasa)."""
     defs = []
     for lang in LANGS:
@@ -61,6 +61,14 @@ def page_defs(sites, blogs, products):
             cfg['path'] = ep + idpath
             defs.append(dict(key=key, lang=lang, file=ep + f, pre='../' * (depth + (1 if lang == 'en' else 0)), cfg=cfg,
                              altpath={l: ('en/' if l == 'en' else '') + idpath for l in LANGS}, page=key, slug=None, ld=True))
+        for pr in projects[lang]['projects']:   # studi kasus karya: satu halaman per proyek yang punya caseStudy
+            cs = pr.get('caseStudy')
+            if not cs: continue
+            sl = cs['slug']
+            cfg = dict(title=cs['seo']['title'], description=cs['seo']['description'], path=f"{ep}work/{sl}.html")
+            defs.append(dict(key=f"work:{sl}", lang=lang, file=f"{ep}work/{sl}.html", pre='../' * (2 if lang == 'en' else 1), cfg=cfg,
+                             altpath={l: ('en/' if l == 'en' else '') + f"work/{sl}.html" for l in LANGS}, page='work', slug=sl, ld=True,
+                             og_image=cs['og'], og_alt=pr['title'], prio='0.7'))
         for post in blogs[lang]['posts']:
             cfg = dict(title=(f"{post['seoTitle']} | {site['brand']['companyMark'][0].title()}" if post.get('seoTitle') else f"{post['title']} | {site['brand']['fullName']}"), description=post['description'], path=f"{ep}blog/{post['id']}.html")
             defs.append(dict(key=f"post:{post['id']}", lang=lang, file=f"{ep}blog/{post['id']}.html", pre='../' * (2 if lang == 'en' else 1), cfg=cfg,
@@ -91,9 +99,9 @@ def head(site, d, ld=''):
     cfg, pre, lang = d['cfg'], d['pre'], d['lang']
     base = site['url'].rstrip('/')
     canon = f"{base}/{cfg['path']}"
-    img = f"{base}/{site['seo']['ogImage']}"
+    img = f"{base}/{d.get('og_image') or site['seo']['ogImage']}"
     name = site['brand']['fullName']
-    alt = f"{name} | {site['brand']['name']}: {site['brand']['tagline']}"
+    alt = d.get('og_alt') or f"{name} | {site['brand']['name']}: {site['brand']['tagline']}"
     noindex = cfg.get('noindex')
     robots = 'noindex,nofollow' if noindex else 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
     og_type = d.get('og_type') or ('profile' if d['key'] == 'about' else 'website')
@@ -172,7 +180,7 @@ def write_sitemap_robots(sites, defs, blogs, products):
     for d in items:
         loc = f"{base}/{d['cfg']['path']}"
         lastmod = d.get('published') or today
-        pr = PRIO.get(d['key'], '0.6' if d['page'] != 'article' else '0.6')
+        pr = d.get('prio') or PRIO.get(d['key'], '0.6' if d['page'] != 'article' else '0.6')
         links = ''
         if d.get('altpath'):
             links = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{base}/{p}"/>\n' for l, p in d['altpath'].items())
@@ -228,7 +236,8 @@ def main():
     save_json('data/site.json', site0)
     sites = {l: load_lang('site', l) for l in LANGS}
     blogs = {l: load_lang('blog', l) for l in LANGS}
-    defs = page_defs(sites, blogs, products)
+    projects = {l: load_lang('projects', l) for l in LANGS}
+    defs = page_defs(sites, blogs, products, projects)
 
     # bersihkan artikel yatim (artikel dihapus dari blog.json)
     keep = {d['file'] for d in defs}

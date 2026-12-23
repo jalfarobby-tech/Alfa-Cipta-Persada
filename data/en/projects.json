@@ -27,6 +27,134 @@
   ],
   "projects": [
     {
+      "id": "jastipkuy-campaign",
+      "summary": "Digital promotional material for jastipkuy, focused on a consistent visual identity and clear service communication: the brand identity adapted into promo material, vertical and square posters, and motion graphics with audio.",
+      "role": "Brand identity adaptation, poster design, and motion graphics",
+      "deliverables": [
+        "Vertical poster 1080 × 1920",
+        "Square poster 1080 × 1080",
+        "Vertical motion promo (MP4)"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/img/projects/justipkuy-poster-vertical.webp",
+          "small": "assets/img/projects/justipkuy-poster-vertical-360.webp",
+          "w": 720,
+          "h": 1280,
+          "alt": "Vertical jastipkuy poster reading “Tinggal titip. Biar kami yang cari.” (“Just hand it over. We’ll do the finding.”) with shopping bags and a gift box, an order label, and an Order via WhatsApp button.",
+          "caption": "Vertical poster · 1080 × 1920"
+        },
+        {
+          "type": "video",
+          "poster": "assets/img/projects/justipkuy-video-poster.webp",
+          "posterSmall": "assets/img/projects/justipkuy-video-poster-360.webp",
+          "mp4": "assets/video/justipkuy-motion-promo.mp4",
+          "mp4Small": "assets/video/justipkuy-motion-promo-480.mp4",
+          "w": 720,
+          "h": 1280,
+          "alt": "Vertical jastipkuy motion promo: a chat bubble “Kak, titip ini ya”, an order label, then the Tinggal titip poster.",
+          "caption": "Motion promo · 14 seconds"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/projects/justipkuy-poster-square.webp",
+          "small": "assets/img/projects/justipkuy-poster-square-360.webp",
+          "w": 720,
+          "h": 720,
+          "alt": "Square jastipkuy poster with the headline “Tinggal titip.”, an order label, and shopping bags on the right.",
+          "caption": "Square poster · 1080 × 1080"
+        }
+      ],
+      "caseStudy": {
+        "seo": {
+          "title": "jastipkuy: Posters & Motion Graphics | Alfa Cipta Persada",
+          "description": "Case study of the jastipkuy promotion: brand identity adaptation, vertical and square posters, and a 14-second motion graphic from ACP’s Creative & Brand Solutions."
+        },
+        "eyebrow": "Case Study · Creative & Brand Solutions",
+        "scope": {
+          "title": "Scope of work",
+          "items": [
+            {
+              "title": "Brand Identity Adaptation",
+              "text": "The jastipkuy identity (cream, orange, bold type, and the order label) applied consistently across every piece."
+            },
+            {
+              "title": "Graphic Design",
+              "text": "A clear hierarchy: headline, tagline, product photo, then the call to order."
+            },
+            {
+              "title": "Promotional Poster Design",
+              "text": "One concept in two formats, vertical and square, with the composition adapted to each."
+            },
+            {
+              "title": "Motion Graphics",
+              "text": "A 14-second animation that builds the message in steps: an incoming message, the order label, then the main poster."
+            }
+          ]
+        },
+        "deliverables": {
+          "title": "Deliverables",
+          "items": [
+            {
+              "title": "Vertical poster",
+              "spec": "1080 × 1920 px"
+            },
+            {
+              "title": "Square poster",
+              "spec": "1080 × 1080 px"
+            },
+            {
+              "title": "Vertical motion promo",
+              "spec": "MP4 · 14 seconds"
+            }
+          ]
+        },
+        "video": {
+          "title": "Motion promo",
+          "text": "The message arrives first, then the order label, then the main poster fills the frame. The order lets one idea read within seconds.",
+          "hint": "The video does not autoplay. Tap to play.",
+          "play": "Play video",
+          "duration": "0:14"
+        },
+        "square": {
+          "title": "Square poster",
+          "text": "The same concept for the feed: headline on the left, product photo on the right, and an order button at the bottom."
+        },
+        "palette": {
+          "title": "Palette and type",
+          "text": "",
+          "colors": [
+            {
+              "name": "Cream",
+              "hex": "#F3ECE0"
+            },
+            {
+              "name": "Orange",
+              "hex": "#D65A28"
+            },
+            {
+              "name": "Charcoal",
+              "hex": "#1C1814"
+            },
+            {
+              "name": "White",
+              "hex": "#FFFFFF"
+            }
+          ],
+          "type": "A bold sans-serif headline with an italic serif tagline."
+        },
+        "cta": {
+          "title": "Need promotional material that stays consistent?",
+          "text": "Tell us what you need. We help from creative direction to material that is ready to publish.",
+          "services": "Related services",
+          "cta": "View Creative & Brand Solutions"
+        },
+        "back": "Back to Selected Works",
+        "view": "View case study"
+      }
+    },
+    {
       "id": "icabeee-website",
       "summary": "Company website for a live-commerce agency: services, team, brand partners, and job openings. Fast on phones and optimized for Google.",
       "linkLabel": "Visit site"

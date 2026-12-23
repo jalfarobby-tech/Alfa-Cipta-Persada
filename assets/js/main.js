@@ -13,7 +13,7 @@
 
   /* ---------- Helpers ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|portfolio\.html|contact\.html|blog\/)/;
+  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|work\/|portfolio\.html|contact\.html|blog\/)/;
   const url = (p) => {
     if (/^(https?:|mailto:|tel:|#)/.test(p)) return p;
     return lang === 'en' && PAGE_ROUTE.test(p) ? `${root}en/${p}` : root + p;
@@ -46,7 +46,8 @@
     home: ['services', 'projects', 'stack', 'faq', 'blog'],
     about: ['stack'],
     services: ['services', 'stack', 'faq'],
-    creative: ['services', 'stack'],
+    creative: ['services', 'stack', 'projects'],
+    work: ['projects', 'services'],
     portfolio: ['projects', 'stack'],
     contact: ['services', 'stack'],
     products: ['products'],
@@ -116,12 +117,18 @@
   const projectCard = (p, cats = [], i = 0) =>
     `<a class="card project-card reveal" style="--d:${i * 0.06}s" href="${esc(url('portfolio.html'))}#${esc(p.id)}">${thumbOf(p.image, p.title, p.link)}<div class="project-body"><span class="tag">${esc(catLabel(p, cats))}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="tags">${(p.stack || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div></div></a>`;
 
+  /* Gambar responsif: varian kecil (360w) + utama, dimensi tetap agar tidak menggeser layout (CLS) */
+  const picture = (m, { sizes = '100vw', eager = false, alt } = {}) => {
+    const set = m.small ? ` srcset="${esc(url(m.small))} 360w, ${esc(url(m.src))} ${m.w}w" sizes="${esc(sizes)}"` : '';
+    return `<img src="${esc(url(m.src))}"${set} alt="${esc(alt !== undefined ? alt : (m.alt || ''))}" width="${m.w}" height="${m.h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  };
+
   /* Media karya kreatif (poster, desain, video) di Pilihan Karya */
   const mediaItem = (m, p) => {
     const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : '';
-    const cls = `cm${m.wide ? ' cm--wide' : ''}${m.type === 'video' ? ' cm--video' : ''}`;
+    const cls = `cm${m.wide ? ' cm--wide' : ''}${m.center ? ' cm--mid' : ''}${m.type === 'video' ? ' cm--video' : ''}`;
     if (m.type === 'video') {
-      return `<figure class="${cls}"><video controls preload="none" playsinline${m.poster ? ` poster="${esc(url(m.poster))}"` : ''} aria-label="${esc(m.alt || p.title)}">${m.webm ? `<source src="${esc(url(m.webm))}" type="video/webm">` : ''}${m.mp4 ? `<source src="${esc(url(m.mp4))}" type="video/mp4">` : ''}</video>${cap}</figure>`;
+      return `<figure class="${cls}"><video controls preload="none" playsinline${m.w && m.h ? ` style="aspect-ratio:${m.w}/${m.h}"` : ''}${m.poster ? ` poster="${esc(url(m.poster))}"` : ''} aria-label="${esc(m.alt || p.title)}">${m.webm ? `<source src="${esc(url(m.webm))}" type="video/webm">` : ''}${m.mp4 ? `<source src="${esc(url(m.mp4))}" type="video/mp4">` : ''}</video>${cap}</figure>`;
     }
     return `<figure class="${cls}"><img src="${esc(url(m.src))}" alt="${esc(m.alt || p.title)}" loading="lazy" decoding="async"${m.w && m.h ? ` width="${m.w}" height="${m.h}"` : ''}>${cap}</figure>`;
   };
@@ -129,9 +136,19 @@
   /* Kartu proyek di halaman Portfolio (bisa difilter) */
   const projectItem = (p, cats = [], i = 0) => {
     const link = (p.links || (p.link ? [{ url: p.link, label: p.linkLabel }] : [])).map((l) => `<a class="card-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || UI.viewProject)} ${icon('arrow')}</a>`).join('');
-    const meta = [p.client ? `<p class="meta"><b>${esc(UI.projClient)}:</b> ${esc(p.client)}</p>` : '', p.role ? `<p class="meta"><b>${esc(UI.projRole)}:</b> ${esc(p.role)}</p>` : '', p.note ? `<p class="meta">${esc(p.note)}</p>` : ''].join('');
+    const meta = [p.client ? `<p class="meta"><b>${esc(UI.projClient)}:</b> ${esc(p.client)}</p>` : '', p.role ? `<p class="meta"><b>${esc(UI.projRole)}:</b> ${esc(p.role)}</p>` : '', (p.deliverables || []).length ? `<div class="deliv"><b>${esc(UI.projDeliverables)}</b><ul>${p.deliverables.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '', p.note ? `<p class="meta">${esc(p.note)}</p>` : ''].join('');
     const gallery = (p.media || []).length ? `<div class="case-media">${p.media.map((m) => mediaItem(m, p)).join('')}</div>` : '';
-    return `<article class="card project-card reveal${p.lead || gallery ? ' is-lead' : ''}${gallery ? ' is-creative' : ''}" id="${esc(p.id)}" data-cat="${esc(p.category)}" style="--d:${(i % 3) * 0.06}s">${gallery ? '' : thumbOf(p.image, p.title, p.link)}<div class="project-body"><span class="tag">${esc(catLabel(p, cats))}</span><h3>${esc(p.title)}</h3>${p.need ? `<dl class="case"><div><dt>${esc(UI.caseNeed)}</dt><dd>${esc(p.need)}</dd></div><div><dt>${esc(UI.caseSolution)}</dt><dd>${esc(p.solution)}</dd></div><div><dt>${esc(UI.caseResult)}</dt><dd>${esc(p.result)}</dd></div></dl>` : `<p>${esc(p.summary)}</p>`}<div class="tags">${(p.stack || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>${meta}${link ? `<div class="links">${link}</div>` : ''}</div>${gallery}</article>`;
+    const tagsHtml = `<div class="tags">${(p.stack || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`;
+    const head = `<span class="tag">${esc(catLabel(p, cats))}</span><h3>${esc(p.title)}</h3>`;
+    const linksHtml = link ? `<div class="links">${link}</div>` : '';
+    const open = `<article class="card project-card reveal${p.lead || gallery ? ' is-lead' : ''}${gallery ? ' is-creative' : ''}" id="${esc(p.id)}" data-cat="${esc(p.category)}" style="--d:${(i % 3) * 0.06}s">`;
+    if (p.caseStudy) {
+      const cover = p.media.find((m) => m.type === 'image' && m.h > m.w);
+      const href = url(`work/${p.caseStudy.slug}.html`);
+      return `${open}<a class="cs-cover" href="${esc(href)}" tabindex="-1" aria-hidden="true">${picture(cover, { sizes: '(max-width: 860px) 88vw, 400px', alt: '' })}</a><div class="project-body cb"><div class="cb-main">${head}<p>${esc(p.summary)}</p><a class="card-link" href="${esc(href)}">${esc(p.caseStudy.view)} ${icon('arrow')}</a></div><div class="cb-side">${tagsHtml}${meta}</div></div></article>`;
+    }
+    if (gallery) return `${open}<div class="project-body cb"><div class="cb-main">${head}<p>${esc(p.summary)}</p></div><div class="cb-side">${tagsHtml}${meta}${linksHtml}</div></div>${gallery}</article>`;
+    return `${open}${thumbOf(p.image, p.title, p.link)}<div class="project-body">${head}${p.need ? `<dl class="case"><div><dt>${esc(UI.caseNeed)}</dt><dd>${esc(p.need)}</dd></div><div><dt>${esc(UI.caseSolution)}</dt><dd>${esc(p.solution)}</dd></div><div><dt>${esc(UI.caseResult)}</dt><dd>${esc(p.result)}</dd></div></dl>` : `<p>${esc(p.summary)}</p>`}${tagsHtml}${meta}${linksHtml}</div></article>`;
   };
 
   const stackSection = (stack, intro, alt = false) => `
@@ -201,7 +218,7 @@
   /* ---------- Header & Footer ---------- */
   /* Pengalih bahasa: tampil hanya di halaman yang punya padanan */
   const REL = { home: 'index.html', about: 'about.html', services: 'services.html', creative: 'creative.html', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/' };
-  const relPath = () => (page === 'article' ? `blog/${slug}.html` : REL[page]);
+  const relPath = () => (page === 'article' ? `blog/${slug}.html` : page === 'work' ? `work/${slug}.html` : REL[page]);
   const langSwitch = () => {
     const rel = relPath();
     if (!rel) return '';
@@ -212,7 +229,7 @@
   function renderHeader(site) {
     const links = site.nav
       .filter((n) => !n.hidden)
-      .map((n) => `<li><a href="${esc(url(n.href))}"${n.page === page || (n.page === 'blog' && page === 'article') || (n.page === 'services' && page === 'creative') ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
+      .map((n) => `<li><a href="${esc(url(n.href))}"${n.page === page || (n.page === 'blog' && page === 'article') || (n.page === 'services' && page === 'creative') || (n.page === 'portfolio' && page === 'work') ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
       .join('');
     $('#site-header').innerHTML = `<div class="container nav">${brand(site)}<nav id="nav-menu" class="nav-menu" aria-label="${esc(UI.menuLabel)}"><ul>${links}</ul><a class="btn btn--sm nav-cta" href="${esc(url('contact.html'))}">${esc(UI.hire)}</a></nav>${langSwitch()}<button class="burger" type="button" aria-label="${esc(UI.menuOpen)}" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button></div>`;
   }
@@ -228,7 +245,7 @@
     nav.innerHTML =
       item('index.html', 'home', label('home'), page === 'home') +
       item('services.html', 'layers', label('services'), page === 'services' || page === 'creative') +
-      item('portfolio.html', 'code', UI.tabWork || label('portfolio'), page === 'portfolio') +
+      item('portfolio.html', 'code', UI.tabWork || label('portfolio'), page === 'portfolio' || page === 'work') +
       `<a class="tab tab--wa" href="${esc(waLink(site, site.contact.waGreeting))}" target="_blank" rel="noopener">${icon('message')}<span>${esc(UI.wa)}</span></a>` +
       `<button class="tab tab--menu" type="button" aria-expanded="false" aria-controls="nav-menu">${icon('menu')}<span>Menu</span></button>`;
     document.body.appendChild(nav);
@@ -271,7 +288,6 @@
     'audio-production': `<svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="d" pathLength="1" style="--i:0" d="M16 30V38"/><path class="d" pathLength="1" style="--i:1" d="M24 25V43"/><path class="d" pathLength="1" style="--i:2" d="M32 20V48"/><path class="d" pathLength="1" style="--i:3" d="M40 26V42"/><path class="d" pathLength="1" style="--i:4" d="M48 14V54"/><path class="d" pathLength="1" style="--i:5" d="M56 21V47"/><path class="d" pathLength="1" style="--i:6" d="M64 8V60"/><path class="d" pathLength="1" style="--i:7" d="M72 18V50"/><path class="d" pathLength="1" style="--i:8" d="M80 12V56"/><path class="d" pathLength="1" style="--i:9" d="M88 23V45"/><path class="d" pathLength="1" style="--i:10" d="M96 16V52"/><path class="d" pathLength="1" style="--i:11" d="M104 27V41"/><path class="d" pathLength="1" style="--i:12" d="M112 20V48"/><path class="d" pathLength="1" style="--i:13" d="M120 25V43"/><path class="d" pathLength="1" style="--i:14" d="M128 29V39"/><path class="d" pathLength="1" style="--i:15" d="M136 31V37"/><path class="d" pathLength="1" style="--i:16" d="M144 32V36"/><path class="d" pathLength="1" style="--i:17" d="M36 66v34M80 66v34M124 66v34" stroke-opacity="0.5"/><rect class="d" pathLength="1" style="--i:18" x="29" y="78" width="14" height="7" rx="2" fill="currentColor" fill-opacity="0.5"/><rect class="d" pathLength="1" style="--i:19" x="73" y="70" width="14" height="7" rx="2" fill="currentColor" fill-opacity="0.3"/><rect class="d" pathLength="1" style="--i:20" x="117" y="88" width="14" height="7" rx="2" fill="currentColor" fill-opacity="0.5"/></svg>`,
     'creative-quality-control': `<svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="d" pathLength="1" style="--i:0" x="14" y="10" width="92" height="80" rx="6"/><rect class="d" pathLength="1" style="--i:1" x="22" y="18" width="76" height="10" rx="2" fill="currentColor" fill-opacity="0.14"/><path class="d" pathLength="1" style="--i:2" d="M22 38h50M22 46h64M22 54h40"/><rect class="d" pathLength="1" style="--i:3" x="22" y="62" width="34" height="20" rx="2"/><path class="d" pathLength="1" style="--i:4" d="M90 10v80" stroke-opacity="0.4"/><path class="d" pathLength="1" style="--i:5" d="m118 22 4 4 7-8"/><path class="d" pathLength="1" style="--i:6" d="M134 22h14"/><path class="d" pathLength="1" style="--i:7" d="m118 40 4 4 7-8"/><path class="d" pathLength="1" style="--i:8" d="M134 40h14"/><path class="d" pathLength="1" style="--i:9" d="m118 58 4 4 7-8"/><path class="d" pathLength="1" style="--i:10" d="M134 58h14"/><circle class="d" pathLength="1" style="--i:11" cx="86" cy="76" r="16" fill="currentColor" fill-opacity="0.08"/><path class="d" pathLength="1" style="--i:12" d="M98 88l14 14"/><path class="d" pathLength="1" style="--i:13" d="m79 76 5 5 9-10"/></svg>`
   };
-  Object.assign(SVC_ART, CR_ART);
 
   const FLOW_ART = {
     build: `<svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -417,8 +433,10 @@ ${ctaBand(site)}`;
   }
 
   /* ---------- Halaman: Creative & Brand Solutions ---------- */
-  function renderCreative({ site, services }) {
+  function renderCreative({ site, services, projects }) {
     const c = site.creativePage, cr = services.creative;
+    const cs = projects && projects.projects.find((x) => x.caseStudy);
+    const cover = cs && cs.media.find((m) => m.type === 'image' && m.h > m.w);
     return `
 ${pageHero(c.hero.eyebrow, c.hero.title, c.hero.text)}
 
@@ -439,6 +457,7 @@ ${pageHero(c.hero.eyebrow, c.hero.title, c.hero.text)}
 
 <section class="section section--alt"><div class="container">
   ${sectionHead(c.work.eyebrow, c.work.title, c.work.text, button(c.work.cta, 'portfolio.html', { ghost: true, ico: 'arrow' }))}
+  ${cs ? `<a class="cs-teaser reveal" href="${esc(url(`work/${cs.caseStudy.slug}.html`))}"><span class="cs-teaser-img">${picture({ ...cover, src: cover.small || cover.src, w: 360, h: 640, small: '' }, { sizes: '96px', alt: '' })}</span><span><strong>${esc(cs.title)}</strong><em>${esc(cs.caseStudy.view)} ${icon('arrow')}</em></span></a>` : ''}
 </div></section>
 
 ${ctaBand(site)}`;
@@ -552,6 +571,62 @@ ${others.length ? `<section class="section section--alt"><div class="container">
 ${ctaBand(site)}`;
   }
 
+  /* ---------- Halaman: Studi kasus karya (Selected Works) ---------- */
+  const videoFacade = (m, c) => `<figure class="cs-vid" data-mp4="${esc(url(m.mp4))}" data-mp4s="${esc(url(m.mp4Small || m.mp4))}" data-poster="${esc(url(m.poster))}" style="--ar:${m.w}/${m.h}">
+    <button class="vp" type="button" aria-label="${esc(c.video.play)}: ${esc(m.alt)}">
+      <img src="${esc(url(m.poster))}" srcset="${esc(url(m.posterSmall || m.poster))} 360w, ${esc(url(m.poster))} 540w" sizes="(max-width: 860px) 78vw, 360px" alt="" width="540" height="960" decoding="async" loading="lazy">
+      <span class="vp-bar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><span>${esc(c.video.play)}</span><span class="vp-dur">${esc(c.video.duration)}</span></span>
+    </button></figure>`;
+
+  function renderWork({ site, projects, services }) {
+    const p = projects.projects.find((x) => x.caseStudy && x.caseStudy.slug === slug);
+    if (!p) return renderNotFound({ site });
+    const c = p.caseStudy;
+    const poster = p.media.find((m) => m.type === 'image' && m.h > m.w);
+    const square = p.media.find((m) => m.type === 'image' && m.h === m.w);
+    const vid = p.media.find((m) => m.type === 'video');
+    const related = ((services.creative || {}).items || []).filter((x) => ['brand-identity', 'graphic-design', 'motion-graphics'].includes(x.id));
+    return `
+<section class="page-hero cs-hero"><div class="container fade-in">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="${esc(url('index.html'))}">${esc(UI.breadHome)}</a><span aria-hidden="true">/</span><a href="${esc(url('portfolio.html'))}">${esc(UI.pageNames.portfolio)}</a></nav>
+  <div class="cs-hero-grid">
+    <div class="cs-hero-copy">
+      <span class="eyebrow">${esc(c.eyebrow)}</span>
+      <h1 class="title-line">${esc(p.title)}</h1>
+      <p class="cs-lead">${esc(p.summary)}</p>
+      <dl class="cs-meta"><div><dt>${esc(UI.projRole)}</dt><dd>${esc(p.role)}</dd></div></dl>
+      <ul class="cs-tags">${(p.stack || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    </div>
+    <figure class="cs-poster">${picture(poster, { sizes: '(max-width: 860px) 78vw, 420px', eager: true })}</figure>
+  </div>
+</div></section>
+
+<section class="section"><div class="container cs-two">
+  <div class="reveal"><h2 class="cs-h">${esc(c.scope.title)}</h2>
+    <ol class="cs-ledger">${c.scope.items.map((it) => `<li><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('')}</ol></div>
+  <div class="reveal"><h2 class="cs-h">${esc(c.deliverables.title)}</h2>
+    <ul class="cs-deliv">${c.deliverables.items.map((it) => `<li><span>${esc(it.title)}</span><b>${esc(it.spec)}</b></li>`).join('')}</ul></div>
+</div></section>
+
+<section class="section section--alt"><div class="container cs-pair">
+  <div class="cs-item reveal">${videoFacade(vid, c)}<h2 class="cs-h">${esc(c.video.title)}</h2><p>${esc(c.video.text)}</p></div>
+  <div class="cs-item reveal"><figure class="cs-sq">${picture(square, { sizes: '(max-width: 860px) 88vw, 460px' })}</figure><h2 class="cs-h">${esc(c.square.title)}</h2><p>${esc(c.square.text)}</p></div>
+</div></section>
+
+<section class="section"><div class="container">
+  ${sectionHead('', c.palette.title, c.palette.text)}
+  <ul class="cs-swatches reveal">${c.palette.colors.map((k) => `<li><span class="sw" style="background:${esc(k.hex)}" aria-hidden="true"></span><strong>${esc(k.name)}</strong><code>${esc(k.hex)}</code></li>`).join('')}</ul>
+  <p class="cs-type reveal">${esc(c.palette.type)}</p>
+</div></section>
+
+<section class="section section--alt"><div class="container cs-next reveal">
+  <div><h2 class="cs-h">${esc(c.cta.services)}</h2><ul class="cr-list">${related.map((v) => `<li><a href="${esc(url('creative.html'))}#${esc(v.id)}">${esc(v.title)}</a></li>`).join('')}</ul></div>
+  <div class="cs-links"><div class="btn-row">${button(c.cta.cta, 'creative.html', { ghost: true, ico: 'arrow' })}</div><a class="back-link" href="${esc(url('portfolio.html'))}">${icon('arrow')} ${esc(c.back)}</a></div>
+</div></section>
+
+${ctaBand(site)}`;
+  }
+
   /* ---------- Halaman: Katalog produk (menu disembunyikan lewat nav[].hidden di site.json) ---------- */
   function renderProducts({ site, products }) {
     const pp = site.productsPage;
@@ -593,6 +668,7 @@ ${ctaBand(site)}`;
     about: renderAbout,
     services: renderServices,
     creative: renderCreative,
+    work: renderWork,
     portfolio: renderPortfolio,
     contact: renderContact,
     products: renderProducts,
@@ -602,8 +678,8 @@ ${ctaBand(site)}`;
   };
 
   /* ---------- SEO: JSON-LD (disusun dari site.json + data halaman) ---------- */
-  const PAGE_PATH = { home: '', about: 'about.html', services: 'services.html', creative: 'creative.html', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/', article: '' };
-  const PAGE_TYPE = { home: 'WebPage', about: 'AboutPage', services: 'WebPage', creative: 'WebPage', portfolio: 'CollectionPage', contact: 'ContactPage', blog: 'Blog', article: 'WebPage' };
+  const PAGE_PATH = { home: '', about: 'about.html', services: 'services.html', creative: 'creative.html', work: '', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/', article: '' };
+  const PAGE_TYPE = { home: 'WebPage', about: 'AboutPage', services: 'WebPage', creative: 'WebPage', work: 'WebPage', portfolio: 'CollectionPage', contact: 'ContactPage', blog: 'Blog', article: 'WebPage' };
 
   function injectSEO(site, data = {}) {
     if (!(page in PAGE_PATH)) return;                       // 404 & katalog tersembunyi: tanpa JSON-LD
@@ -612,8 +688,9 @@ ${ctaBand(site)}`;
     const b = site.brand, c = site.contact, o = site.owner, seo = site.seo || {};
     const lp = lang === 'en' ? 'en/' : '';
     const post = page === 'article' && data.blog ? data.blog.posts.find((x) => x.id === slug) : null;
-    const path = lp + (page === 'article' ? `blog/${slug}.html` : PAGE_PATH[page]);
-    const pm = { type: PAGE_TYPE[page], name: post ? post.title : (UI.pageNames || {})[page] };
+    const proj = page === 'work' && data.projects ? data.projects.projects.find((x) => x.caseStudy && x.caseStudy.slug === slug) : null;
+    const path = lp + (page === 'article' ? `blog/${slug}.html` : page === 'work' ? `work/${slug}.html` : PAGE_PATH[page]);
+    const pm = { type: PAGE_TYPE[page], name: post ? post.title : proj ? proj.title : (UI.pageNames || {})[page] };
     const inLang = UI.lang || 'id';
     const sameAs = (site.social || []).map((s) => s.url).filter(Boolean);
     const knows = data.stack ? data.stack.groups.flatMap((g) => g.items) : undefined;
@@ -646,15 +723,16 @@ ${ctaBand(site)}`;
       {
         '@type': pm.type, '@id': pageId, url: abs(path), name: document.title, description: metaDesc, inLanguage: inLang,
         isPartOf: { '@id': siteId }, about: { '@id': orgId },
-        primaryImageOfPage: { '@type': 'ImageObject', url: abs(seo.ogImage), width: 1200, height: 630 },
+        primaryImageOfPage: { '@type': 'ImageObject', url: abs(proj ? proj.caseStudy.og : seo.ogImage), width: 1200, height: 630 },
         breadcrumb: page === 'home' ? undefined : { '@id': `${abs(path)}#breadcrumb` },
-        mainEntity: page === 'about' ? { '@id': personId } : (page === 'portfolio' ? { '@id': `${abs(path)}#projects` } : (post ? { '@id': `${abs(path)}#article` } : undefined))
+        mainEntity: page === 'about' ? { '@id': personId } : (page === 'portfolio' ? { '@id': `${abs(path)}#projects` } : (post ? { '@id': `${abs(path)}#article` } : (proj ? { '@id': `${abs(path)}#work` } : undefined)))
       }
     ];
 
     if (page !== 'home') {
       const crumbs = [{ name: UI.breadHome, item: abs(lp) }];
       if (post) crumbs.push({ name: UI.pageNames.blog, item: abs(`${lp}blog/`) });
+      if (proj) crumbs.push({ name: UI.pageNames.portfolio, item: abs(`${lp}portfolio.html`) });
       crumbs.push({ name: pm.name, item: abs(path) });
       graph.push({
         '@type': 'BreadcrumbList', '@id': `${abs(path)}#breadcrumb`,
@@ -667,6 +745,16 @@ ${ctaBand(site)}`;
         datePublished: post.date, dateModified: post.updated || post.date, inLanguage: inLang,
         author: { '@id': personId }, publisher: { '@id': orgId }, mainEntityOfPage: { '@id': pageId },
         image: abs(seo.ogImage), keywords: (post.tags || []).join(', ')
+      });
+    }
+    if (proj) {
+      const imgs = proj.media.filter((m) => m.type === 'image');
+      graph.push({
+        '@type': 'CreativeWork', '@id': `${abs(path)}#work`, url: abs(path), name: proj.title, description: proj.summary,
+        inLanguage: inLang, genre: 'Creative & Brand Solutions', creator: { '@id': orgId }, publisher: { '@id': orgId },
+        keywords: (proj.stack || []).join(', '), mainEntityOfPage: { '@id': pageId },
+        image: [abs(proj.caseStudy.og), ...imgs.map((m) => abs(m.src))],
+        hasPart: imgs.map((m) => ({ '@type': 'ImageObject', contentUrl: abs(m.src), width: m.w, height: m.h, description: m.alt }))
       });
     }
     if (page === 'blog' && data.blog) {
@@ -698,7 +786,7 @@ ${ctaBand(site)}`;
           '@type': 'ListItem', position: i + 1,
           item: {
             '@type': 'CreativeWork', name: p.title, description: p.summary,
-            url: p.link || abs(`${lp}portfolio.html#${p.id}`), image: (p.image || ((p.media || []).find((m) => m.type === 'image') || {}).src) ? abs(p.image || p.media.find((m) => m.type === 'image').src) : undefined,
+            url: p.link || (p.caseStudy ? abs(`${lp}work/${p.caseStudy.slug}.html`) : abs(`${lp}portfolio.html#${p.id}`)), image: (p.image || ((p.media || []).find((m) => m.type === 'image') || {}).src) ? abs(p.image || p.media.find((m) => m.type === 'image').src) : undefined,
             keywords: (p.stack || []).join(', '), creator: { '@id': personId }
           }
         }))
@@ -739,6 +827,25 @@ ${ctaBand(site)}`;
       const fail = () => { img.hidden = true; if (ph) ph.hidden = false; };
       img.addEventListener('error', fail);
       if (img.complete && img.naturalWidth === 0) fail();
+    });
+  }
+
+  /* Video: thumbnail dulu, baru dimuat dan diputar setelah diketuk (tanpa autoplay) */
+  function setupVideoPlayers() {
+    document.querySelectorAll('.cs-vid').forEach((fig) => {
+      const btn = fig.querySelector('.vp');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const small = window.innerWidth <= 600 || (navigator.connection && navigator.connection.saveData);
+        const v = document.createElement('video');
+        v.controls = true; v.playsInline = true; v.preload = 'auto'; v.poster = fig.dataset.poster;
+        v.setAttribute('aria-label', btn.getAttribute('aria-label') || '');
+        v.innerHTML = `<source src="${small ? fig.dataset.mp4s : fig.dataset.mp4}" type="video/mp4">`;
+        fig.replaceChild(v, btn);
+        fig.classList.add('is-playing');
+        const r = v.play(); if (r && r.catch) r.catch(() => {});
+        v.focus();
+      }, { once: true });
     });
   }
 
@@ -1074,6 +1181,7 @@ ${ctaBand(site)}`;
       setupHeroCard(site);
       setupStage();
       setupFlow();
+      setupVideoPlayers();
       injectSEO(site, data);
       setupReveal();
       setupMotion();

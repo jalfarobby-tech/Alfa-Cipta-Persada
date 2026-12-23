@@ -1258,3 +1258,7 @@ h1,h2,h3,h4{color:#fff}
 /* Ilustrasi ikon pada pilar kreatif dilepas: tampilan dibuat tipografis */
 .cr-art:empty,.svc-art:empty{display:none!important}
 @media (min-width:641px){.cr-card:has(.cr-art:empty){display:block}}
+/* Studi kasus: jarak lebih rapat di mobile, tautan akhir */
+[data-page=work] .section{padding-block:clamp(44px,9vw,96px)}
+.cs-links{display:grid;gap:22px;align-content:start}
+.cs-links .btn-row{margin:0}

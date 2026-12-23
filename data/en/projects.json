@@ -123,7 +123,7 @@
         },
         "palette": {
           "title": "Palette and type",
-          "text": "The colors and type style used across all the material.",
+          "text": "",
           "colors": [
             {
               "name": "Cream",

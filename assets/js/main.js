@@ -609,7 +609,7 @@ ${ctaBand(site)}`;
 </div></section>
 
 <section class="section section--alt"><div class="container cs-pair">
-  <div class="cs-item reveal">${videoFacade(vid, c)}<h2 class="cs-h">${esc(c.video.title)}</h2><p>${esc(c.video.text)}</p><p class="cs-hint">${esc(c.video.hint)}</p></div>
+  <div class="cs-item reveal">${videoFacade(vid, c)}<h2 class="cs-h">${esc(c.video.title)}</h2><p>${esc(c.video.text)}</p></div>
   <div class="cs-item reveal"><figure class="cs-sq">${picture(square, { sizes: '(max-width: 860px) 88vw, 460px' })}</figure><h2 class="cs-h">${esc(c.square.title)}</h2><p>${esc(c.square.text)}</p></div>
 </div></section>
 
@@ -620,11 +620,9 @@ ${ctaBand(site)}`;
 </div></section>
 
 <section class="section section--alt"><div class="container cs-next reveal">
-  <div><h2 class="cs-h">${esc(c.cta.title)}</h2><p>${esc(c.cta.text)}</p><div class="btn-row">${button(c.cta.cta, 'creative.html', { ghost: true, ico: 'arrow' })}</div></div>
-  <div><span class="eyebrow">${esc(c.cta.services)}</span><ul class="cr-list">${related.map((v) => `<li><a href="${esc(url('creative.html'))}#${esc(v.id)}">${esc(v.title)}</a></li>`).join('')}</ul></div>
+  <div><h2 class="cs-h">${esc(c.cta.services)}</h2><ul class="cr-list">${related.map((v) => `<li><a href="${esc(url('creative.html'))}#${esc(v.id)}">${esc(v.title)}</a></li>`).join('')}</ul></div>
+  <div class="cs-links"><div class="btn-row">${button(c.cta.cta, 'creative.html', { ghost: true, ico: 'arrow' })}</div><a class="back-link" href="${esc(url('portfolio.html'))}">${icon('arrow')} ${esc(c.back)}</a></div>
 </div></section>
-
-<section class="section"><div class="container"><a class="back-link" href="${esc(url('portfolio.html'))}">${icon('arrow')} ${esc(c.back)}</a></div></section>
 
 ${ctaBand(site)}`;
   }

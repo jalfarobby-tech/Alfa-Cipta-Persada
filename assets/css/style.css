@@ -1209,7 +1209,7 @@ h1,h2,h3,h4{color:#fff}
 .cs-item p{margin:0 0 10px;max-width:46ch;font-size:.92rem;line-height:1.7;color:var(--silver)}
 .cs-item .cs-hint{font-size:.78rem;color:var(--gray)}
 .cs-vid{position:relative;width:min(100%,360px);aspect-ratio:var(--ar,9/16)}
-.cs-sq{width:100%;max-width:460px;aspect-ratio:1}
+.cs-sq{width:100%;max-width:460px;aspect-ratio:4/5}
 .cs-vid .vp{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;color:#fff;cursor:pointer}
 .vp-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:0 16px;height:52px;background:#0b0b0b;border-top:1px solid var(--line-strong);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;transition:background .3s}
 .vp-bar svg{width:13px;height:13px;fill:currentColor}

@@ -119,7 +119,7 @@
 
   /* Gambar responsif: varian kecil (360w) + utama, dimensi tetap agar tidak menggeser layout (CLS) */
   const picture = (m, { sizes = '100vw', eager = false, alt } = {}) => {
-    const set = m.small ? ` srcset="${esc(url(m.small))} 360w, ${esc(url(m.src))} ${m.w}w" sizes="${esc(sizes)}"` : '';
+    const set = m.small ? ` srcset="${esc(url(m.small))} 360w,${m.mid ? ` ${esc(url(m.mid))} 540w,` : ''} ${esc(url(m.src))} ${m.w}w" sizes="${esc(sizes)}"` : '';
     return `<img src="${esc(url(m.src))}"${set} alt="${esc(alt !== undefined ? alt : (m.alt || ''))}" width="${m.w}" height="${m.h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
   };
 
@@ -457,7 +457,7 @@ ${pageHero(c.hero.eyebrow, c.hero.title, c.hero.text)}
 
 <section class="section section--alt"><div class="container">
   ${sectionHead(c.work.eyebrow, c.work.title, c.work.text, button(c.work.cta, 'portfolio.html', { ghost: true, ico: 'arrow' }))}
-  ${cs ? `<a class="cs-teaser reveal" href="${esc(url(`work/${cs.caseStudy.slug}.html`))}"><span class="cs-teaser-img">${picture({ ...cover, src: cover.small || cover.src, w: 360, h: 640, small: '' }, { sizes: '96px', alt: '' })}</span><span><strong>${esc(cs.title)}</strong><em>${esc(cs.caseStudy.view)} ${icon('arrow')}</em></span></a>` : ''}
+  ${cs ? `<a class="cs-teaser reveal" href="${esc(url(`work/${cs.caseStudy.slug}.html`))}"><span class="cs-teaser-img">${picture({ ...cover, src: cover.small || cover.src, w: 360, h: 450, small: '' }, { sizes: '96px', alt: '' })}</span><span><strong>${esc(cs.title)}</strong><em>${esc(cs.caseStudy.view)} ${icon('arrow')}</em></span></a>` : ''}
 </div></section>
 
 ${ctaBand(site)}`;
@@ -572,20 +572,12 @@ ${ctaBand(site)}`;
   }
 
   /* ---------- Halaman: Studi kasus karya (Selected Works) ---------- */
-  const videoFacade = (m, c) => `<figure class="cs-vid" data-mp4="${esc(url(m.mp4))}" data-mp4s="${esc(url(m.mp4Small || m.mp4))}" data-poster="${esc(url(m.poster))}" style="--ar:${m.w}/${m.h}">
-    <button class="vp" type="button" aria-label="${esc(c.video.play)}: ${esc(m.alt)}">
-      <img src="${esc(url(m.poster))}" srcset="${esc(url(m.posterSmall || m.poster))} 360w, ${esc(url(m.poster))} 540w" sizes="(max-width: 860px) 78vw, 360px" alt="" width="540" height="960" decoding="async" loading="lazy">
-      <span class="vp-bar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><span>${esc(c.video.play)}</span><span class="vp-dur">${esc(c.video.duration)}</span></span>
-    </button></figure>`;
-
   function renderWork({ site, projects, services }) {
     const p = projects.projects.find((x) => x.caseStudy && x.caseStudy.slug === slug);
     if (!p) return renderNotFound({ site });
     const c = p.caseStudy;
-    const poster = p.media.find((m) => m.type === 'image' && m.h > m.w);
-    const square = p.media.find((m) => m.type === 'image' && m.h === m.w);
-    const vid = p.media.find((m) => m.type === 'video');
-    const related = ((services.creative || {}).items || []).filter((x) => ['brand-identity', 'graphic-design', 'motion-graphics'].includes(x.id));
+    const [m1, m2] = p.media.filter((m) => m.type === 'image');
+    const related = ((services.creative || {}).items || []).filter((x) => ['brand-identity', 'graphic-design', 'creative-direction'].includes(x.id));
     return `
 <section class="page-hero cs-hero"><div class="container fade-in">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="${esc(url('index.html'))}">${esc(UI.breadHome)}</a><span aria-hidden="true">/</span><a href="${esc(url('portfolio.html'))}">${esc(UI.pageNames.portfolio)}</a></nav>
@@ -597,29 +589,22 @@ ${ctaBand(site)}`;
       <dl class="cs-meta"><div><dt>${esc(UI.projRole)}</dt><dd>${esc(p.role)}</dd></div></dl>
       <ul class="cs-tags">${(p.stack || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
     </div>
-    <figure class="cs-poster">${picture(poster, { sizes: '(max-width: 860px) 78vw, 420px', eager: true })}</figure>
   </div>
 </div></section>
 
-<section class="section"><div class="container cs-two">
+<section class="section"><div class="container cs-pair">
+  <div class="cs-item reveal"><figure class="cs-sq">${picture(m1, { sizes: '(max-width: 860px) 100vw, 460px', eager: true })}</figure><h2 class="cs-h">${esc(c.p1.title)}</h2><p>${esc(c.p1.text)}</p></div>
+  <div class="cs-item reveal"><figure class="cs-sq">${picture(m2, { sizes: '(max-width: 860px) 100vw, 460px' })}</figure><h2 class="cs-h">${esc(c.p2.title)}</h2><p>${esc(c.p2.text)}</p></div>
+</div></section>
+
+<section class="section section--alt"><div class="container cs-two">
   <div class="reveal"><h2 class="cs-h">${esc(c.scope.title)}</h2>
     <ol class="cs-ledger">${c.scope.items.map((it) => `<li><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('')}</ol></div>
   <div class="reveal"><h2 class="cs-h">${esc(c.deliverables.title)}</h2>
     <ul class="cs-deliv">${c.deliverables.items.map((it) => `<li><span>${esc(it.title)}</span><b>${esc(it.spec)}</b></li>`).join('')}</ul></div>
 </div></section>
 
-<section class="section section--alt"><div class="container cs-pair">
-  <div class="cs-item reveal">${videoFacade(vid, c)}<h2 class="cs-h">${esc(c.video.title)}</h2><p>${esc(c.video.text)}</p></div>
-  <div class="cs-item reveal"><figure class="cs-sq">${picture(square, { sizes: '(max-width: 860px) 88vw, 460px' })}</figure><h2 class="cs-h">${esc(c.square.title)}</h2><p>${esc(c.square.text)}</p></div>
-</div></section>
-
-<section class="section"><div class="container">
-  ${sectionHead('', c.palette.title, c.palette.text)}
-  <ul class="cs-swatches reveal">${c.palette.colors.map((k) => `<li><span class="sw" style="background:${esc(k.hex)}" aria-hidden="true"></span><strong>${esc(k.name)}</strong><code>${esc(k.hex)}</code></li>`).join('')}</ul>
-  <p class="cs-type reveal">${esc(c.palette.type)}</p>
-</div></section>
-
-<section class="section section--alt"><div class="container cs-next reveal">
+<section class="section"><div class="container cs-next reveal">
   <div><h2 class="cs-h">${esc(c.cta.services)}</h2><ul class="cr-list">${related.map((v) => `<li><a href="${esc(url('creative.html'))}#${esc(v.id)}">${esc(v.title)}</a></li>`).join('')}</ul></div>
   <div class="cs-links"><div class="btn-row">${button(c.cta.cta, 'creative.html', { ghost: true, ico: 'arrow' })}</div><a class="back-link" href="${esc(url('portfolio.html'))}">${icon('arrow')} ${esc(c.back)}</a></div>
 </div></section>
@@ -831,24 +816,6 @@ ${ctaBand(site)}`;
   }
 
   /* Video: thumbnail dulu, baru dimuat dan diputar setelah diketuk (tanpa autoplay) */
-  function setupVideoPlayers() {
-    document.querySelectorAll('.cs-vid').forEach((fig) => {
-      const btn = fig.querySelector('.vp');
-      if (!btn) return;
-      btn.addEventListener('click', () => {
-        const small = window.innerWidth <= 600 || (navigator.connection && navigator.connection.saveData);
-        const v = document.createElement('video');
-        v.controls = true; v.playsInline = true; v.preload = 'auto'; v.poster = fig.dataset.poster;
-        v.setAttribute('aria-label', btn.getAttribute('aria-label') || '');
-        v.innerHTML = `<source src="${small ? fig.dataset.mp4s : fig.dataset.mp4}" type="video/mp4">`;
-        fig.replaceChild(v, btn);
-        fig.classList.add('is-playing');
-        const r = v.play(); if (r && r.catch) r.catch(() => {});
-        v.focus();
-      }, { once: true });
-    });
-  }
-
   function setupPortfolioFilter() {
     const wrap = $('.filters');
     if (!wrap) return;
@@ -1181,7 +1148,6 @@ ${ctaBand(site)}`;
       setupHeroCard(site);
       setupStage();
       setupFlow();
-      setupVideoPlayers();
       injectSEO(site, data);
       setupReveal();
       setupMotion();

@@ -28,79 +28,63 @@
   "projects": [
     {
       "id": "jastipkuy-campaign",
-      "title": "jastipkuy: Integrated Promotional Campaign",
+      "title": "jastipkuy: Poster Promosi Halaman Order",
       "category": "creative",
-      "summary": "Materi promosi digital untuk jastipkuy dengan fokus pada konsistensi identitas visual dan komunikasi layanan: adaptasi identitas brand ke materi promosi, poster vertikal dan persegi, serta motion graphic dengan audio.",
+      "summary": "Dua poster feed untuk halaman order jastipkuy dan titipkuyy. Satu menunjukkan bahwa halaman itu dipakai bisnis sungguhan, satu lagi menjelaskan fungsi tiap tautan lewat anotasi.",
       "stack": [
-        "Brand Identity Adaptation",
         "Graphic Design",
         "Promotional Poster Design",
-        "Motion Graphics"
+        "Layout & Tipografi"
       ],
-      "role": "Adaptasi identitas brand, desain poster, dan motion graphic",
+      "role": "Desain poster promosi dan tata letak",
       "deliverables": [
-        "Poster vertikal 1080 × 1920",
-        "Poster persegi 1080 × 1080",
-        "Motion promo vertikal (MP4)"
+        "2 poster feed 1080 × 1350"
       ],
       "featured": false,
       "media": [
         {
           "type": "image",
-          "src": "assets/img/projects/justipkuy-poster-vertical.webp",
-          "small": "assets/img/projects/justipkuy-poster-vertical-360.webp",
-          "w": 720,
-          "h": 1280,
-          "alt": "Poster vertikal jastipkuy bertuliskan “Tinggal titip. Biar kami yang cari.” dengan foto tas belanja dan kotak hadiah, label pesanan, serta tombol Order via WhatsApp.",
-          "caption": "Poster vertikal · 1080 × 1920"
-        },
-        {
-          "type": "video",
-          "poster": "assets/img/projects/justipkuy-video-poster.webp",
-          "posterSmall": "assets/img/projects/justipkuy-video-poster-360.webp",
-          "mp4": "assets/video/justipkuy-motion-promo.mp4",
-          "mp4Small": "assets/video/justipkuy-motion-promo-480.mp4",
-          "w": 720,
-          "h": 1280,
-          "alt": "Motion promo vertikal jastipkuy: balon chat “Kak, titip ini ya”, label pesanan, lalu poster Tinggal titip.",
-          "caption": "Motion promo · 14 detik"
+          "src": "assets/img/projects/jastipkuy-dua-brand.webp",
+          "mid": "assets/img/projects/jastipkuy-dua-brand-540.webp",
+          "small": "assets/img/projects/jastipkuy-dua-brand-360.webp",
+          "w": 1080,
+          "h": 1350,
+          "alt": "Poster hitam bertuliskan “Dibuat. Dipakai. Jalan.” dengan dua tampilan halaman order, jastipkuy dan titipkuyy, serta ajakan alfacipta.my.id.",
+          "caption": "Poster feed · 1080 × 1350 · konsep “Dua brand, satu sistem”"
         },
         {
           "type": "image",
-          "src": "assets/img/projects/justipkuy-poster-square.webp",
-          "small": "assets/img/projects/justipkuy-poster-square-360.webp",
-          "w": 720,
-          "h": 720,
-          "alt": "Poster persegi jastipkuy dengan judul “Tinggal titip.”, label pesanan, dan foto tas belanja di sisi kanan.",
-          "caption": "Poster persegi · 1080 × 1080"
+          "src": "assets/img/projects/jastipkuy-satu-halaman.webp",
+          "mid": "assets/img/projects/jastipkuy-satu-halaman-540.webp",
+          "small": "assets/img/projects/jastipkuy-satu-halaman-360.webp",
+          "w": 1080,
+          "h": 1350,
+          "alt": "Poster terang bertuliskan “Satu halaman buat semua orderan” dengan tampilan halaman order jastipkuy dan empat anotasi: Order WhatsApp, Grup Promo WA, TikTok Live, Instagram.",
+          "caption": "Poster feed · 1080 × 1350 · konsep “Satu halaman buat semua orderan”"
         }
       ],
       "caseStudy": {
         "slug": "jastipkuy-campaign",
         "og": "assets/img/projects/justipkuy-og.jpg",
         "seo": {
-          "title": "jastipkuy: Poster & Motion Graphics | Alfa Cipta Persada",
-          "description": "Studi kasus promosi jastipkuy: adaptasi identitas brand, poster vertikal dan persegi, plus motion graphic 14 detik dari Creative & Brand Solutions ACP."
+          "title": "jastipkuy: Poster Promosi Halaman Order | Alfa Cipta Persada",
+          "description": "Dua poster feed untuk halaman order jastipkuy dan titipkuyy, dari layanan Graphic Design Creative & Brand Solutions Alfa Cipta Persada."
         },
         "eyebrow": "Studi Kasus · Creative & Brand Solutions",
         "scope": {
           "title": "Lingkup pekerjaan",
           "items": [
             {
-              "title": "Brand Identity Adaptation",
-              "text": "Identitas jastipkuy (krem, oranye, huruf tebal, dan label pesanan) diterapkan konsisten di semua materi."
-            },
-            {
               "title": "Graphic Design",
-              "text": "Tata letak dengan hierarki jelas: judul, tagline, foto produk, lalu ajakan memesan."
+              "text": "Hierarki jelas: judul besar dibaca lebih dulu, lalu tampilan halaman, lalu ajakan."
             },
             {
               "title": "Promotional Poster Design",
-              "text": "Satu konsep dalam dua format, vertikal dan persegi, dengan komposisi yang disesuaikan."
+              "text": "Dua konsep dari bahan yang sama, satu gelap dan keras, satu terang dan menjelaskan."
             },
             {
-              "title": "Motion Graphics",
-              "text": "Animasi 14 detik yang menyampaikan pesan bertahap: pesan masuk, label pesanan, lalu poster utama."
+              "title": "Layout & Tipografi",
+              "text": "Campuran huruf tebal, outline, dan tulisan tangan untuk menekankan kata kunci."
             }
           ]
         },
@@ -108,52 +92,14 @@
           "title": "Output",
           "items": [
             {
-              "title": "Poster vertikal",
-              "spec": "1080 × 1920 px"
+              "title": "Poster feed, konsep 1",
+              "spec": "1080 × 1350 px"
             },
             {
-              "title": "Poster persegi",
-              "spec": "1080 × 1080 px"
-            },
-            {
-              "title": "Motion promo vertikal",
-              "spec": "MP4 · 14 detik"
+              "title": "Poster feed, konsep 2",
+              "spec": "1080 × 1350 px"
             }
           ]
-        },
-        "video": {
-          "title": "Motion promo",
-          "text": "Pesan masuk lebih dulu, disusul label pesanan, lalu poster utama muncul penuh. Urutan ini membuat satu ide dibaca dalam hitungan detik.",
-          "hint": "Video tidak diputar otomatis. Ketuk untuk memutar.",
-          "play": "Putar video",
-          "duration": "0:14"
-        },
-        "square": {
-          "title": "Poster persegi",
-          "text": "Konsep yang sama untuk feed: judul di kiri, foto produk di kanan, dan tombol pesan di bagian bawah."
-        },
-        "palette": {
-          "title": "Palet dan huruf",
-          "text": "",
-          "colors": [
-            {
-              "name": "Krem",
-              "hex": "#F3ECE0"
-            },
-            {
-              "name": "Oranye",
-              "hex": "#D65A28"
-            },
-            {
-              "name": "Arang",
-              "hex": "#1C1814"
-            },
-            {
-              "name": "Putih",
-              "hex": "#FFFFFF"
-            }
-          ],
-          "type": "Judul sans-serif tebal, tagline serif miring."
         },
         "cta": {
           "title": "Butuh materi promosi yang konsisten?",
@@ -162,7 +108,15 @@
           "cta": "Lihat Creative & Brand Solutions"
         },
         "back": "Kembali ke Pilihan Karya",
-        "view": "Lihat studi kasus"
+        "view": "Lihat studi kasus",
+        "p1": {
+          "title": "Dua brand, satu sistem",
+          "text": "Judul tiga baris, “Dibuat. Dipakai. Jalan.”, mengubah portofolio menjadi pernyataan. Dua halaman order dengan warna berbeda diletakkan berdampingan untuk menunjukkan satu sistem yang sama."
+        },
+        "p2": {
+          "title": "Satu halaman buat semua orderan",
+          "text": "Halaman order di tengah, dengan anotasi di kiri dan kanan yang menjelaskan fungsi tiap tautan, jadi poster terbaca tanpa perlu membuka halamannya."
+        }
       }
     },
     {

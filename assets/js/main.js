@@ -390,7 +390,7 @@ ${ctaBand(site)}`;
 
   /* ---------- Halaman: Services ---------- */
   /* Baris poster bertautan (apa adanya, tanpa teks tambahan) */
-  const posterRow = (list = []) => list.length ? `<ul class="poster-row">${list.map((m) => `<li class="reveal"><a href="${esc(m.href)}" target="_blank" rel="noopener"><img src="${esc(url(m.src))}" srcset="${esc(url(m.small))} 360w, ${esc(url(m.mid))} 720w, ${esc(url(m.src))} 1080w" sizes="(max-width: 700px) 78vw, 380px" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async"></a></li>`).join('')}</ul>` : '';
+  const posterRow = (list = []) => list.length ? `<ul class="poster-row">${list.map((m) => `<li class="reveal"><a href="${esc(m.href)}" target="_blank" rel="noopener"><img src="${esc(url(m.src))}" srcset="${esc(url(m.small))} 360w, ${esc(url(m.mid))} 720w, ${esc(url(m.src))} 1080w" sizes="(max-width: 700px) 78vw, 380px" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async"></a></li>`).join('')}</ul><div class="poster-prog" aria-hidden="true"><i></i></div>` : '';
 
   const detailRows = (list, site) => list.map((v, i) => `
     <article class="card service-detail reveal" id="${esc(v.id)}" style="--d:${(i % 3) * 0.07}s">
@@ -874,6 +874,19 @@ ${ctaBand(site)}`;
 
   /* Kartu formulir: logo hero terbuka, kartu tumbuh dari kecil ke besar, lalu memudar saat hero ditinggalkan (desktop) */
   /* Cara kami bekerja: garis penuntun terisi mengikuti gulir, tiap tahap menyala saat tercapai */
+  function setupPosterRows() {
+    document.querySelectorAll('.poster-row').forEach((row) => {
+      const bar = row.nextElementSibling;
+      if (!bar || !bar.classList.contains('poster-prog')) return;
+      const upd = () => {
+        const max = row.scrollWidth - row.clientWidth;
+        bar.style.setProperty('--p', max > 0 ? (row.scrollLeft / max).toFixed(3) : 0);
+      };
+      row.addEventListener('scroll', upd, { passive: true });
+      upd();
+    });
+  }
+
   function setupFlow() {
     const sec = $('.flow');
     if (!sec) return;
@@ -1144,6 +1157,7 @@ ${ctaBand(site)}`;
       setupHeroCard(site);
       setupStage();
       setupFlow();
+      setupPosterRows();
       injectSEO(site, data);
       setupReveal();
       setupMotion();

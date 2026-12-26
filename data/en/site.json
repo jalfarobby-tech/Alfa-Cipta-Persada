@@ -112,6 +112,15 @@
     "posters": {
       "projects": [
         {
+          "src": "assets/img/posters/build.webp",
+          "small": "assets/img/posters/build-360.webp",
+          "mid": "assets/img/posters/build-720.webp",
+          "w": 1080,
+          "h": 1350,
+          "alt": "Alfa Cipta poster: Build. Automate. Grow. for websites, apps, dashboards, and automation.",
+          "href": "https://alfacipta.my.id"
+        },
+        {
           "src": "assets/img/posters/website.webp",
           "small": "assets/img/posters/website-360.webp",
           "mid": "assets/img/posters/website-720.webp",

@@ -151,12 +151,6 @@
     return `${open}${thumbOf(p.image, p.title, p.link)}<div class="project-body">${head}${p.need ? `<dl class="case"><div><dt>${esc(UI.caseNeed)}</dt><dd>${esc(p.need)}</dd></div><div><dt>${esc(UI.caseSolution)}</dt><dd>${esc(p.solution)}</dd></div><div><dt>${esc(UI.caseResult)}</dt><dd>${esc(p.result)}</dd></div></dl>` : `<p>${esc(p.summary)}</p>`}${tagsHtml}${meta}${linksHtml}</div></article>`;
   };
 
-  const stackSection = (stack, intro, alt = false) => `
-<section class="section${alt ? ' section--alt' : ''}"><div class="container">
-  ${sectionHead(intro.eyebrow, intro.title, intro.text)}
-  <div class="stack-grid">${stack.groups.map((g, i) => `<div class="card stack-card reveal" style="--d:${i * 0.06}s"><span class="icon">${icon(g.icon)}</span><h3>${esc(g.title)}</h3><ul class="chips">${g.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>
-</div></section>`;
-
   const faqFor = (data) => {
     if (!data.faq) return [];
     const all = data.faq.items || [];
@@ -338,7 +332,6 @@
 <section class="section section--alt"><div class="container">
   ${sectionHead(UI.servicesEyebrow, site.home.servicesIntro.title, site.home.servicesIntro.text, button(UI.allServices, 'services.html', { ghost: true, ico: 'arrow' }))}
   <div class="grid grid--3 svc-list">${services.services.map(serviceCard).join('')}</div>
-  ${posterRow(((site.home || {}).posters || {}).services)}
 </div></section>
 
 <section class="section cr-band"><div class="container">
@@ -346,15 +339,14 @@
     <div><span class="eyebrow">${esc(site.home.creativeIntro.eyebrow)}</span><h2>${esc(site.home.creativeIntro.title)}</h2><p>${esc(site.home.creativeIntro.text)}</p><div class="btn-row">${button(site.home.creativeIntro.cta, 'creative.html', { ghost: true, ico: 'arrow' })}</div></div>
     <ol class="cr-list">${services.creative.items.map((v) => `<li><a href="${esc(url('creative.html'))}#${esc(v.id)}">${esc(v.title)}</a></li>`).join('')}</ol>
   </div>
+  ${posterRow(((site.home || {}).posters || {}).projects)}
 </div></section>
 
 <section class="section"><div class="container">
   ${sectionHead(UI.portfolioEyebrow, site.home.portfolioIntro.title, site.home.portfolioIntro.text, button(UI.viewPortfolio, 'portfolio.html', { ghost: true, ico: 'arrow' }))}
   <div class="grid grid--3 pf-grid">${featured.map((p, i) => projectCard(p, projects.categories, i)).join('')}</div>
-  ${posterRow(((site.home || {}).posters || {}).projects)}
 </div></section>
 ${site.home.flow ? flowSection(site.home.flow) : ''}
-${stackSection(stack, site.home.stackIntro, true)}
 ${blogSection(site, blog)}
 ${faqSection({ faq })}
 ${ctaBand(site, true, services)}`;
@@ -388,7 +380,6 @@ ${pageHero(a.hero.eyebrow, a.hero.title, a.hero.text)}
   <div class="grid grid--3 values-list">${a.values.map((v, i) => `<div class="card reveal" style="--d:${i * 0.06}s"><span class="icon">${icon(v.icon)}</span><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div>`).join('')}</div>
 </div></section>
 
-${stackSection(stack, site.home.stackIntro)}
 
 <section class="section section--alt"><div class="container">
   <div class="acp-block reveal">${logoA()}<div><span class="eyebrow">${esc(a.acp.eyebrow)}</span><h2>${esc(a.acp.title)}</h2><p>${esc(a.acp.text)}</p></div></div>

@@ -1262,3 +1262,12 @@ h1,h2,h3,h4{color:#fff}
 [data-page=work] .section{padding-block:clamp(44px,9vw,96px)}
 .cs-links{display:grid;gap:22px;align-content:start}
 .cs-links .btn-row{margin:0}
+
+/* Layanan di HP: rincian satu baris satu poin, tombol jadi tautan teks */
+@media (max-width:640px){
+  :is([data-page=services],[data-page=creative]) .service-detail .checklist{display:grid;gap:0;margin-top:16px;border-top:1px solid var(--line)}
+  :is([data-page=services],[data-page=creative]) .service-detail .checklist li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.82rem}
+  :is([data-page=services],[data-page=creative]) .service-detail .card-foot{padding-top:14px}
+  :is([data-page=services],[data-page=creative]) .service-detail .card-foot .btn{padding:8px 0;border:0;background:none;min-height:44px;color:#fff;letter-spacing:.2em;border-radius:0;box-shadow:none}
+  :is([data-page=services],[data-page=creative]) .service-detail .card-foot .btn svg{opacity:.7}
+}

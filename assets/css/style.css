@@ -1273,13 +1273,22 @@ h1,h2,h3,h4{color:#fff}
 }
 
 /* Poster bertautan di beranda: tampil utuh (rasio 4:5), tanpa pemotongan */
-.poster-row{list-style:none;margin:clamp(36px,7vw,64px) 0 0;padding:0 20px 6px;scroll-padding-inline:20px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:-20px;scrollbar-width:none}
+.poster-row{list-style:none;margin:clamp(44px,8vw,88px) 0 0;padding:0 20px 6px;scroll-padding-inline:20px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:-20px;scrollbar-width:none}
 .poster-row::-webkit-scrollbar{display:none}
-.poster-row li{flex:0 0 78%;max-width:380px;scroll-snap-align:start}
+.poster-row li{flex:0 0 76%;max-width:360px;scroll-snap-align:start}
 .poster-row a{display:block}
 .poster-row img{display:block;width:100%;height:auto}
+.poster-prog{height:1px;background:var(--line-strong);margin-top:18px;position:relative}
+.poster-prog i{position:absolute;left:0;top:-1px;height:3px;width:25%;background:var(--silver);transform:translateX(calc(var(--p,0)*300%))}
 @media (min-width:700px){
-  .poster-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);overflow:visible;margin-inline:0;padding:0}
+  .poster-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);overflow:visible;margin-inline:0;padding:0;max-width:760px;margin-inline:auto}
   .poster-row li{max-width:none}
+  .poster-prog{display:none}
 }
-@media (hover:hover){.poster-row img{transition:opacity .35s}.poster-row a:hover img{opacity:.9}}
+@media (min-width:1000px){
+  .poster-row{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;align-items:start}
+  .poster-row li:nth-child(even){margin-top:clamp(36px,5vw,72px)}
+  .poster-row{padding-bottom:clamp(36px,5vw,72px)}
+}
+@media (hover:hover){.poster-row img{transition:transform .5s var(--ease),opacity .35s}.poster-row a:hover img{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.poster-row img{transition:none!important}.poster-row a:hover img{transform:none}}

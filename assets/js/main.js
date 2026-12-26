@@ -338,6 +338,7 @@
 <section class="section section--alt"><div class="container">
   ${sectionHead(UI.servicesEyebrow, site.home.servicesIntro.title, site.home.servicesIntro.text, button(UI.allServices, 'services.html', { ghost: true, ico: 'arrow' }))}
   <div class="grid grid--3 svc-list">${services.services.map(serviceCard).join('')}</div>
+  ${posterRow(((site.home || {}).posters || {}).services)}
 </div></section>
 
 <section class="section cr-band"><div class="container">
@@ -350,6 +351,7 @@
 <section class="section"><div class="container">
   ${sectionHead(UI.portfolioEyebrow, site.home.portfolioIntro.title, site.home.portfolioIntro.text, button(UI.viewPortfolio, 'portfolio.html', { ghost: true, ico: 'arrow' }))}
   <div class="grid grid--3 pf-grid">${featured.map((p, i) => projectCard(p, projects.categories, i)).join('')}</div>
+  ${posterRow(((site.home || {}).posters || {}).projects)}
 </div></section>
 ${site.home.flow ? flowSection(site.home.flow) : ''}
 ${stackSection(stack, site.home.stackIntro, true)}
@@ -396,6 +398,9 @@ ${ctaBand(site)}`;
   }
 
   /* ---------- Halaman: Services ---------- */
+  /* Baris poster bertautan (apa adanya, tanpa teks tambahan) */
+  const posterRow = (list = []) => list.length ? `<ul class="poster-row">${list.map((m) => `<li class="reveal"><a href="${esc(m.href)}" target="_blank" rel="noopener"><img src="${esc(url(m.src))}" srcset="${esc(url(m.small))} 360w, ${esc(url(m.mid))} 720w, ${esc(url(m.src))} 1080w" sizes="(max-width: 700px) 78vw, 380px" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async"></a></li>`).join('')}</ul>` : '';
+
   const detailRows = (list, site) => list.map((v, i) => `
     <article class="card service-detail reveal" id="${esc(v.id)}" style="--d:${(i % 3) * 0.07}s">
       <span class="icon">${icon(v.icon)}</span>

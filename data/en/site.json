@@ -108,6 +108,66 @@
       "title": "Creative & Brand Solutions",
       "text": "Besides websites and systems, we also handle brand identity, design, motion graphics, and audio. Ideas shaped into experiences.",
       "cta": "View Creative Services"
+    },
+    "posters": {
+      "services": [
+        {
+          "src": "assets/img/posters/website.webp",
+          "small": "assets/img/posters/website-360.webp",
+          "mid": "assets/img/posters/website-720.webp",
+          "w": 1080,
+          "h": 1350,
+          "alt": "“Website portfolio” poster showing the Kompak and Joanda Alfarobby sites, by Alfa Cipta.",
+          "href": "https://alfacipta.my.id"
+        },
+        {
+          "src": "assets/img/posters/kompak.webp",
+          "small": "assets/img/posters/kompak-360.webp",
+          "mid": "assets/img/posters/kompak-720.webp",
+          "w": 1080,
+          "h": 1350,
+          "alt": "Kompak poster: 25 tools for photos and PDFs, no upload, at kompak.biz.id.",
+          "href": "https://kompak.biz.id"
+        },
+        {
+          "src": "assets/img/posters/build.webp",
+          "small": "assets/img/posters/build-360.webp",
+          "mid": "assets/img/posters/build-720.webp",
+          "w": 1080,
+          "h": 1350,
+          "alt": "Alfa Cipta poster: Build. Automate. Grow. for websites, apps, dashboards, and automation.",
+          "href": "https://alfacipta.my.id"
+        }
+      ],
+      "projects": [
+        {
+          "src": "assets/img/posters/website.webp",
+          "small": "assets/img/posters/website-360.webp",
+          "mid": "assets/img/posters/website-720.webp",
+          "w": 1080,
+          "h": 1350,
+          "alt": "“Website portfolio” poster showing the Kompak and Joanda Alfarobby sites, by Alfa Cipta.",
+          "href": "https://alfacipta.my.id"
+        },
+        {
+          "src": "assets/img/posters/kompak.webp",
+          "small": "assets/img/posters/kompak-360.webp",
+          "mid": "assets/img/posters/kompak-720.webp",
+          "w": 1080,
+          "h": 1350,
+          "alt": "Kompak poster: 25 tools for photos and PDFs, no upload, at kompak.biz.id.",
+          "href": "https://kompak.biz.id"
+        },
+        {
+          "src": "assets/img/posters/joanda.webp",
+          "small": "assets/img/posters/joanda-360.webp",
+          "mid": "assets/img/posters/joanda-720.webp",
+          "w": 1080,
+          "h": 1350,
+          "alt": "Joanda Alfarobby poster: building websites and tools that people actually use.",
+          "href": "https://alfacipta.my.id"
+        }
+      ]
     }
   },
   "about": {

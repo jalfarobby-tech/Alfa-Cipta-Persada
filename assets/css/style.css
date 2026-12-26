@@ -1271,3 +1271,15 @@ h1,h2,h3,h4{color:#fff}
   :is([data-page=services],[data-page=creative]) .service-detail .card-foot .btn{padding:8px 0;border:0;background:none;min-height:44px;color:#fff;letter-spacing:.2em;border-radius:0;box-shadow:none}
   :is([data-page=services],[data-page=creative]) .service-detail .card-foot .btn svg{opacity:.7}
 }
+
+/* Poster bertautan di beranda: tampil utuh (rasio 4:5), tanpa pemotongan */
+.poster-row{list-style:none;margin:clamp(36px,7vw,64px) 0 0;padding:0 20px 6px;scroll-padding-inline:20px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:-20px;scrollbar-width:none}
+.poster-row::-webkit-scrollbar{display:none}
+.poster-row li{flex:0 0 78%;max-width:380px;scroll-snap-align:start}
+.poster-row a{display:block}
+.poster-row img{display:block;width:100%;height:auto}
+@media (min-width:700px){
+  .poster-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);overflow:visible;margin-inline:0;padding:0}
+  .poster-row li{max-width:none}
+}
+@media (hover:hover){.poster-row img{transition:opacity .35s}.poster-row a:hover img{opacity:.9}}

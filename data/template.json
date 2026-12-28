@@ -1,14 +1,14 @@
 {
   "gallery": {
     "hero": {
-      "eyebrow": "Template",
-      "title": "Website jadi. Tinggal ganti isinya.",
-      "text": "Lihat contohnya dulu. Nama, foto, dan harga kami sesuaikan dengan usaha Anda."
+      "eyebrow": "Desain",
+      "title": "Pilih desain. Kami isi dengan usaha Anda.",
+      "text": "Lihat contohnya dulu. Nama, foto, dan harga kami sesuaikan."
     },
     "featured": {
       "id": "jastip",
       "tag": "Tersedia",
-      "name": "Template Jastip",
+      "name": "Desain Jastip",
       "text": "Contoh website untuk penjual jastip. Pembeli lihat katalog, ikuti cara order, lalu chat WhatsApp.",
       "features": [
         "Katalog produk dengan foto dan harga",
@@ -19,17 +19,17 @@
       "price": "Mulai Rp750 ribu",
       "demo": "Lihat demo",
       "demoHref": "template/jastip.html",
-      "cta": "Tanya template ini",
-      "wa": "Halo, saya mau tanya template Jastip.",
+      "cta": "Tanya desain ini",
+      "wa": "Halo, saya mau tanya desain Jastip.",
       "thumb": "assets/img/template/jastip-thumb.webp",
       "thumbAlt": "Tampilan demo template Jastip di HP"
     },
     "soon": {
       "title": "Segera hadir",
-      "text": "Template berikutnya yang kami siapkan.",
+      "text": "Desain berikutnya yang kami siapkan.",
       "status": "Segera",
       "cta": "Tanya dulu",
-      "wa": "Halo, saya mau tanya template {n}.",
+      "wa": "Halo, saya mau tanya desain {n}.",
       "items": [
         {
           "id": "kafe",
@@ -62,11 +62,11 @@
   },
   "demo": {
     "brand": "TitipKita",
-    "note": "Contoh template. Nama, foto, dan harga bisa diganti.",
+    "note": "Contoh desain. Nama, foto, dan harga bisa diganti.",
     "strip": {
-      "text": "Contoh template dari Alfa Cipta Persada",
-      "back": "Semua template",
-      "cta": "Tanya template ini"
+      "text": "Contoh desain dari Alfa Cipta Persada",
+      "back": "Semua desain",
+      "cta": "Tanya desain ini"
     },
     "nav": [
       {
@@ -211,6 +211,6 @@
       "text": "Nama, foto, dan harga kami ganti sesuai usaha Anda. Tanya dulu, gratis.",
       "cta": "Chat WhatsApp"
     },
-    "foot": "TitipKita adalah nama contoh. Template oleh Alfa Cipta Persada."
+    "foot": "TitipKita adalah nama contoh. Desain oleh Alfa Cipta Persada."
   }
 }

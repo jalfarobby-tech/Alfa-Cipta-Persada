@@ -50,8 +50,8 @@
       "article": "Halo, saya baca artikel di alfacipta.my.id. Saya mau tanya.",
       "jastip": "Halo, saya mau tanya Sistem Jastip.",
       "notfound": "Halo, saya mau tanya soal layanan di alfacipta.my.id.",
-      "template": "Halo, saya mau tanya template.",
-      "tjastip": "Halo, saya mau tanya template Jastip."
+      "template": "Halo, saya mau tanya desain website.",
+      "tjastip": "Halo, saya mau tanya desain Jastip."
     }
   },
   "social": [
@@ -88,7 +88,7 @@
       "page": "services"
     },
     {
-      "label": "Template",
+      "label": "Desain",
       "href": "template/",
       "page": "template"
     },
@@ -271,7 +271,12 @@
           "cta": "Ceritakan kebutuhan Anda",
           "wa": "Halo, saya mau tanya paket Custom."
         }
-      ]
+      ],
+      "more": {
+        "text": "Mau lihat contohnya dulu?",
+        "cta": "Lihat contoh desain",
+        "href": "template/"
+      }
     }
   },
   "about": {
@@ -470,13 +475,15 @@
       },
       "template": {
         "path": "template/",
-        "title": "Template Website Siap Pakai | Alfa Cipta Persada",
-        "description": "Contoh website siap pakai untuk usaha: template jastip mulai Rp750 ribu. Lihat demo, lalu tanya lewat WhatsApp. Nama, foto, dan harga disesuaikan."
+        "title": "Desain dan Template Website untuk Usaha | Alfa Cipta Persada",
+        "description": "Pilih desain website siap pakai untuk usaha: desain jastip mulai Rp750 ribu. Lihat demo, lalu tanya lewat WhatsApp. Nama, foto, dan harga disesuaikan.",
+        "ogImage": "assets/img/template/og-desain.jpg"
       },
       "tjastip": {
         "path": "template/jastip.html",
-        "title": "Demo Template Jastip: Contoh Website Penjual Jastip | Alfa Cipta Persada",
-        "description": "Demo template website jastip: katalog, cara order 3 langkah, aturan kirim, dan FAQ. Contoh dengan nama fiktif. Mulai Rp750 ribu."
+        "title": "Template Website Jastip: Demo Desain | Alfa Cipta Persada",
+        "description": "Demo desain website jastip: katalog, cara order 3 langkah, aturan kirim, dan FAQ. Contoh dengan nama fiktif. Mulai Rp750 ribu.",
+        "ogImage": "assets/img/template/og-desain.jpg"
       }
     }
   },
@@ -557,8 +564,8 @@
       "blog": "Blog",
       "creative": "Creative & Brand Solutions",
       "jastip": "Sistem Jastip",
-      "template": "Template",
-      "tjastip": "Template Jastip"
+      "template": "Desain",
+      "tjastip": "Desain Jastip"
     },
     "cardTitle": "Tulis kebutuhan Anda",
     "cardSub": "Singkat saja. Kami balas dengan saran dan perkiraan biaya.",

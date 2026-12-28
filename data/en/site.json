@@ -19,8 +19,8 @@
       "article": "Hello, I read an article on alfacipta.my.id. I would like to ask.",
       "jastip": "Hello, I would like to ask about the Jastip System.",
       "notfound": "Hello, I would like to ask about your services on alfacipta.my.id.",
-      "template": "Halo, saya mau tanya template.",
-      "tjastip": "Halo, saya mau tanya template Jastip."
+      "template": "Halo, saya mau tanya desain website.",
+      "tjastip": "Halo, saya mau tanya desain Jastip."
     }
   },
   "nav": [
@@ -40,7 +40,7 @@
       "page": "services"
     },
     {
-      "label": "Templates",
+      "label": "Designs",
       "href": "template/",
       "page": "template"
     },
@@ -222,7 +222,12 @@
           "cta": "Tell us what you need",
           "wa": "Halo, saya mau tanya paket Custom."
         }
-      ]
+      ],
+      "more": {
+        "text": "Want to see an example first?",
+        "cta": "View design examples",
+        "href": "template/"
+      }
     }
   },
   "about": {
@@ -430,8 +435,8 @@
       "blog": "Blog",
       "creative": "Creative & Brand Solutions",
       "jastip": "Jastip System",
-      "template": "Templates",
-      "tjastip": "Jastip Template"
+      "template": "Designs",
+      "tjastip": "Jastip Design"
     },
     "cardTitle": "Write what you need",
     "cardSub": "Keep it short. We reply with advice and a cost estimate.",
@@ -486,13 +491,15 @@
       },
       "template": {
         "path": "template/",
-        "title": "Ready-Made Website Templates | Alfa Cipta Persada",
-        "description": "Ready-made website examples for small businesses: jastip template from Rp750 thousand. View the demo, then ask on WhatsApp. Name, photos, and prices adjusted for you."
+        "title": "Website Designs and Templates for Business | Alfa Cipta Persada",
+        "description": "Pick a ready-made website design for your business: jastip design from Rp750 thousand. View the demo, then ask on WhatsApp. Name, photos, and prices adjusted.",
+        "ogImage": "assets/img/template/og-desain.jpg"
       },
       "tjastip": {
         "path": "template/jastip.html",
-        "title": "Jastip Template Demo: Example Website for Jastip Sellers | Alfa Cipta Persada",
-        "description": "A demo jastip website template: catalog, 3-step ordering, shipping rules, and FAQ. Example with a fictional name. From Rp750 thousand."
+        "title": "Jastip Website Template: Design Demo | Alfa Cipta Persada",
+        "description": "A demo jastip website design: catalog, 3-step ordering, shipping rules, and FAQ. Example with a fictional name. From Rp750 thousand.",
+        "ogImage": "assets/img/template/og-desain.jpg"
       }
     }
   },

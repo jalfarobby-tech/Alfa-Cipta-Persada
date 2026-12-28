@@ -102,7 +102,12 @@
         "cta": "Tell us what you need",
         "wa": "Halo, saya mau tanya paket Custom."
       }
-    ]
+    ],
+    "more": {
+      "text": "Want to see an example first?",
+      "cta": "View design examples",
+      "href": "template/"
+    }
   },
   "closing": {
     "title": "Want to try it for your jastip business?",

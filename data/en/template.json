@@ -111,50 +111,56 @@
     },
     "catalog": {
       "title": "Catalog",
-      "text": "Sample photos and prices.",
+      "text": "Sample images and prices.",
       "order": "Order",
       "items": [
         {
           "id": "skincare",
           "name": "Korean skincare",
           "price": "Rp185.000",
-          "image": "",
-          "alt": "Korean skincare"
+          "image": "assets/img/template/jastip/skincare-800.webp",
+          "small": "assets/img/template/jastip/skincare-400.webp",
+          "alt": "Sample product image: Korean skincare"
         },
         {
           "id": "snack",
           "name": "Japanese snacks",
           "price": "Rp120.000",
-          "image": "",
-          "alt": "Japanese snacks"
+          "image": "assets/img/template/jastip/snack-800.webp",
+          "small": "assets/img/template/jastip/snack-400.webp",
+          "alt": "Sample product image: Japanese snacks"
         },
         {
           "id": "tas",
           "name": "Crossbody bag",
           "price": "Rp350.000",
-          "image": "",
-          "alt": "Crossbody bag"
+          "image": "assets/img/template/jastip/tas-800.webp",
+          "small": "assets/img/template/jastip/tas-400.webp",
+          "alt": "Sample product image: Crossbody bag"
         },
         {
           "id": "parfum",
           "name": "Perfume 50 ml",
           "price": "Rp420.000",
-          "image": "",
-          "alt": "Perfume 50 ml"
+          "image": "assets/img/template/jastip/parfum-800.webp",
+          "small": "assets/img/template/jastip/parfum-400.webp",
+          "alt": "Sample product image: Perfume 50 ml"
         },
         {
-          "id": "sneakers",
-          "name": "Sneakers",
-          "price": "Rp750.000",
-          "image": "",
-          "alt": "Sneakers"
+          "id": "tumbler",
+          "name": "Stainless tumbler",
+          "price": "Rp165.000",
+          "image": "assets/img/template/jastip/tumbler-800.webp",
+          "small": "assets/img/template/jastip/tumbler-400.webp",
+          "alt": "Sample product image: Stainless tumbler"
         },
         {
           "id": "cokelat",
           "name": "European chocolate",
           "price": "Rp95.000",
-          "image": "",
-          "alt": "European chocolate"
+          "image": "assets/img/template/jastip/cokelat-800.webp",
+          "small": "assets/img/template/jastip/cokelat-400.webp",
+          "alt": "Sample product image: European chocolate"
         }
       ]
     },

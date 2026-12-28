@@ -111,50 +111,56 @@
     },
     "catalog": {
       "title": "Katalog",
-      "text": "Foto dan harga contoh.",
+      "text": "Gambar dan harga contoh.",
       "order": "Pesan",
       "items": [
         {
           "id": "skincare",
           "name": "Skincare Korea",
           "price": "Rp185.000",
-          "image": "",
-          "alt": "Skincare Korea"
+          "image": "assets/img/template/jastip/skincare-800.webp",
+          "small": "assets/img/template/jastip/skincare-400.webp",
+          "alt": "Contoh gambar produk: Skincare Korea"
         },
         {
           "id": "snack",
           "name": "Snack Jepang",
           "price": "Rp120.000",
-          "image": "",
-          "alt": "Snack Jepang"
+          "image": "assets/img/template/jastip/snack-800.webp",
+          "small": "assets/img/template/jastip/snack-400.webp",
+          "alt": "Contoh gambar produk: Snack Jepang"
         },
         {
           "id": "tas",
           "name": "Tas selempang",
           "price": "Rp350.000",
-          "image": "",
-          "alt": "Tas selempang"
+          "image": "assets/img/template/jastip/tas-800.webp",
+          "small": "assets/img/template/jastip/tas-400.webp",
+          "alt": "Contoh gambar produk: Tas selempang"
         },
         {
           "id": "parfum",
           "name": "Parfum 50 ml",
           "price": "Rp420.000",
-          "image": "",
-          "alt": "Parfum 50 ml"
+          "image": "assets/img/template/jastip/parfum-800.webp",
+          "small": "assets/img/template/jastip/parfum-400.webp",
+          "alt": "Contoh gambar produk: Parfum 50 ml"
         },
         {
-          "id": "sneakers",
-          "name": "Sneakers",
-          "price": "Rp750.000",
-          "image": "",
-          "alt": "Sneakers"
+          "id": "tumbler",
+          "name": "Tumbler stainless",
+          "price": "Rp165.000",
+          "image": "assets/img/template/jastip/tumbler-800.webp",
+          "small": "assets/img/template/jastip/tumbler-400.webp",
+          "alt": "Contoh gambar produk: Tumbler stainless"
         },
         {
           "id": "cokelat",
           "name": "Cokelat Eropa",
           "price": "Rp95.000",
-          "image": "",
-          "alt": "Cokelat Eropa"
+          "image": "assets/img/template/jastip/cokelat-800.webp",
+          "small": "assets/img/template/jastip/cokelat-400.webp",
+          "alt": "Contoh gambar produk: Cokelat Eropa"
         }
       ]
     },

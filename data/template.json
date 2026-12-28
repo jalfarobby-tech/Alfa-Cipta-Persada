@@ -1,0 +1,210 @@
+{
+  "gallery": {
+    "hero": {
+      "eyebrow": "Template",
+      "title": "Website jadi. Tinggal ganti isinya.",
+      "text": "Lihat contohnya dulu. Nama, foto, dan harga kami sesuaikan dengan usaha Anda."
+    },
+    "featured": {
+      "id": "jastip",
+      "tag": "Tersedia",
+      "name": "Template Jastip",
+      "text": "Contoh website untuk penjual jastip. Pembeli lihat katalog, ikuti cara order, lalu chat WhatsApp.",
+      "features": [
+        "Katalog produk dengan foto dan harga",
+        "Cara order 3 langkah",
+        "Aturan order dan jadwal kirim",
+        "FAQ dan tombol WhatsApp"
+      ],
+      "price": "Mulai Rp750 ribu",
+      "demo": "Lihat demo",
+      "demoHref": "template/jastip.html",
+      "cta": "Tanya template ini",
+      "wa": "Halo, saya mau tanya template Jastip.",
+      "thumb": "assets/img/template/jastip-thumb.webp",
+      "thumbAlt": "Tampilan demo template Jastip di HP"
+    },
+    "soon": {
+      "title": "Segera hadir",
+      "text": "Template berikutnya yang kami siapkan.",
+      "status": "Segera",
+      "cta": "Tanya dulu",
+      "wa": "Halo, saya mau tanya template {n}.",
+      "items": [
+        {
+          "id": "kafe",
+          "name": "Kafe"
+        },
+        {
+          "id": "barbershop",
+          "name": "Barbershop"
+        },
+        {
+          "id": "kost",
+          "name": "Kost"
+        },
+        {
+          "id": "company-profile",
+          "name": "Company Profile UMKM"
+        },
+        {
+          "id": "toko-online",
+          "name": "Toko Online"
+        }
+      ]
+    },
+    "custom": {
+      "name": "Custom",
+      "text": "Tidak ada yang cocok? Minta dibuatkan sesuai kebutuhan. Harga sesuai kesepakatan.",
+      "cta": "Ceritakan kebutuhan Anda",
+      "wa": "Halo, saya mau tanya paket Custom."
+    }
+  },
+  "demo": {
+    "brand": "TitipKita",
+    "note": "Contoh template. Nama, foto, dan harga bisa diganti.",
+    "strip": {
+      "text": "Contoh template dari Alfa Cipta Persada",
+      "back": "Semua template",
+      "cta": "Tanya template ini"
+    },
+    "nav": [
+      {
+        "label": "Katalog",
+        "href": "#katalog"
+      },
+      {
+        "label": "Cara order",
+        "href": "#cara-order"
+      },
+      {
+        "label": "Aturan",
+        "href": "#aturan"
+      },
+      {
+        "label": "FAQ",
+        "href": "#faq"
+      }
+    ],
+    "hero": {
+      "title": "Jastip tanpa rekap manual.",
+      "text": "Pilih barang, isi pesanan, upload bukti bayar. Semua lewat satu link.",
+      "order": "Order sekarang",
+      "catalog": "Lihat katalog"
+    },
+    "steps": {
+      "title": "Cara order",
+      "items": [
+        {
+          "title": "Klik link",
+          "text": "Buka link order dari bio atau grup."
+        },
+        {
+          "title": "Isi pesanan",
+          "text": "Pilih barang, lalu isi nama dan nomor WhatsApp."
+        },
+        {
+          "title": "Upload bukti bayar",
+          "text": "Bayar lewat QRIS, lalu upload buktinya."
+        }
+      ]
+    },
+    "catalog": {
+      "title": "Katalog",
+      "text": "Foto dan harga contoh.",
+      "order": "Pesan",
+      "items": [
+        {
+          "id": "skincare",
+          "name": "Skincare Korea",
+          "price": "Rp185.000",
+          "image": "",
+          "alt": "Skincare Korea"
+        },
+        {
+          "id": "snack",
+          "name": "Snack Jepang",
+          "price": "Rp120.000",
+          "image": "",
+          "alt": "Snack Jepang"
+        },
+        {
+          "id": "tas",
+          "name": "Tas selempang",
+          "price": "Rp350.000",
+          "image": "",
+          "alt": "Tas selempang"
+        },
+        {
+          "id": "parfum",
+          "name": "Parfum 50 ml",
+          "price": "Rp420.000",
+          "image": "",
+          "alt": "Parfum 50 ml"
+        },
+        {
+          "id": "sneakers",
+          "name": "Sneakers",
+          "price": "Rp750.000",
+          "image": "",
+          "alt": "Sneakers"
+        },
+        {
+          "id": "cokelat",
+          "name": "Cokelat Eropa",
+          "price": "Rp95.000",
+          "image": "",
+          "alt": "Cokelat Eropa"
+        }
+      ]
+    },
+    "rules": {
+      "title": "Aturan order dan jadwal kirim",
+      "items": [
+        {
+          "title": "Bayar maksimal 24 jam",
+          "text": "Barang ditahan 24 jam setelah order. Lewat itu, pesanan dibatalkan."
+        },
+        {
+          "title": "Maksimal 3 pesanan",
+          "text": "Satu nomor WhatsApp boleh punya 3 pesanan yang belum dibayar."
+        },
+        {
+          "title": "Order ditutup tiap Kamis",
+          "text": "Barang dikirim hari Sabtu. Ini jadwal contoh."
+        },
+        {
+          "title": "Resi lewat WhatsApp",
+          "text": "Nomor resi dikirim setelah barang berangkat."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Pertanyaan umum",
+      "items": [
+        {
+          "q": "Bagaimana cara bayar?",
+          "a": "Bayar lewat QRIS, lalu upload bukti bayar. Penjual mengecek buktinya secara manual."
+        },
+        {
+          "q": "Berapa lama barang sampai?",
+          "a": "Contoh: 7–10 hari setelah order ditutup. Jadwal bisa disesuaikan."
+        },
+        {
+          "q": "Bisa batal?",
+          "a": "Bisa sebelum barang dibeli. Setelah dibeli, pesanan tidak bisa dibatalkan."
+        },
+        {
+          "q": "Ongkirnya berapa?",
+          "a": "Ongkir dihitung sesuai alamat, lalu dikabari lewat WhatsApp."
+        }
+      ]
+    },
+    "closing": {
+      "title": "Mau website seperti ini untuk jastip Anda?",
+      "text": "Nama, foto, dan harga kami ganti sesuai usaha Anda. Tanya dulu, gratis.",
+      "cta": "Chat WhatsApp"
+    },
+    "foot": "TitipKita adalah nama contoh. Template oleh Alfa Cipta Persada."
+  }
+}

@@ -18,7 +18,9 @@
       "blog": "Hello, I am coming from the Blog on alfacipta.my.id. I would like to ask.",
       "article": "Hello, I read an article on alfacipta.my.id. I would like to ask.",
       "jastip": "Hello, I would like to ask about the Jastip System.",
-      "notfound": "Hello, I would like to ask about your services on alfacipta.my.id."
+      "notfound": "Hello, I would like to ask about your services on alfacipta.my.id.",
+      "template": "Halo, saya mau tanya template.",
+      "tjastip": "Halo, saya mau tanya template Jastip."
     }
   },
   "nav": [
@@ -36,6 +38,11 @@
       "label": "Services",
       "href": "services.html",
       "page": "services"
+    },
+    {
+      "label": "Templates",
+      "href": "template/",
+      "page": "template"
     },
     {
       "label": "Selected Works",
@@ -184,7 +191,7 @@
           "name": "Link Order",
           "price": "Rp750 thousand",
           "unit": "one-time",
-          "text": "One link holding every route to an order: WhatsApp, promo group, TikTok, Instagram.",
+          "text": "A link page for your bio and groups: WhatsApp, catalog, and an order button in one address.",
           "cta": "Ask about Link Order",
           "wa": "Hello, I would like to ask about Link Order."
         },
@@ -205,6 +212,15 @@
           "text": "A dashboard for live-selling teams: live sessions, attendance, finance, and leaderboard.",
           "cta": "Ask about Live Team",
           "wa": "Hello, I would like to ask about the Live Team dashboard."
+        },
+        {
+          "id": "custom",
+          "name": "Custom",
+          "price": "By agreement",
+          "unit": "",
+          "text": "A website, system, or dashboard built for your business. Features and price agreed with you, written down before we start.",
+          "cta": "Tell us what you need",
+          "wa": "Halo, saya mau tanya paket Custom."
         }
       ]
     }
@@ -413,7 +429,9 @@
       "contact": "Contact",
       "blog": "Blog",
       "creative": "Creative & Brand Solutions",
-      "jastip": "Jastip System"
+      "jastip": "Jastip System",
+      "template": "Templates",
+      "tjastip": "Jastip Template"
     },
     "cardTitle": "Write what you need",
     "cardSub": "Keep it short. We reply with advice and a cost estimate.",
@@ -465,6 +483,16 @@
         "path": "sistem-jastip.html",
         "title": "Jastip System: One Link, Every Route to an Order | Alfa Cipta Persada",
         "description": "An order system for jastip (personal shopping) businesses: order link, QRIS payment with proof upload, stock held for 24 hours. Rp1.5–2.5 million one-time. Ask first on WhatsApp."
+      },
+      "template": {
+        "path": "template/",
+        "title": "Ready-Made Website Templates | Alfa Cipta Persada",
+        "description": "Ready-made website examples for small businesses: jastip template from Rp750 thousand. View the demo, then ask on WhatsApp. Name, photos, and prices adjusted for you."
+      },
+      "tjastip": {
+        "path": "template/jastip.html",
+        "title": "Jastip Template Demo: Example Website for Jastip Sellers | Alfa Cipta Persada",
+        "description": "A demo jastip website template: catalog, 3-step ordering, shipping rules, and FAQ. Example with a fictional name. From Rp750 thousand."
       }
     }
   },

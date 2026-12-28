@@ -71,7 +71,7 @@
         "name": "Link Order",
         "price": "Rp750 thousand",
         "unit": "one-time",
-        "text": "One link holding every route to an order: WhatsApp, promo group, TikTok, Instagram.",
+        "text": "A link page for your bio and groups: WhatsApp, catalog, and an order button in one address.",
         "cta": "Ask about Link Order",
         "wa": "Hello, I would like to ask about Link Order."
       },
@@ -92,6 +92,15 @@
         "text": "A dashboard for live-selling teams: live sessions, attendance, finance, and leaderboard.",
         "cta": "Ask about Live Team",
         "wa": "Hello, I would like to ask about the Live Team dashboard."
+      },
+      {
+        "id": "custom",
+        "name": "Custom",
+        "price": "By agreement",
+        "unit": "",
+        "text": "A website, system, or dashboard built for your business. Features and price agreed with you, written down before we start.",
+        "cta": "Tell us what you need",
+        "wa": "Halo, saya mau tanya paket Custom."
       }
     ]
   },

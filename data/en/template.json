@@ -1,0 +1,210 @@
+{
+  "gallery": {
+    "hero": {
+      "eyebrow": "Templates",
+      "title": "A ready website. Just swap the content.",
+      "text": "See the example first. We adjust the name, photos, and prices to fit your business."
+    },
+    "featured": {
+      "id": "jastip",
+      "tag": "Available",
+      "name": "Jastip Template",
+      "text": "An example website for jastip sellers. Buyers browse the catalog, follow the order steps, then chat on WhatsApp.",
+      "features": [
+        "Product catalog with photos and prices",
+        "3-step ordering",
+        "Order rules and shipping schedule",
+        "FAQ and WhatsApp button"
+      ],
+      "price": "From Rp750 thousand",
+      "demo": "View demo",
+      "demoHref": "template/jastip.html",
+      "cta": "Ask about this template",
+      "wa": "Halo, saya mau tanya template Jastip.",
+      "thumb": "assets/img/template/jastip-thumb.webp",
+      "thumbAlt": "The Jastip template demo on a phone"
+    },
+    "soon": {
+      "title": "Coming soon",
+      "text": "The next templates we are preparing.",
+      "status": "Soon",
+      "cta": "Ask first",
+      "wa": "Halo, saya mau tanya template {n}.",
+      "items": [
+        {
+          "id": "kafe",
+          "name": "Cafe"
+        },
+        {
+          "id": "barbershop",
+          "name": "Barbershop"
+        },
+        {
+          "id": "kost",
+          "name": "Boarding house"
+        },
+        {
+          "id": "company-profile",
+          "name": "Small business company profile"
+        },
+        {
+          "id": "toko-online",
+          "name": "Online store"
+        }
+      ]
+    },
+    "custom": {
+      "name": "Custom",
+      "text": "Nothing fits? Ask us to build it around your needs. Price by agreement.",
+      "cta": "Tell us what you need",
+      "wa": "Halo, saya mau tanya paket Custom."
+    }
+  },
+  "demo": {
+    "brand": "TitipKita",
+    "note": "Template example. Name, photos, and prices can be changed.",
+    "strip": {
+      "text": "A template example from Alfa Cipta Persada",
+      "back": "All templates",
+      "cta": "Ask about this template"
+    },
+    "nav": [
+      {
+        "label": "Catalog",
+        "href": "#katalog"
+      },
+      {
+        "label": "How to order",
+        "href": "#cara-order"
+      },
+      {
+        "label": "Rules",
+        "href": "#aturan"
+      },
+      {
+        "label": "FAQ",
+        "href": "#faq"
+      }
+    ],
+    "hero": {
+      "title": "Jastip without manual tallying.",
+      "text": "Pick items, fill in your order, upload proof of payment. All through one link.",
+      "order": "Order now",
+      "catalog": "View catalog"
+    },
+    "steps": {
+      "title": "How to order",
+      "items": [
+        {
+          "title": "Click the link",
+          "text": "Open the order link from the bio or group."
+        },
+        {
+          "title": "Fill in your order",
+          "text": "Pick items, then enter your name and WhatsApp number."
+        },
+        {
+          "title": "Upload proof of payment",
+          "text": "Pay by QRIS, then upload the proof."
+        }
+      ]
+    },
+    "catalog": {
+      "title": "Catalog",
+      "text": "Sample photos and prices.",
+      "order": "Order",
+      "items": [
+        {
+          "id": "skincare",
+          "name": "Korean skincare",
+          "price": "Rp185.000",
+          "image": "",
+          "alt": "Korean skincare"
+        },
+        {
+          "id": "snack",
+          "name": "Japanese snacks",
+          "price": "Rp120.000",
+          "image": "",
+          "alt": "Japanese snacks"
+        },
+        {
+          "id": "tas",
+          "name": "Crossbody bag",
+          "price": "Rp350.000",
+          "image": "",
+          "alt": "Crossbody bag"
+        },
+        {
+          "id": "parfum",
+          "name": "Perfume 50 ml",
+          "price": "Rp420.000",
+          "image": "",
+          "alt": "Perfume 50 ml"
+        },
+        {
+          "id": "sneakers",
+          "name": "Sneakers",
+          "price": "Rp750.000",
+          "image": "",
+          "alt": "Sneakers"
+        },
+        {
+          "id": "cokelat",
+          "name": "European chocolate",
+          "price": "Rp95.000",
+          "image": "",
+          "alt": "European chocolate"
+        }
+      ]
+    },
+    "rules": {
+      "title": "Order rules and shipping schedule",
+      "items": [
+        {
+          "title": "Pay within 24 hours",
+          "text": "Items are held for 24 hours after ordering. After that, the order is cancelled."
+        },
+        {
+          "title": "Up to 3 orders",
+          "text": "One WhatsApp number can have 3 unpaid orders."
+        },
+        {
+          "title": "Orders close every Thursday",
+          "text": "Items ship on Saturday. This is a sample schedule."
+        },
+        {
+          "title": "Tracking via WhatsApp",
+          "text": "The tracking number is sent once the items are on their way."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Common questions",
+      "items": [
+        {
+          "q": "How do I pay?",
+          "a": "Pay by QRIS, then upload proof of payment. The seller checks the proof manually."
+        },
+        {
+          "q": "How long until it arrives?",
+          "a": "Example: 7–10 days after orders close. The schedule can be adjusted."
+        },
+        {
+          "q": "Can I cancel?",
+          "a": "Yes, before the item is bought. Once bought, the order cannot be cancelled."
+        },
+        {
+          "q": "How much is shipping?",
+          "a": "Shipping is calculated by address, then confirmed on WhatsApp."
+        }
+      ]
+    },
+    "closing": {
+      "title": "Want a website like this for your jastip?",
+      "text": "We swap the name, photos, and prices to fit your business. Ask first, it is free.",
+      "cta": "Chat on WhatsApp"
+    },
+    "foot": "TitipKita is a sample name. Template by Alfa Cipta Persada."
+  }
+}

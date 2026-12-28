@@ -71,7 +71,7 @@
         "name": "Link Order",
         "price": "Rp750 ribu",
         "unit": "sekali bayar",
-        "text": "Satu link berisi semua jalan ke order: WhatsApp, grup promo, TikTok, Instagram.",
+        "text": "Halaman link untuk bio dan grup: WhatsApp, katalog, dan tombol order dalam satu alamat.",
         "cta": "Tanya Link Order",
         "wa": "Halo, saya mau tanya Link Order."
       },
@@ -92,6 +92,15 @@
         "text": "Dashboard tim live selling: sesi live, absensi, keuangan, dan leaderboard.",
         "cta": "Tanya Tim Live",
         "wa": "Halo, saya mau tanya Tim Live."
+      },
+      {
+        "id": "custom",
+        "name": "Custom",
+        "price": "Sesuai kesepakatan",
+        "unit": "",
+        "text": "Website, sistem, atau dashboard sesuai kebutuhan usaha Anda. Fitur dan harga sesuai kesepakatan, ditulis jelas sebelum mulai.",
+        "cta": "Ceritakan kebutuhan Anda",
+        "wa": "Halo, saya mau tanya paket Custom."
       }
     ]
   },

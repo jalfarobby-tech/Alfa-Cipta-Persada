@@ -49,7 +49,9 @@
       "blog": "Halo, saya dari halaman Blog di alfacipta.my.id. Saya mau tanya.",
       "article": "Halo, saya baca artikel di alfacipta.my.id. Saya mau tanya.",
       "jastip": "Halo, saya mau tanya Sistem Jastip.",
-      "notfound": "Halo, saya mau tanya soal layanan di alfacipta.my.id."
+      "notfound": "Halo, saya mau tanya soal layanan di alfacipta.my.id.",
+      "template": "Halo, saya mau tanya template.",
+      "tjastip": "Halo, saya mau tanya template Jastip."
     }
   },
   "social": [
@@ -84,6 +86,11 @@
       "label": "Services",
       "href": "services.html",
       "page": "services"
+    },
+    {
+      "label": "Template",
+      "href": "template/",
+      "page": "template"
     },
     {
       "label": "Pilihan Karya",
@@ -233,7 +240,7 @@
           "name": "Link Order",
           "price": "Rp750 ribu",
           "unit": "sekali bayar",
-          "text": "Satu link berisi semua jalan ke order: WhatsApp, grup promo, TikTok, Instagram.",
+          "text": "Halaman link untuk bio dan grup: WhatsApp, katalog, dan tombol order dalam satu alamat.",
           "cta": "Tanya Link Order",
           "wa": "Halo, saya mau tanya Link Order."
         },
@@ -254,6 +261,15 @@
           "text": "Dashboard tim live selling: sesi live, absensi, keuangan, dan leaderboard.",
           "cta": "Tanya Tim Live",
           "wa": "Halo, saya mau tanya Tim Live."
+        },
+        {
+          "id": "custom",
+          "name": "Custom",
+          "price": "Sesuai kesepakatan",
+          "unit": "",
+          "text": "Website, sistem, atau dashboard sesuai kebutuhan usaha Anda. Fitur dan harga sesuai kesepakatan, ditulis jelas sebelum mulai.",
+          "cta": "Ceritakan kebutuhan Anda",
+          "wa": "Halo, saya mau tanya paket Custom."
         }
       ]
     }
@@ -451,6 +467,16 @@
         "path": "sistem-jastip.html",
         "title": "Sistem Jastip: Satu Link, Semua Jalan ke Order | Alfa Cipta Persada",
         "description": "Sistem order untuk usaha jastip: link order, bayar QRIS dengan upload bukti, stok ditahan 24 jam. Rp1,5–2,5 juta sekali bayar. Tanya dulu lewat WhatsApp."
+      },
+      "template": {
+        "path": "template/",
+        "title": "Template Website Siap Pakai | Alfa Cipta Persada",
+        "description": "Contoh website siap pakai untuk usaha: template jastip mulai Rp750 ribu. Lihat demo, lalu tanya lewat WhatsApp. Nama, foto, dan harga disesuaikan."
+      },
+      "tjastip": {
+        "path": "template/jastip.html",
+        "title": "Demo Template Jastip: Contoh Website Penjual Jastip | Alfa Cipta Persada",
+        "description": "Demo template website jastip: katalog, cara order 3 langkah, aturan kirim, dan FAQ. Contoh dengan nama fiktif. Mulai Rp750 ribu."
       }
     }
   },
@@ -530,7 +556,9 @@
       "contact": "Kontak",
       "blog": "Blog",
       "creative": "Creative & Brand Solutions",
-      "jastip": "Sistem Jastip"
+      "jastip": "Sistem Jastip",
+      "template": "Template",
+      "tjastip": "Template Jastip"
     },
     "cardTitle": "Tulis kebutuhan Anda",
     "cardSub": "Singkat saja. Kami balas dengan saran dan perkiraan biaya.",

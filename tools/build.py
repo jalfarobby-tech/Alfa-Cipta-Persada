@@ -61,7 +61,8 @@ def page_defs(sites, blogs, products, projects):
             cfg = dict(site['seo']['pages'][key]); idpath = sites['id']['seo']['pages'][key]['path']
             cfg['path'] = ep + idpath
             defs.append(dict(key=key, lang=lang, file=ep + f, pre='../' * (depth + (1 if lang == 'en' else 0)), cfg=cfg,
-                             altpath={l: ('en/' if l == 'en' else '') + idpath for l in LANGS}, page=key, slug=None, ld=True))
+                             altpath={l: ('en/' if l == 'en' else '') + idpath for l in LANGS}, page=key, slug=None, ld=True,
+                             **({'og_image': cfg['ogImage']} if cfg.get('ogImage') else {})))
         for pr in projects[lang]['projects']:   # studi kasus karya: satu halaman per proyek yang punya caseStudy
             cs = pr.get('caseStudy')
             if not cs: continue

@@ -102,7 +102,12 @@
         "cta": "Ceritakan kebutuhan Anda",
         "wa": "Halo, saya mau tanya paket Custom."
       }
-    ]
+    ],
+    "more": {
+      "text": "Mau lihat contohnya dulu?",
+      "cta": "Lihat contoh desain",
+      "href": "template/"
+    }
   },
   "closing": {
     "title": "Mau dicoba untuk jastip Anda?",

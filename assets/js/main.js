@@ -92,7 +92,7 @@
 
   /* ---------- Komponen reusable ---------- */
   const brand = (site) =>
-    `<a class="brand" href="${esc(url('index.html'))}" aria-label="${esc(site.brand.short)}, ${esc(UI.backHome)}">${logoA()}<span class="brand-text"><span>${esc(site.brand.companyMark[0])}</span><span>${esc(site.brand.companyMark[1])}</span></span></a>`;
+    `<a class="brand" href="${esc(url('index.html'))}" aria-label="${esc(site.brand.short)}, ${esc(UI.backHome)}">${logoA()}<span class="brand-text"><span>${esc(site.brand.companyMark[0])}</span> <span>${esc(site.brand.companyMark[1])}</span></span></a>`;
 
   const button = (label, href, { ghost = false, ext = false, ico = '' } = {}) =>
     `<a class="btn${ghost ? ' btn--ghost' : ''}" href="${esc(url(href))}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}${ico ? icon(ico) : ''}</a>`;
@@ -220,7 +220,7 @@
     const rel = relPath();
     if (!rel) return '';
     const href = lang === 'en' ? root + rel : `${root}en/${rel}`;
-    return `<a class="lang-switch" href="${esc(href)}" hreflang="${esc(UI.switchLang)}" lang="${esc(UI.switchLang)}" aria-label="${esc(UI.switchLabel)}">${esc(UI.switchCode)}</a>`;
+    return `<a class="lang-switch" href="${esc(href)}" hreflang="${esc(UI.switchLang)}" lang="${esc(UI.switchLang)}" aria-label="${esc(UI.switchCode)}: ${esc(UI.switchLabel)}">${esc(UI.switchCode)}</a>`;
   };
 
   function renderHeader(site) {
@@ -404,9 +404,11 @@ ${ctaBand(site)}`;
     <div class="pk-go">${it.href ? button(it.cta, it.href, { ghost: true, ico: 'arrow' }) : button(it.cta, waLink(site, it.wa), { ghost: true, ext: true, ico: 'message' })}</div>
   </li>`).join('')}</ol>`;
 
+  const pkMore = (pk) => pk.more ? `<p class="pk-more reveal"><span>${esc(pk.more.text)}</span><a class="card-link" href="${esc(url(pk.more.href))}">${esc(pk.more.cta)} ${icon('arrow')}</a></p>` : '';
   const packagesSection = (site, pk) => pk ? `<section class="section" id="paket"><div class="container">
   ${sectionHead(pk.eyebrow, pk.title, pk.text)}
   ${packageRows(site, pk)}
+  ${pkMore(pk)}
 </div></section>` : '';
 
   const detailRows = (list, site) => list.map((v, i) => `
@@ -614,6 +616,7 @@ ${ctaBand(site)}`;
 <section class="section section--alt"><div class="container">
   ${sectionHead('', j.packages.title, j.packages.text)}
   ${packageRows(site, j.packages)}
+  ${pkMore(j.packages)}
 </div></section>
 
 <section class="section"><div class="container jp-end reveal">
@@ -674,26 +677,26 @@ ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
 
 <section class="tj-sec" id="cara-order"><div class="tj-wrap">
   <h2>${esc(d.steps.title)}</h2>
-  <ol class="tj-steps">${d.steps.items.map((it, i) => `<li><span>0${i + 1}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('')}</ol>
+  <ol class="tj-steps">${d.steps.items.map((it, i) => `<li class="reveal" style="--d:${i * 0.08}s"><span>0${i + 1}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('')}</ol>
 </div></section>
 
 <section class="tj-sec" id="katalog"><div class="tj-wrap">
   <h2>${esc(d.catalog.title)}</h2>
   <p class="tj-sub">${esc(d.catalog.text)}</p>
-  <ul class="tj-grid">${d.catalog.items.map((p) => `<li><figure>${photo(p)}</figure><h3>${esc(p.name)}</h3><p class="tj-pr">${esc(p.price)}</p><a class="tj-order" href="${esc(wa())}" target="_blank" rel="noopener">${esc(d.catalog.order)}</a></li>`).join('')}</ul>
+  <ul class="tj-grid">${d.catalog.items.map((p, i) => `<li class="reveal" style="--d:${(i % 3) * 0.07}s"><figure>${photo(p)}</figure><h3>${esc(p.name)}</h3><p class="tj-pr">${esc(p.price)}</p><a class="tj-order" href="${esc(wa())}" target="_blank" rel="noopener">${esc(d.catalog.order)}</a></li>`).join('')}</ul>
 </div></section>
 
 <section class="tj-sec" id="aturan"><div class="tj-wrap">
   <h2>${esc(d.rules.title)}</h2>
-  <ul class="tj-rules">${d.rules.items.map((it) => `<li><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('')}</ul>
+  <ul class="tj-rules">${d.rules.items.map((it, i) => `<li class="reveal" style="--d:${(i % 2) * 0.07}s"><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('')}</ul>
 </div></section>
 
 <section class="tj-sec" id="faq"><div class="tj-wrap">
   <h2>${esc(d.faq.title)}</h2>
-  <div class="tj-faq">${d.faq.items.map((it) => `<details><summary>${esc(it.q)}</summary><p>${esc(it.a)}</p></details>`).join('')}</div>
+  <div class="tj-faq reveal">${d.faq.items.map((it) => `<details><summary>${esc(it.q)}</summary><p>${esc(it.a)}</p></details>`).join('')}</div>
 </div></section>
 
-<section class="tj-sec tj-end"><div class="tj-wrap">
+<section class="tj-sec tj-end"><div class="tj-wrap reveal">
   <h2>${esc(d.closing.title)}</h2>
   <p>${esc(d.closing.text)}</p>
   <div class="btn-row">${button(d.closing.cta, wa(), { ext: true, ico: 'message' })}</div>
@@ -841,7 +844,7 @@ ${ctaBand(site)}`;
       {
         '@type': pm.type, '@id': pageId, url: abs(path), name: document.title, description: metaDesc, inLanguage: inLang,
         isPartOf: { '@id': siteId }, about: { '@id': orgId },
-        primaryImageOfPage: { '@type': 'ImageObject', url: abs(proj ? proj.caseStudy.og : seo.ogImage), width: 1200, height: 630 },
+        primaryImageOfPage: { '@type': 'ImageObject', url: abs(proj ? proj.caseStudy.og : (((seo.pages || {})[page] || {}).ogImage || seo.ogImage)), width: 1200, height: 630 },
         breadcrumb: page === 'home' ? undefined : { '@id': `${abs(path)}#breadcrumb` },
         mainEntity: page === 'about' ? { '@id': personId } : (page === 'portfolio' ? { '@id': `${abs(path)}#projects` } : (post ? { '@id': `${abs(path)}#article` } : (proj ? { '@id': `${abs(path)}#work` } : undefined)))
       }

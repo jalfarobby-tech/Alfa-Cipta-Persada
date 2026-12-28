@@ -1411,3 +1411,44 @@ h1,h2,h3,h4{color:#fff}
   .tj-rules{grid-template-columns:1fr 1fr;gap:0 48px}
 }
 .tp-soon .pk-price{display:flex}
+
+/* ---- Perapian akhir: tautan internal, demo desain (HP), scroll halus ---- */
+.pk-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:26px 0 0;color:var(--muted);font-size:.95rem}
+.pk-more .card-link{min-height:44px;display:inline-flex;align-items:center}
+[data-page=tjastip]{scroll-padding-top:76px}
+html:has([data-page=tjastip]){scroll-padding-top:76px}
+.tj-nav{position:sticky;top:0;z-index:30;background:rgba(5,5,6,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tj-nav nav{display:block;order:3;flex:1 0 100%;margin-inline:-16px;padding-inline:16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tj-nav nav::-webkit-scrollbar{display:none}
+.tj-nav .tj-wrap{flex-wrap:wrap;row-gap:0}
+.tj-nav .tj-brand{min-height:56px}
+.tj-nav .btn{min-height:40px;padding-block:0;margin-block:8px}
+.tj-foot a{display:inline-flex;align-items:center;min-height:44px}
+.tj-nav nav ul{gap:6px;width:max-content}
+.tj-nav nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
+.tj-brand{display:inline-flex;align-items:center}
+.tj-nav nav a:focus-visible,.tj-order:focus-visible,.tj-faq summary:focus-visible,.tj-strip a:focus-visible,.tj-brand:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.tj-order,.tj-nav nav a,.tj-strip a{transition:color .2s var(--ease),text-underline-offset .2s var(--ease)}
+.tj-order:hover{text-underline-offset:8px}
+.tj-grid img{transition:transform .6s var(--ease)}
+@media (hover:hover){.tj-grid li:hover img{transform:scale(1.03)}}
+.tp-thumb img{transition:transform .6s var(--ease)}
+@media (hover:hover){.tp-thumb:hover img{transform:scale(1.02)}}
+@media (min-width:760px){
+  .tj-nav .tj-wrap{flex-wrap:nowrap}
+  .tj-nav nav{order:0;flex:0 1 auto;margin:0;padding:0;overflow:visible}
+  .tj-nav nav ul{gap:28px;width:auto}
+  .tj-nav nav a{padding:0;min-height:0}
+  .tj-nav .tj-brand{min-height:0}
+  .tj-nav .btn{margin-block:0}
+  .tj-nav .tj-wrap{min-height:64px}
+}
+@supports selector(::details-content){
+  .tj-faq details{interpolate-size:allow-keywords}
+  .tj-faq details::details-content{block-size:0;overflow:clip;transition:block-size .3s var(--ease),content-visibility .3s allow-discrete}
+  .tj-faq details[open]::details-content{block-size:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .tj-grid img,.tp-thumb img{transition:none}
+  .tj-faq details::details-content{transition:none}
+}

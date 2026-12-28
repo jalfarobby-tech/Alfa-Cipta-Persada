@@ -19,8 +19,9 @@ LANGS = ['id', 'en']
 SKIP = {'id': 'Lewati ke konten', 'en': 'Skip to content'}
 # halaman dasar yang punya padanan di semua bahasa: kunci -> (file, kedalaman folder)
 BASE = {'home': ('index.html', 0), 'about': ('about.html', 0), 'services': ('services.html', 0), 'creative': ('creative.html', 0), 'jastip': ('sistem-jastip.html', 0),
+        'template': ('template/index.html', 1), 'tjastip': ('template/jastip.html', 1),
         'portfolio': ('portfolio.html', 0), 'contact': ('contact.html', 0), 'blog': ('blog/index.html', 1)}
-PRIO = {'home': '1.0', 'services': '0.9', 'creative': '0.8', 'jastip': '0.8', 'portfolio': '0.8', 'contact': '0.8', 'about': '0.7', 'blog': '0.7'}
+PRIO = {'home': '1.0', 'services': '0.9', 'creative': '0.8', 'jastip': '0.8', 'template': '0.8', 'tjastip': '0.7', 'portfolio': '0.8', 'contact': '0.8', 'about': '0.7', 'blog': '0.7'}
 esc = lambda s: (s or '').replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;').replace('>', '&gt;')
 
 def load(p): return json.loads((ROOT / p).read_text(encoding='utf8'))
@@ -205,7 +206,7 @@ def prerender(defs):
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1280, 'height': 900})
         for d in defs:
             if not d['ld']: continue
-            pg.goto(f"http://127.0.0.1:{port}/{d['file']}"); pg.wait_for_selector('#main .section, #main .hero, #main .page-hero', timeout=8000)
+            pg.goto(f"http://127.0.0.1:{port}/{d['file']}"); pg.wait_for_selector('#main .section, #main .hero, #main .page-hero, #main .tj-hero', timeout=8000)
             pg.wait_for_function("document.querySelector('script[data-ld]')", timeout=8000)
             out[d['key'] + '|' + d['lang']] = pg.evaluate("""() => ({
               header: document.querySelector('#site-header').innerHTML,

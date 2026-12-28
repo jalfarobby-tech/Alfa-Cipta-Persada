@@ -13,7 +13,7 @@
 
   /* ---------- Helpers ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|portfolio\.html|contact\.html|blog\/)/;
+  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|template\/|portfolio\.html|contact\.html|blog\/)/;
   const url = (p) => {
     if (/^(https?:|mailto:|tel:|#)/.test(p)) return p;
     return lang === 'en' && PAGE_ROUTE.test(p) ? `${root}en/${p}` : root + p;
@@ -49,6 +49,8 @@
     creative: ['services', 'stack', 'projects'],
     work: ['projects', 'services'],
     jastip: ['jastip'],
+    template: ['template'],
+    tjastip: ['template'],
     portfolio: ['projects', 'stack'],
     contact: ['services', 'stack'],
     products: ['products'],
@@ -212,7 +214,7 @@
 
   /* ---------- Header & Footer ---------- */
   /* Pengalih bahasa: tampil hanya di halaman yang punya padanan */
-  const REL = { home: 'index.html', about: 'about.html', services: 'services.html', creative: 'creative.html', jastip: 'sistem-jastip.html', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/' };
+  const REL = { home: 'index.html', about: 'about.html', services: 'services.html', creative: 'creative.html', jastip: 'sistem-jastip.html', template: 'template/', tjastip: 'template/jastip.html', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/' };
   const relPath = () => (page === 'article' ? `blog/${slug}.html` : page === 'work' ? `work/${slug}.html` : REL[page]);
   const langSwitch = () => {
     const rel = relPath();
@@ -224,14 +226,14 @@
   function renderHeader(site) {
     const links = site.nav
       .filter((n) => !n.hidden)
-      .map((n) => `<li><a href="${esc(url(n.href))}"${n.page === page || (n.page === 'blog' && page === 'article') || (n.page === 'services' && page === 'creative') || (n.page === 'portfolio' && page === 'work') ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
+      .map((n) => `<li><a href="${esc(url(n.href))}"${n.page === page || (n.page === 'blog' && page === 'article') || (n.page === 'services' && page === 'creative') || (n.page === 'template' && page === 'tjastip') || (n.page === 'portfolio' && page === 'work') ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
       .join('');
     $('#site-header').innerHTML = `<div class="container nav">${brand(site)}<nav id="nav-menu" class="nav-menu" aria-label="${esc(UI.menuLabel)}"><ul>${links}</ul><a class="btn btn--sm nav-cta" href="${esc(url('contact.html'))}">${esc(UI.hire)}</a></nav>${langSwitch()}<button class="burger" type="button" aria-label="${esc(UI.menuOpen)}" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button></div>`;
   }
 
   /* Bar navigasi bawah (ponsel): menu utama selalu terlihat dan mudah dijangkau ibu jari */
   function renderTabbar(site) {
-    if (page === 'notfound' || $('.tabbar')) return;
+    if (page === 'notfound' || page === 'tjastip' || $('.tabbar')) return;
     const item = (href, ico, label, cur) => `<a class="tab${cur ? ' is-current' : ''}" href="${esc(url(href))}"${cur ? ' aria-current="page"' : ''}>${icon(ico)}<span>${esc(label)}</span></a>`;
     const label = (key) => (site.nav.find((n) => n.page === key) || {}).label || key;
     const nav = document.createElement('nav');
@@ -621,6 +623,85 @@ ${ctaBand(site)}`;
 </div></section>`;
   }
 
+  /* ---------- Halaman: Galeri template ---------- */
+  function renderTemplates({ site, template: t }) {
+    const g = t.gallery, f = g.featured, s = g.soon, c = g.custom;
+    const wa = (m) => waLink(site, m);
+    return `
+${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
+
+<section class="section"><div class="container">
+  <article class="tp-feature reveal">
+    <a class="tp-thumb" href="${esc(url(f.demoHref))}" aria-label="${esc(f.demo)}: ${esc(f.name)}"><img src="${esc(url(f.thumb))}" alt="${esc(f.thumbAlt)}" width="390" height="760" loading="lazy" decoding="async"></a>
+    <div class="tp-body">
+      <span class="tp-tag">${esc(f.tag)}</span>
+      <h2>${esc(f.name)}</h2>
+      <p>${esc(f.text)}</p>
+      <ul class="tp-feat">${f.features.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="tp-price"><b>${esc(f.price)}</b></p>
+      <div class="btn-row">${button(f.demo, f.demoHref, { ico: 'arrow' })}${button(f.cta, wa(f.wa), { ghost: true, ext: true, ico: 'message' })}</div>
+    </div>
+  </article>
+</div></section>
+
+<section class="section section--alt"><div class="container">
+  ${sectionHead('', s.title, s.text)}
+  <ol class="pk-list tp-soon">${s.items.map((it) => `<li class="pk-row reveal"><div class="pk-main"><h3>${esc(it.name)}</h3></div><div class="pk-price"><span class="tp-status">${esc(s.status)}</span></div><div class="pk-go">${button(s.cta, wa(s.wa.replace('{n}', it.name)), { ghost: true, ext: true, ico: 'message' })}</div></li>`).join('')}</ol>
+</div></section>
+
+<section class="section"><div class="container">
+  <ol class="pk-list"><li class="pk-row reveal"><div class="pk-main"><h3>${esc(c.name)}</h3><p>${esc(c.text)}</p></div><div class="pk-price"></div><div class="pk-go">${button(c.cta, wa(c.wa), { ghost: true, ext: true, ico: 'message' })}</div></li></ol>
+</div></section>`;
+  }
+
+  /* ---------- Halaman: Demo template Jastip (contoh website penjual, bukan situs Alfa Cipta) ---------- */
+  function renderTjastip({ site, template: t }) {
+    const d = t.demo;
+    const wa = (m) => waLink(site, m);
+    const photo = (p) => p.image
+      ? `<img src="${esc(url(p.image))}" alt="${esc(p.alt)}" width="600" height="600" loading="lazy" decoding="async">`
+      : `<span class="tj-empty" role="img" aria-label="${esc(p.alt)}"></span>`;
+    return `
+<div class="tj-strip"><div class="tj-wrap"><a href="${esc(url('template/'))}">&larr; ${esc(d.strip.back)}</a><span>${esc(d.strip.text)}</span><a class="tj-ask" href="${esc(wa())}" target="_blank" rel="noopener">${esc(d.strip.cta)}</a></div></div>
+<header class="tj-nav"><div class="tj-wrap"><a class="tj-brand" href="#top">${esc(d.brand)}</a><nav aria-label="${esc(d.brand)}"><ul>${d.nav.map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join('')}</ul></nav><a class="btn btn--sm" href="${esc(wa())}" target="_blank" rel="noopener">${esc(d.hero.order)}</a></div></header>
+
+<section class="tj-hero" id="top"><div class="tj-wrap">
+  <h1>${esc(d.hero.title)}</h1>
+  <p>${esc(d.hero.text)}</p>
+  <div class="btn-row">${button(d.hero.order, wa(), { ext: true, ico: 'message' })}${button(d.hero.catalog, '#katalog', { ghost: true })}</div>
+  <p class="tj-note">${esc(d.note)}</p>
+</div></section>
+
+<section class="tj-sec" id="cara-order"><div class="tj-wrap">
+  <h2>${esc(d.steps.title)}</h2>
+  <ol class="tj-steps">${d.steps.items.map((it, i) => `<li><span>0${i + 1}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('')}</ol>
+</div></section>
+
+<section class="tj-sec" id="katalog"><div class="tj-wrap">
+  <h2>${esc(d.catalog.title)}</h2>
+  <p class="tj-sub">${esc(d.catalog.text)}</p>
+  <ul class="tj-grid">${d.catalog.items.map((p) => `<li><figure>${photo(p)}</figure><h3>${esc(p.name)}</h3><p class="tj-pr">${esc(p.price)}</p><a class="tj-order" href="${esc(wa())}" target="_blank" rel="noopener">${esc(d.catalog.order)}</a></li>`).join('')}</ul>
+</div></section>
+
+<section class="tj-sec" id="aturan"><div class="tj-wrap">
+  <h2>${esc(d.rules.title)}</h2>
+  <ul class="tj-rules">${d.rules.items.map((it) => `<li><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('')}</ul>
+</div></section>
+
+<section class="tj-sec" id="faq"><div class="tj-wrap">
+  <h2>${esc(d.faq.title)}</h2>
+  <div class="tj-faq">${d.faq.items.map((it) => `<details><summary>${esc(it.q)}</summary><p>${esc(it.a)}</p></details>`).join('')}</div>
+</div></section>
+
+<section class="tj-sec tj-end"><div class="tj-wrap">
+  <h2>${esc(d.closing.title)}</h2>
+  <p>${esc(d.closing.text)}</p>
+  <div class="btn-row">${button(d.closing.cta, wa(), { ext: true, ico: 'message' })}</div>
+</div></section>
+
+<footer class="tj-foot"><div class="tj-wrap"><span>${esc(d.foot)}</span><a href="${esc(url('template/'))}">${esc(d.strip.back)}</a></div></footer>`;
+  }
+
   function renderWork({ site, projects, services }) {
     const p = projects.projects.find((x) => x.caseStudy && x.caseStudy.slug === slug);
     if (!p) return renderNotFound({ site });
@@ -703,6 +784,8 @@ ${ctaBand(site)}`;
     services: renderServices,
     creative: renderCreative,
     jastip: renderJastip,
+    template: renderTemplates,
+    tjastip: renderTjastip,
     work: renderWork,
     portfolio: renderPortfolio,
     contact: renderContact,
@@ -713,8 +796,8 @@ ${ctaBand(site)}`;
   };
 
   /* ---------- SEO: JSON-LD (disusun dari site.json + data halaman) ---------- */
-  const PAGE_PATH = { home: '', about: 'about.html', services: 'services.html', creative: 'creative.html', jastip: 'sistem-jastip.html', work: '', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/', article: '' };
-  const PAGE_TYPE = { home: 'WebPage', about: 'AboutPage', services: 'WebPage', creative: 'WebPage', jastip: 'WebPage', work: 'WebPage', portfolio: 'CollectionPage', contact: 'ContactPage', blog: 'Blog', article: 'WebPage' };
+  const PAGE_PATH = { home: '', about: 'about.html', services: 'services.html', creative: 'creative.html', jastip: 'sistem-jastip.html', template: 'template/', tjastip: 'template/jastip.html', work: '', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/', article: '' };
+  const PAGE_TYPE = { home: 'WebPage', about: 'AboutPage', services: 'WebPage', creative: 'WebPage', jastip: 'WebPage', template: 'CollectionPage', tjastip: 'WebPage', work: 'WebPage', portfolio: 'CollectionPage', contact: 'ContactPage', blog: 'Blog', article: 'WebPage' };
 
   function injectSEO(site, data = {}) {
     if (!(page in PAGE_PATH)) return;                       // 404 & katalog tersembunyi: tanpa JSON-LD
@@ -1196,14 +1279,13 @@ ${ctaBand(site)}`;
       names.forEach((n, i) => { data[n] = loaded[i]; });
 
       UI = site.ui || {};
-      renderHeader(site);
-      renderFooter(site);
+      if (page !== 'tjastip') { renderHeader(site); renderFooter(site); }
       const render = PAGES[page];
       document.documentElement.classList.add('js');
       if (render) main.innerHTML = render(data);
       main.removeAttribute('aria-busy');
       setupImageLoading(main);
-      setupHeader();
+      if (page !== 'tjastip') setupHeader();
       renderTabbar(site);
       setupPhotoFallback();
       setupPortfolioFilter();

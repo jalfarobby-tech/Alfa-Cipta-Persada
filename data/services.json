@@ -4,8 +4,8 @@
       "id": "web-development",
       "title": "Web Development",
       "icon": "code",
-      "short": "Website company profile, landing page, dan toko online yang cepat, responsif, dan SEO-friendly.",
-      "description": "Website yang cepat dibuka, mudah ditemukan di Google, dan membuat calon pelanggan langsung menghubungi Anda.",
+      "short": "Website usaha yang cepat dibuka di HP dan mudah ditemukan di Google.",
+      "description": "Calon pelanggan buka website, langsung bisa chat atau order.",
       "features": [
         "Desain responsif mobile-first",
         "SEO (Search Engine Optimization) & performa cepat",
@@ -17,8 +17,8 @@
       "id": "system-development",
       "title": "System Development",
       "icon": "layers",
-      "short": "Sistem informasi custom untuk operasional bisnis: data, user, hak akses, dan laporan.",
-      "description": "Sistem yang dirancang mengikuti alur kerja bisnis Anda, bukan sebaliknya.",
+      "short": "Sistem untuk mengurus data, stok, dan pesanan di satu tempat.",
+      "description": "Dibuat mengikuti cara kerja Anda, bukan sebaliknya.",
       "features": [
         "Manajemen data & pengguna",
         "Role & hak akses",
@@ -30,8 +30,8 @@
       "id": "application-development",
       "title": "Application Development",
       "icon": "smartphone",
-      "short": "Aplikasi web interaktif dan PWA yang nyaman dipakai di ponsel maupun desktop.",
-      "description": "Aplikasi yang fokus pada kecepatan, kemudahan penggunaan, dan kebutuhan nyata pengguna.",
+      "short": "Aplikasi web yang enak dipakai di HP maupun laptop.",
+      "description": "Fokusnya cepat, sederhana, dan dipakai setiap hari.",
       "features": [
         "Web app & PWA",
         "Antarmuka sederhana",
@@ -43,8 +43,8 @@
       "id": "business-dashboard",
       "title": "Business Dashboard",
       "icon": "chart",
-      "short": "Dashboard visual untuk memantau penjualan, kinerja tim, dan data bisnis secara real-time.",
-      "description": "Ubah data mentah menjadi insight yang mudah dibaca dan ditindaklanjuti.",
+      "short": "Lihat penjualan dan kinerja tim sekali pandang.",
+      "description": "Angka dari data Anda, tampil rapi dan mudah dibaca.",
       "features": [
         "Grafik & KPI",
         "Filter dan ekspor data",
@@ -56,8 +56,8 @@
       "id": "automation",
       "title": "Automation",
       "icon": "zap",
-      "short": "Otomasi tugas berulang: notifikasi, rekap data, pelaporan, dan integrasi antar aplikasi.",
-      "description": "Hemat waktu dan kurangi kesalahan manual dengan alur kerja otomatis.",
+      "short": "Rekap, laporan, dan pengingat jalan sendiri.",
+      "description": "Kurangi kerja salin-tempel dan salah ketik.",
       "features": [
         "Otomasi laporan & rekap",
         "Integrasi Google Sheets/WhatsApp",
@@ -69,8 +69,8 @@
       "id": "digital-solutions",
       "title": "Digital Solutions",
       "icon": "globe",
-      "short": "Solusi digital menyeluruh: konsultasi, perencanaan, hingga produk digital pendukung bisnis.",
-      "description": "Pendamping digital untuk menemukan solusi yang tepat, termasuk produk seperti kartu NFC.",
+      "short": "Bingung mulai dari mana? Kita petakan dulu kebutuhannya.",
+      "description": "Kami bantu pilih mana yang perlu lebih dulu, termasuk produk pendukung seperti kartu NFC.",
       "features": [
         "Konsultasi kebutuhan",
         "Perencanaan & roadmap",
@@ -82,28 +82,28 @@
   "process": [
     {
       "step": "01",
-      "title": "Konsultasi",
-      "text": "Memahami tujuan, target pengguna, dan kebutuhan Anda."
+      "title": "Ngobrol",
+      "text": "Ceritakan tujuan dan kebutuhan Anda."
     },
     {
       "step": "02",
-      "title": "Perencanaan",
-      "text": "Menyusun lingkup, desain, dan estimasi waktu serta biaya."
+      "title": "Rencana",
+      "text": "Kami tulis lingkup, biaya, dan perkiraan waktu."
     },
     {
       "step": "03",
-      "title": "Pengembangan",
-      "text": "Membangun secara bertahap dengan update progres berkala."
+      "title": "Pengerjaan",
+      "text": "Dikerjakan bertahap. Anda dapat kabar tiap tahap."
     },
     {
       "step": "04",
-      "title": "Uji & Rilis",
-      "text": "Pengujian di berbagai perangkat lalu deploy ke domain Anda."
+      "title": "Uji & rilis",
+      "text": "Dicoba di berbagai HP dan layar, lalu tayang di domain Anda."
     },
     {
       "step": "05",
-      "title": "Dukungan",
-      "text": "Pendampingan dan perbaikan setelah situs berjalan."
+      "title": "Setelah tayang",
+      "text": "Ada yang error dari hasil kerja kami? Kami bantu perbaiki."
     }
   ],
   "creative": {
@@ -122,8 +122,8 @@
         "id": "creative-direction",
         "title": "Creative Direction",
         "icon": "layers",
-        "short": "Konsep kreatif, strategi visual, dan arah campaign.",
-        "description": "Arah kreatif yang jelas sebelum desain dikerjakan, supaya setiap materi bercerita dengan konsisten.",
+        "short": "Arah kreatif jelas sebelum desain dikerjakan.",
+        "description": "Konsep dulu, desain kemudian, jadi semua materi nyambung.",
         "features": [
           "Pengembangan konsep kreatif",
           "Strategi komunikasi visual dan art direction",
@@ -135,8 +135,8 @@
         "id": "brand-identity",
         "title": "Brand Identity",
         "icon": "globe",
-        "short": "Identitas visual dan konsistensi brand.",
-        "description": "Identitas yang dipakai konsisten di semua tempat, dari logo sampai materi promosi.",
+        "short": "Logo dan tampilan yang konsisten di semua tempat.",
+        "description": "Dari logo sampai materi promosi, tampilannya satu bahasa.",
         "features": [
           "Identitas visual dan logo application",
           "Brand guidelines",
@@ -148,8 +148,8 @@
         "id": "graphic-design",
         "title": "Graphic Design",
         "icon": "code",
-        "short": "Poster, konten sosial media, dan materi promosi.",
-        "description": "Materi komunikasi visual yang rapi, mudah dibaca, dan siap dipakai di berbagai kanal.",
+        "short": "Poster, konten sosmed, dan katalog yang rapi dan mudah dibaca.",
+        "description": "Siap dipakai di berbagai kanal.",
         "features": [
           "Poster promosi",
           "Desain sosial media",
@@ -161,8 +161,8 @@
         "id": "motion-graphics",
         "title": "Motion Graphics",
         "icon": "zap",
-        "short": "Video promosi, animasi, dan visual storytelling.",
-        "description": "Gerak yang memperjelas pesan, bukan sekadar menghias.",
+        "short": "Gerak yang memperjelas pesan, bukan sekadar hiasan.",
+        "description": "Iklan animasi, video promosi, dan animasi logo.",
         "features": [
           "Motion graphic dan animated advertising",
           "Promotional video",
@@ -174,8 +174,8 @@
         "id": "audio-production",
         "title": "Audio Production",
         "icon": "message",
-        "short": "Voice-over, musik, dan sound design.",
-        "description": "Audio yang bersih dan seimbang untuk melengkapi video dan materi promosi.",
+        "short": "Suara bersih untuk video dan materi promosi.",
+        "description": "Dari rekaman sampai mixing akhir.",
         "features": [
           "Voice-over direction",
           "Audio editing dan mixing",
@@ -187,8 +187,8 @@
         "id": "creative-quality-control",
         "title": "Creative Quality Control",
         "icon": "check",
-        "short": "Pemeriksaan kualitas sebelum materi dipublikasikan.",
-        "description": "Pemeriksaan akhir agar materi konsisten, terbaca, dan siap dipublikasikan.",
+        "short": "Dicek lagi sebelum tayang: warna, teks, dan suara.",
+        "description": "Supaya materi konsisten, terbaca, dan siap dipublikasikan.",
         "features": [
           "Konsistensi visual dan kualitas desain",
           "Keterbacaan, proporsi, dan warna",

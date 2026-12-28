@@ -13,13 +13,13 @@
 
   /* ---------- Helpers ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|work\/|portfolio\.html|contact\.html|blog\/)/;
+  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|portfolio\.html|contact\.html|blog\/)/;
   const url = (p) => {
     if (/^(https?:|mailto:|tel:|#)/.test(p)) return p;
     return lang === 'en' && PAGE_ROUTE.test(p) ? `${root}en/${p}` : root + p;
   };
   const waLink = (site, msg) =>
-    `https://wa.me/${String(site.contact.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(msg || site.contact.waGreeting || '')}`;
+    `https://wa.me/${String(site.contact.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(msg || (site.contact.waByPage || {})[page] || site.contact.waGreeting || '')}`;
   /* Gabungkan terjemahan ke data dasar: objek digabung per kunci, array berisi {id} digabung per id, lainnya diganti */
   const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
   const merge = (a, b) => {
@@ -48,6 +48,7 @@
     services: ['services', 'stack', 'faq'],
     creative: ['services', 'stack', 'projects'],
     work: ['projects', 'services'],
+    jastip: ['jastip'],
     portfolio: ['projects', 'stack'],
     contact: ['services', 'stack'],
     products: ['products'],
@@ -204,14 +205,14 @@
 
   const ctaBand = (site, withSlot, services) => {
     const c = site.home.cta;
-    const body = `<span class="eyebrow">${esc(c.eyebrow)}</span><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p><div class="btn-row">${button(UI.chatWa, waLink(site, site.contact.waGreeting), { ext: true, ico: 'message' })}${button(UI.contactPage, 'contact.html', { ghost: true })}</div>`;
+    const body = `<span class="eyebrow">${esc(c.eyebrow)}</span><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p><div class="btn-row">${button(UI.chatWa, waLink(site), { ext: true, ico: 'message' })}${button(UI.contactPage, 'contact.html', { ghost: true })}</div>`;
     return `<section class="cta-band${withSlot ? ' cta-split' : ''}"><span class="diag diag--tr" aria-hidden="true"></span><span class="diag diag--bl" aria-hidden="true"></span><div class="container reveal">${withSlot ? `<div class="cta-text">${body}</div><div class="fly-slot" id="fly-slot">${flyForm('cta-card', false, services)}</div>` : body}</div></section>`;
   };
 
 
   /* ---------- Header & Footer ---------- */
   /* Pengalih bahasa: tampil hanya di halaman yang punya padanan */
-  const REL = { home: 'index.html', about: 'about.html', services: 'services.html', creative: 'creative.html', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/' };
+  const REL = { home: 'index.html', about: 'about.html', services: 'services.html', creative: 'creative.html', jastip: 'sistem-jastip.html', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/' };
   const relPath = () => (page === 'article' ? `blog/${slug}.html` : page === 'work' ? `work/${slug}.html` : REL[page]);
   const langSwitch = () => {
     const rel = relPath();
@@ -240,7 +241,7 @@
       item('index.html', 'home', label('home'), page === 'home') +
       item('services.html', 'layers', label('services'), page === 'services' || page === 'creative') +
       item('portfolio.html', 'code', UI.tabWork || label('portfolio'), page === 'portfolio' || page === 'work') +
-      `<a class="tab tab--wa" href="${esc(waLink(site, site.contact.waGreeting))}" target="_blank" rel="noopener">${icon('message')}<span>${esc(UI.wa)}</span></a>` +
+      `<a class="tab tab--wa" href="${esc(waLink(site))}" target="_blank" rel="noopener">${icon('message')}<span>${esc(UI.wa)}</span></a>` +
       `<button class="tab tab--menu" type="button" aria-expanded="false" aria-controls="nav-menu">${icon('menu')}<span>Menu</span></button>`;
     document.body.appendChild(nav);
     document.body.classList.add('has-tabbar');
@@ -261,7 +262,7 @@
       .filter((s) => s.url)
       .map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}">${icon(s.icon)}</a>`)
       .join('');
-    $('#site-footer').innerHTML = `<span class="diag diag--tr" aria-hidden="true"></span><div class="container"><div class="footer-grid"><div>${brand(site)}<p class="subbrand">${esc(site.brand.name)}</p><p>${esc(site.brand.acpTagline)}. ${esc(site.brand.fullName)} by ${esc(site.owner.name)}.</p>${social ? `<div class="social">${social}</div>` : ''}</div><div><h4>${esc(UI.footerMenu)}</h4><ul class="footer-links">${links}</ul></div><div><h4>${esc(UI.footerContact)}</h4><ul class="footer-contact"><li>${icon('mail')}<a href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a></li><li>${icon('message')}<a href="${esc(waLink(site))}" target="_blank" rel="noopener">${esc(site.contact.whatsappDisplay)}</a></li><li>${icon('pin')}<span>${esc(site.contact.location)}</span></li></ul></div></div><div class="footer-bottom"><span>&copy; ${new Date().getFullYear()} ${esc(site.brand.fullName)}. ${esc(UI.rights)}</span><span>${esc(site.brand.tagline)}</span></div></div>`;
+    $('#site-footer').innerHTML = `<span class="diag diag--tr" aria-hidden="true"></span><div class="container"><div class="footer-grid"><div>${brand(site)}<p class="subbrand">${esc(site.brand.name)}</p><p>${esc(site.brand.acpTagline)}. ${esc(site.brand.fullName)} by ${esc(site.owner.name)}.</p>${site.brand.ciptainNote ? `<p class="ciptain">${esc(site.brand.ciptainNote)}</p>` : ''}${social ? `<div class="social">${social}</div>` : ''}</div><div><h4>${esc(UI.footerMenu)}</h4><ul class="footer-links">${links}</ul></div><div><h4>${esc(UI.footerContact)}</h4><ul class="footer-contact"><li>${icon('mail')}<a href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a></li><li>${icon('message')}<a href="${esc(waLink(site))}" target="_blank" rel="noopener">${esc(site.contact.whatsappDisplay)}</a></li><li>${icon('pin')}<span>${esc(site.contact.location)}</span></li></ul></div></div><div class="footer-bottom"><span>&copy; ${new Date().getFullYear()} ${esc(site.brand.fullName)}. ${esc(UI.rights)}</span><span>${esc(site.brand.tagline)}</span></div></div>`;
   }
 
   /* ---------- Halaman: Home ---------- */
@@ -320,7 +321,7 @@
   <div class="deck" aria-hidden="true">${['icabeee-website', 'kompak', 'icabeee-dashboard', 'jastip-manager'].map((id) => projects.projects.find((x) => x.id === id)).filter((x) => x && x.image).map((x) => `<figure class="card"><div class="bar"><i></i><i></i><i></i><span>${esc(x.title)}</span></div><img src="${esc(url(x.image))}" alt="" decoding="async"></figure>`).join('')}</div>
   <div class="copy" id="copy">
     <span class="eyebrow">${esc(h.eyebrow)}</span>
-    <h1>${esc(site.brand.wordmark.join(' '))}</h1>
+    <h1>${esc(h.title || site.brand.wordmark.join(' '))}</h1>
     <p class="tagline">${esc(site.brand.tagline)}</p>
     <p class="desc">${esc(h.desc)}</p>
     <div class="btn-row">${button(h.ctaPrimary.label, h.ctaPrimary.href)}</div>
@@ -328,6 +329,8 @@
   <div class="cap" id="cap" aria-hidden="true"><div class="t">${esc(UI.stageTitle)}</div><div class="n">${esc(UI.stageSub)}</div></div>
   <div class="hint" id="hint" aria-hidden="true"><i></i>${esc(UI.scrollHint)}</div>
 </div></section>
+
+${packagesSection(site, site.home.packages)}
 
 <section class="section section--alt"><div class="container">
   ${sectionHead(UI.servicesEyebrow, site.home.servicesIntro.title, site.home.servicesIntro.text, button(UI.allServices, 'services.html', { ghost: true, ico: 'arrow' }))}
@@ -391,6 +394,18 @@ ${ctaBand(site)}`;
   /* ---------- Halaman: Services ---------- */
   /* Baris poster bertautan (apa adanya, tanpa teks tambahan) */
   const posterRow = (list = []) => list.length ? `<ul class="poster-row">${list.map((m) => `<li class="reveal"><a href="${esc(m.href)}" target="_blank" rel="noopener"><img src="${esc(url(m.src))}" srcset="${esc(url(m.small))} 360w, ${esc(url(m.mid))} 720w, ${esc(url(m.src))} 1080w" sizes="(max-width: 700px) 78vw, 380px" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async"></a></li>`).join('')}</ul><div class="poster-prog" aria-hidden="true"><i></i></div>` : '';
+
+  /* Paket & harga: baris tipis, harga di kanan */
+  const packageRows = (site, pk) => `<ol class="pk-list">${pk.items.map((it) => `<li class="pk-row reveal">
+    <div class="pk-main"><h3>${esc(it.name)}</h3><p>${esc(it.text)}</p></div>
+    <div class="pk-price"><b>${esc(it.price)}</b>${it.unit ? `<span>${esc(it.unit)}</span>` : ''}</div>
+    <div class="pk-go">${it.href ? button(it.cta, it.href, { ghost: true, ico: 'arrow' }) : button(it.cta, waLink(site, it.wa), { ghost: true, ext: true, ico: 'message' })}</div>
+  </li>`).join('')}</ol>`;
+
+  const packagesSection = (site, pk) => pk ? `<section class="section" id="paket"><div class="container">
+  ${sectionHead(pk.eyebrow, pk.title, pk.text)}
+  ${packageRows(site, pk)}
+</div></section>` : '';
 
   const detailRows = (list, site) => list.map((v, i) => `
     <article class="card service-detail reveal" id="${esc(v.id)}" style="--d:${(i % 3) * 0.07}s">
@@ -568,6 +583,44 @@ ${ctaBand(site)}`;
   }
 
   /* ---------- Halaman: Studi kasus karya (Selected Works) ---------- */
+  function renderJastip({ site, jastip: j }) {
+    const wa = (msg) => waLink(site, msg || j.wa);
+    return `
+<section class="page-hero jp-hero"><div class="container fade-in">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="${esc(url('index.html'))}">${esc(UI.breadHome)}</a><span aria-hidden="true">/</span><span>${esc(j.hero.eyebrow)}</span></nav>
+  <span class="eyebrow">${esc(j.hero.eyebrow)}</span>
+  <h1 class="title-line">${esc(j.hero.title)}</h1>
+  <p class="jp-lead">${esc(j.hero.text)}</p>
+  <div class="jp-hero-foot"><div class="btn-row">${button(j.hero.cta, wa(), { ext: true, ico: 'message' })}</div><p class="jp-price"><small>${esc(j.hero.priceLabel)}</small><b>${esc(j.hero.price)}</b> <span>${esc(j.hero.unit)}</span></p></div>
+</div></section>
+
+<section class="section"><div class="container jp-two">
+  <div class="reveal"><h2 class="cs-h">${esc(j.problem.title)}</h2></div>
+  <ul class="jp-problem reveal">${j.problem.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+</div></section>
+
+<section class="section section--alt"><div class="container">
+  <h2 class="cs-h reveal">${esc(j.steps.title)}</h2>
+  <ol class="jp-steps">${j.steps.items.map((it, i) => `<li class="reveal"><span class="jp-n">0${i + 1}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('')}</ol>
+</div></section>
+
+<section class="section"><div class="container">
+  <h2 class="cs-h reveal">${esc(j.features.title)}</h2>
+  <ul class="jp-feat">${j.features.items.map((it) => `<li class="reveal"><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('')}</ul>
+</div></section>
+
+<section class="section section--alt"><div class="container">
+  ${sectionHead('', j.packages.title, j.packages.text)}
+  ${packageRows(site, j.packages)}
+</div></section>
+
+<section class="section"><div class="container jp-end reveal">
+  <h2 class="cs-h">${esc(j.closing.title)}</h2>
+  <p>${esc(j.closing.text)}</p>
+  <div class="btn-row">${button(j.closing.cta, wa(), { ext: true, ico: 'message' })}</div>
+</div></section>`;
+  }
+
   function renderWork({ site, projects, services }) {
     const p = projects.projects.find((x) => x.caseStudy && x.caseStudy.slug === slug);
     if (!p) return renderNotFound({ site });
@@ -649,6 +702,7 @@ ${ctaBand(site)}`;
     about: renderAbout,
     services: renderServices,
     creative: renderCreative,
+    jastip: renderJastip,
     work: renderWork,
     portfolio: renderPortfolio,
     contact: renderContact,
@@ -659,8 +713,8 @@ ${ctaBand(site)}`;
   };
 
   /* ---------- SEO: JSON-LD (disusun dari site.json + data halaman) ---------- */
-  const PAGE_PATH = { home: '', about: 'about.html', services: 'services.html', creative: 'creative.html', work: '', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/', article: '' };
-  const PAGE_TYPE = { home: 'WebPage', about: 'AboutPage', services: 'WebPage', creative: 'WebPage', work: 'WebPage', portfolio: 'CollectionPage', contact: 'ContactPage', blog: 'Blog', article: 'WebPage' };
+  const PAGE_PATH = { home: '', about: 'about.html', services: 'services.html', creative: 'creative.html', jastip: 'sistem-jastip.html', work: '', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/', article: '' };
+  const PAGE_TYPE = { home: 'WebPage', about: 'AboutPage', services: 'WebPage', creative: 'WebPage', jastip: 'WebPage', work: 'WebPage', portfolio: 'CollectionPage', contact: 'ContactPage', blog: 'Blog', article: 'WebPage' };
 
   function injectSEO(site, data = {}) {
     if (!(page in PAGE_PATH)) return;                       // 404 & katalog tersembunyi: tanpa JSON-LD

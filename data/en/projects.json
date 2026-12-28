@@ -117,8 +117,9 @@
     },
     {
       "id": "icabeee-website",
-      "summary": "Company website for a live-commerce agency: services, team, brand partners, and job openings. Fast on phones and optimized for Google.",
-      "linkLabel": "Visit site"
+      "summary": "Company website for a live commerce agency: services, team, brand partners, and job openings. Fast on mobile and optimised for Google.",
+      "linkLabel": "Visit site",
+      "title": "Live Commerce Agency Website"
     },
     {
       "id": "joanda-alfarobby",
@@ -137,7 +138,7 @@
     },
     {
       "id": "icabeee-dashboard",
-      "title": "Live Team Management Dashboard",
+      "title": "Live Selling Team Dashboard",
       "summary": "An internal system to monitor live-selling staff: live sessions, attendance, finance, leaderboard, and real-time notifications.",
       "linkLabel": "Login page",
       "note": "Account owner name is blurred. Access is limited to registered accounts.",

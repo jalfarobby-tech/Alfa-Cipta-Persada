@@ -1,10 +1,25 @@
 {
   "brand": {
-    "description": "Website, system, application, business dashboard, and automation development."
+    "description": "Websites, order systems, dashboards, and automation for small business. Package prices shown.",
+    "acpTagline": "Websites, systems, and automation for small business",
+    "ciptainNote": "Ciptain is a service brand of Alfa Cipta Persada."
   },
   "contact": {
     "location": "Indonesia",
-    "waGreeting": "Hello Alfa Cipta Persada, I'm interested in your services and would like to discuss a project."
+    "waGreeting": "Hello Alfa Cipta Persada, I'm interested in your services and would like to discuss a project.",
+    "waByPage": {
+      "home": "Hello, I saw the packages on the alfacipta.my.id home page. I would like to ask.",
+      "about": "Hello, I am coming from the About page on alfacipta.my.id. I would like to ask.",
+      "services": "Hello, I am coming from the Services page on alfacipta.my.id. I would like to ask.",
+      "creative": "Hello, I am coming from the Creative & Brand Solutions page on alfacipta.my.id. I would like to ask.",
+      "portfolio": "Hello, I saw Selected Works on alfacipta.my.id. I would like to ask.",
+      "work": "Hello, I saw a project on alfacipta.my.id. I would like to ask.",
+      "contact": "Hello, I am coming from the Contact page on alfacipta.my.id. I would like to ask.",
+      "blog": "Hello, I am coming from the Blog on alfacipta.my.id. I would like to ask.",
+      "article": "Hello, I read an article on alfacipta.my.id. I would like to ask.",
+      "jastip": "Hello, I would like to ask about the Jastip System.",
+      "notfound": "Hello, I would like to ask about your services on alfacipta.my.id."
+    }
   },
   "nav": [
     {
@@ -46,27 +61,28 @@
   ],
   "home": {
     "hero": {
-      "desc": "Websites that bring in customers, systems that tidy up daily work. We build websites, applications, dashboards, and automation around your business needs.",
+      "desc": "We build websites, order systems, and dashboards for your business. Package prices are right below.",
       "ctaPrimary": {
-        "label": "View Services",
-        "href": "services.html"
+        "label": "See packages",
+        "href": "index.html#paket"
       },
       "ctaSecondary": {
         "label": "Chat on WhatsApp"
-      }
+      },
+      "title": "A business website, no hassle."
     },
     "servicesIntro": {
-      "title": "Core Services",
-      "text": "From company websites to internal systems and automation, everything is built around your business needs."
+      "title": "What we can build",
+      "text": "Pick one or combine. Everything follows how your business works."
     },
     "portfolioIntro": {
-      "title": "Selected Works",
-      "text": "A few examples that show how we work: clean, functional, and measurable."
+      "title": "Work that is already running",
+      "text": "Open it and try it yourself. No made-up numbers."
     },
     "cta": {
-      "eyebrow": "Start a Project",
-      "title": "Got an idea? Let's build it.",
-      "text": "Tell us what you need. We will help map out the most suitable solution."
+      "eyebrow": "Start",
+      "title": "Something to build?",
+      "text": "A short message is enough. We reply with advice and a cost estimate."
     },
     "stackIntro": {
       "eyebrow": "Technology",
@@ -75,39 +91,39 @@
     },
     "blogIntro": {
       "eyebrow": "Blog",
-      "title": "Latest Articles",
-      "text": "Practical notes on websites, systems, and SEO (Search Engine Optimization) for business owners."
+      "title": "Latest articles",
+      "text": "Short notes on websites, systems, and SEO (Search Engine Optimization) for business owners."
     },
     "flow": {
-      "eyebrow": "How We Work",
-      "title": "From need to result",
-      "text": "We run every project in three clear stages, so you know what is being done and why.",
+      "eyebrow": "How it works",
+      "title": "Three steps",
+      "text": "From need to something you can use.",
       "items": [
         {
           "id": "build",
           "label": "Build",
-          "title": "Building",
-          "text": "A website, application, or system designed around your needs and the way your business works."
+          "title": "Built",
+          "text": "A website or system made around how your business works."
         },
         {
           "id": "automate",
           "label": "Automate",
-          "title": "Streamlining workflows",
-          "text": "Repetitive work such as recaps, reminders, and reports is set up to run automatically."
+          "title": "Tidied up",
+          "text": "Recaps, reminders, and reports run on their own."
         },
         {
           "id": "grow",
           "label": "Grow",
-          "title": "Supporting growth",
-          "text": "Clear data and tidy processes help the business grow in a more measurable way."
+          "title": "Tracked",
+          "text": "Clear data helps you make decisions."
         }
       ]
     },
     "creativeIntro": {
-      "eyebrow": "Creative Services",
+      "eyebrow": "Creative services",
       "title": "Creative & Brand Solutions",
-      "text": "Besides websites and systems, we also handle brand identity, design, motion graphics, and audio. Ideas shaped into experiences.",
-      "cta": "View Creative Services"
+      "text": "Logos, posters, motion video, and audio for your brand. Ideas shaped into experiences.",
+      "cta": "See creative services"
     },
     "posters": {
       "projects": [
@@ -148,21 +164,64 @@
           "href": "https://alfacipta.my.id"
         }
       ]
+    },
+    "packages": {
+      "eyebrow": "Packages",
+      "title": "Prices shown. No chat needed first.",
+      "text": "These are starting ranges. The price that applies is written down before you pay.",
+      "items": [
+        {
+          "id": "website-profil",
+          "name": "Business Website",
+          "price": "From Rp1 million",
+          "unit": "",
+          "text": "A business profile page: services, contact, and a WhatsApp button. Opens fast on a phone.",
+          "cta": "Ask about Business Website",
+          "wa": "Hello, I would like to ask about the Business Website."
+        },
+        {
+          "id": "link-order",
+          "name": "Link Order",
+          "price": "Rp750 thousand",
+          "unit": "one-time",
+          "text": "One link holding every route to an order: WhatsApp, promo group, TikTok, Instagram.",
+          "cta": "Ask about Link Order",
+          "wa": "Hello, I would like to ask about Link Order."
+        },
+        {
+          "id": "sistem-jastip",
+          "name": "Jastip System",
+          "price": "Rp1.5–2.5 million",
+          "unit": "one-time",
+          "text": "Orders, QRIS payment, and stock in one place. No more scrolling through chats.",
+          "cta": "See the Jastip System",
+          "href": "sistem-jastip.html"
+        },
+        {
+          "id": "tim-live",
+          "name": "Live Team",
+          "price": "From Rp3 million",
+          "unit": "",
+          "text": "A dashboard for live-selling teams: live sessions, attendance, finance, and leaderboard.",
+          "cta": "Ask about Live Team",
+          "wa": "Hello, I would like to ask about the Live Team dashboard."
+        }
+      ]
     }
   },
   "about": {
     "hero": {
       "eyebrow": "About",
-      "title": "About Alfa Cipta Persada",
-      "text": "Alfa Cipta Persada builds websites, applications, systems, and automation for businesses that want to win customers more easily and cut manual work."
+      "title": "Built directly by the developer",
+      "text": "Alfa Cipta Persada builds websites, order systems, and dashboards for small businesses."
     },
     "profile": {
       "eyebrow": "Profile",
       "title": "Joanda Alfarobby",
       "paragraphs": [
-        "Joanda Alfarobby is the Software Developer behind Alfa Cipta Persada. We build websites, applications, systems, and software products that help businesses win customers and cut manual work.",
-        "Our approach is simple: understand the need first, build it cleanly, then release it ready to use. No feature exists just for show.",
-        "Based in Indonesia and open to remote projects from anywhere."
+        "Joanda Alfarobby is the Software Developer behind Alfa Cipta Persada. You talk directly to the person doing the work.",
+        "The method is simple: understand the need, build it cleanly, release it ready to use. No decorative features.",
+        "Based in Indonesia. Open to projects from anywhere, remotely."
       ],
       "facts": [
         {
@@ -175,62 +234,62 @@
         },
         {
           "label": "Focus",
-          "value": "Web, applications, systems, dashboards, software products, automation"
+          "value": "Websites, order systems, dashboards, automation"
         }
       ]
     },
     "valuesIntro": {
-      "eyebrow": "Values",
-      "title": "How We Work",
-      "text": "Four principles we hold on to in every project."
+      "eyebrow": "Principles",
+      "title": "Four working principles",
+      "text": "Held on every project."
     },
     "values": [
       {
         "icon": "layers",
-        "title": "Clean & Structured",
-        "text": "Code and content are well organized, easy to maintain, and easy to extend."
+        "title": "Tidy",
+        "text": "Code and content stay organised, so they are easy to maintain."
       },
       {
         "icon": "zap",
-        "title": "Fast & Light",
-        "text": "No heavy libraries, so pages open quickly, including on mobile networks."
+        "title": "Fast",
+        "text": "No heavy libraries. Pages open fast, even on mobile data."
       },
       {
         "icon": "check",
-        "title": "Reliable",
-        "text": "Clear communication, transparent progress, and results that match the agreement."
+        "title": "Clear",
+        "text": "We report progress. The result matches the agreement."
       },
       {
         "icon": "chart",
-        "title": "Results-Driven",
-        "text": "Every design and feature decision is aimed at your business goals."
+        "title": "Useful",
+        "text": "Features serve your business goal, not decoration."
       }
     ],
     "acp": {
       "eyebrow": "Brand",
-      "title": "Alfa Cipta Persada · Creative Ideas for a Better Future",
-      "text": "Alfa Cipta Persada delivers digital solutions that are creative, measurable, and impactful, from websites and systems to automation. Build. Automate. Grow."
+      "title": "Alfa Cipta Persada",
+      "text": "We build what gets used every day: websites, systems, and automation. Build. Automate. Grow."
     }
   },
   "servicesPage": {
     "hero": {
       "eyebrow": "Services",
-      "title": "Our Services",
-      "text": "Two sets of skills that complement each other: building the digital system, then shaping the identity and material that communicates it."
+      "title": "Pick what you need",
+      "text": "Two groups: software for operations, and creative for how your brand looks."
     },
     "process": {
-      "eyebrow": "Workflow",
-      "title": "From Idea to Launch",
-      "text": "A clear process keeps projects on schedule with few surprises."
+      "eyebrow": "Process",
+      "title": "From chat to done",
+      "text": "Five stages. Clear at every step."
     },
     "groups": {
       "a": {
         "title": "Software & Digital Solutions",
-        "text": "Websites, systems, applications, dashboards, and automation for how a business runs and grows."
+        "text": "Websites, order systems, apps, dashboards, and automation."
       },
       "b": {
         "title": "Creative & Brand Solutions",
-        "text": "Visual identity and communication material that makes a business easier to recognize and trust.",
+        "text": "Logos, posters, motion, and audio so your brand is easy to recognise.",
         "all": "All Creative Services"
       }
     }
@@ -238,35 +297,35 @@
   "portfolioPage": {
     "hero": {
       "eyebrow": "Selected Works",
-      "title": "Work Already Running",
-      "text": "Finished projects you can open and try yourself."
+      "title": "Work that is already running",
+      "text": "Open it and try it yourself."
     },
     "note": "For client internal systems, names and personal data are blurred."
   },
   "contactPage": {
     "hero": {
       "eyebrow": "Contact",
-      "title": "Let's Talk",
-      "text": "Tell us what you need. We will help map out the most suitable solution."
+      "title": "Ask first, it is free",
+      "text": "Write what you need. We reply with advice and a cost estimate."
     },
     "info": {
       "title": "Contact Information",
       "response": "Usually replied to within 24 hours"
     },
     "steps": {
-      "title": "How we work together",
+      "title": "How it works",
       "items": [
         {
           "title": "Send your need",
-          "text": "Tell us your goal and what you need through the form or WhatsApp. A short note is enough."
+          "text": "A short message via WhatsApp or the form."
         },
         {
-          "title": "We study it and reply",
-          "text": "We reply with follow-up questions, an outline of the solution, and a written estimate."
+          "title": "We reply",
+          "text": "With questions, advice, and a written cost estimate."
         },
         {
-          "title": "Work begins",
-          "text": "Once scope and estimate are agreed together, work starts in stages with regular progress updates."
+          "title": "We start",
+          "text": "Once agreed, work goes step by step and you get updates."
         }
       ]
     }
@@ -290,12 +349,12 @@
     "backHome": "back to home",
     "hire": "Contact",
     "detail": "Details",
-    "allServices": "All Services",
-    "viewPortfolio": "View Selected Works",
+    "allServices": "See all services",
+    "viewPortfolio": "See all work",
     "allFaq": "All Questions",
     "chatWa": "Chat on WhatsApp",
     "contactPage": "Contact Page",
-    "consult": "Consult",
+    "consult": "Ask on WhatsApp",
     "servicesEyebrow": "Services",
     "portfolioEyebrow": "Work",
     "allArticles": "All Articles",
@@ -304,7 +363,7 @@
     "published": "Published",
     "relatedPosts": "More Articles",
     "backBlog": "All articles",
-    "ctaArticle": "Have a similar need?",
+    "ctaArticle": "Need something similar?",
     "footerMenu": "Menu",
     "footerContact": "Contact",
     "rights": "All rights reserved.",
@@ -332,7 +391,7 @@
     "stOpenWa": "Opening WhatsApp…",
     "stOpenMail": "Opening your email app…",
     "stSending": "Sending…",
-    "stOk": "Thank you! Your message was sent, we will reply soon.",
+    "stOk": "Thank you. Message sent, we will reply soon.",
     "stErr": "Could not send. Please try WhatsApp or email.",
     "waIntro": "Hello Alfa Cipta Persada,",
     "waName": "Name",
@@ -340,7 +399,7 @@
     "waService": "Service",
     "waMsg": "Message",
     "mailSubject": "Project inquiry from",
-    "waConsult": "Hello Alfa Cipta Persada, I would like to consult about the {layanan} service.",
+    "waConsult": "Hello, I would like to ask about {layanan}. I am coming from the Services page on alfacipta.my.id.",
     "formSubject": "New message from the Alfa Cipta Persada website",
     "loading": "Loading content…",
     "breadHome": "Home",
@@ -353,12 +412,13 @@
       "portfolio": "Selected Works",
       "contact": "Contact",
       "blog": "Blog",
-      "creative": "Creative & Brand Solutions"
+      "creative": "Creative & Brand Solutions",
+      "jastip": "Jastip System"
     },
-    "cardTitle": "Tell us what you need",
-    "cardSub": "Tell us briefly, we will help map out the solution.",
+    "cardTitle": "Write what you need",
+    "cardSub": "Keep it short. We reply with advice and a cost estimate.",
     "stageTitle": "From idea to finished work",
-    "stageSub": "A few projects already running",
+    "stageSub": "Some work that is already running",
     "scrollHint": "Scroll to continue",
     "caseNeed": "Need",
     "caseSolution": "Solution",
@@ -374,8 +434,8 @@
   "seo": {
     "pages": {
       "home": {
-        "title": "Alfa Cipta Persada | Website, System & Automation Services",
-        "description": "Website, information system, application, business dashboard, and automation development. Clean, fast, and mobile-first. Talk through your needs with us."
+        "title": "Alfa Cipta Persada | Websites, Order Systems & Dashboards for Business",
+        "description": "Business website from Rp1 million, Link Order Rp750 thousand, Jastip System Rp1.5–2.5 million. Prices shown. Ask first on WhatsApp."
       },
       "about": {
         "title": "About Joanda Alfarobby | Alfa Cipta Persada",
@@ -390,8 +450,8 @@
         "description": "Real projects: websites, dashboards, systems, link-in-bio pages, and creative work (posters and motion graphics), with the technology behind each."
       },
       "contact": {
-        "title": "Contact & Discuss Your Needs | Alfa Cipta Persada",
-        "description": "Contact Alfa Cipta Persada for a consultation on websites, systems, applications, dashboards, or automation. Replies via WhatsApp or email, usually within 24 hours."
+        "title": "Contact & Ask First | Alfa Cipta Persada",
+        "description": "Ask about websites, order systems, dashboards, or automation on WhatsApp or email. Usually answered within 24 hours."
       },
       "blog": {
         "title": "Blog: Website, System & SEO Guides | Alfa Cipta Persada",
@@ -400,6 +460,11 @@
       "creative": {
         "title": "Creative & Brand Solutions: Branding, Design & Motion | Alfa Cipta Persada",
         "description": "Creative direction, brand identity, graphic design, motion graphics, and audio production from Alfa Cipta Persada. Ideas shaped into experiences."
+      },
+      "jastip": {
+        "path": "sistem-jastip.html",
+        "title": "Jastip System: One Link, Every Route to an Order | Alfa Cipta Persada",
+        "description": "An order system for jastip (personal shopping) businesses: order link, QRIS payment with proof upload, stock held for 24 hours. Rp1.5–2.5 million one-time. Ask first on WhatsApp."
       }
     }
   },
@@ -436,5 +501,10 @@
       "text": "Creative work will appear in Selected Works once the material is final and approved for publishing.",
       "cta": "View Selected Works"
     }
+  },
+  "notFound": {
+    "eyebrow": "Page not found",
+    "title": "Lost?",
+    "text": "This page does not exist or has moved. Go back home, or chat with us."
   }
 }

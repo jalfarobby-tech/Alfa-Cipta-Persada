@@ -16,13 +16,14 @@
     "short": "Alfa Cipta Persada",
     "fullName": "Alfa Cipta Persada",
     "tagline": "Build. Automate. Grow.",
-    "acpTagline": "Creative Ideas for a Better Future",
-    "description": "Jasa pembuatan website, sistem, aplikasi, dashboard bisnis, dan otomasi.",
+    "acpTagline": "Website, sistem, dan otomasi untuk usaha",
+    "description": "Website, sistem order, dashboard, dan otomasi untuk usaha. Harga paket tampil.",
     "logoPng": "assets/img/logo-512.png",
     "companyMark": [
       "ALFA CIPTA",
       "PERSADA"
-    ]
+    ],
+    "ciptainNote": "Ciptain adalah brand layanan dari Alfa Cipta Persada."
   },
   "owner": {
     "name": "Joanda Alfarobby",
@@ -36,7 +37,20 @@
     "whatsappDisplay": "+62 819-7284-796",
     "location": "Indonesia",
     "waGreeting": "Halo Alfa Cipta Persada, saya tertarik dengan layanan Anda dan ingin berdiskusi.",
-    "formEndpoint": ""
+    "formEndpoint": "",
+    "waByPage": {
+      "home": "Halo, saya lihat paket di halaman utama alfacipta.my.id. Saya mau tanya.",
+      "about": "Halo, saya dari halaman Tentang di alfacipta.my.id. Saya mau tanya.",
+      "services": "Halo, saya dari halaman Layanan di alfacipta.my.id. Saya mau tanya.",
+      "creative": "Halo, saya dari halaman Creative & Brand Solutions di alfacipta.my.id. Saya mau tanya.",
+      "portfolio": "Halo, saya lihat Pilihan Karya di alfacipta.my.id. Saya mau tanya.",
+      "work": "Halo, saya lihat karya di alfacipta.my.id. Saya mau tanya.",
+      "contact": "Halo, saya dari halaman Kontak di alfacipta.my.id. Saya mau tanya.",
+      "blog": "Halo, saya dari halaman Blog di alfacipta.my.id. Saya mau tanya.",
+      "article": "Halo, saya baca artikel di alfacipta.my.id. Saya mau tanya.",
+      "jastip": "Halo, saya mau tanya Sistem Jastip.",
+      "notfound": "Halo, saya mau tanya soal layanan di alfacipta.my.id."
+    }
   },
   "social": [
     {
@@ -96,27 +110,28 @@
   "home": {
     "hero": {
       "eyebrow": "Alfa Cipta Persada",
-      "desc": "Website yang mendatangkan pelanggan, sistem yang merapikan pekerjaan harian. Kami membangun website, aplikasi, dashboard, dan otomasi sesuai kebutuhan usaha Anda.",
+      "desc": "Kami bikin website, sistem order, dan dashboard untuk usaha Anda. Harga paket tampil di bawah.",
       "ctaPrimary": {
-        "label": "Lihat Layanan",
-        "href": "services.html"
+        "label": "Lihat paket",
+        "href": "index.html#paket"
       },
       "ctaSecondary": {
         "label": "Chat WhatsApp"
-      }
+      },
+      "title": "Website usaha, tanpa ribet."
     },
     "servicesIntro": {
-      "title": "Layanan Utama",
-      "text": "Dari website company profile sampai sistem internal dan otomasi, semuanya dibangun sesuai kebutuhan bisnis Anda."
+      "title": "Yang bisa kami kerjakan",
+      "text": "Pilih satu atau gabung. Semuanya dibuat mengikuti cara kerja usaha Anda."
     },
     "portfolioIntro": {
-      "title": "Pilihan Karya",
-      "text": "Beberapa contoh pekerjaan yang menunjukkan pendekatan kami: rapi, fungsional, dan terukur."
+      "title": "Karya yang sudah jalan",
+      "text": "Bisa dibuka dan dicoba sendiri. Tanpa angka karangan."
     },
     "cta": {
-      "eyebrow": "Mulai Proyek",
-      "title": "Punya ide? Mari wujudkan.",
-      "text": "Ceritakan kebutuhan Anda. Kami bantu memetakan solusi yang paling tepat."
+      "eyebrow": "Mulai",
+      "title": "Ada yang mau dibuat?",
+      "text": "Tulis singkat saja. Kami balas dengan saran dan perkiraan biaya."
     },
     "stackIntro": {
       "eyebrow": "Teknologi",
@@ -125,39 +140,39 @@
     },
     "blogIntro": {
       "eyebrow": "Blog",
-      "title": "Artikel Terbaru",
-      "text": "Catatan praktis seputar website, sistem, dan SEO (Search Engine Optimization) untuk pemilik bisnis."
+      "title": "Artikel terbaru",
+      "text": "Catatan singkat soal website, sistem, dan SEO (Search Engine Optimization) untuk pemilik usaha."
     },
     "flow": {
-      "eyebrow": "Cara Kami Bekerja",
-      "title": "Dari kebutuhan sampai hasil",
-      "text": "Setiap proyek kami jalankan dalam tiga tahap yang jelas, supaya Anda tahu apa yang dikerjakan dan untuk apa.",
+      "eyebrow": "Cara kerja",
+      "title": "Tiga langkah",
+      "text": "Dari kebutuhan sampai bisa dipakai.",
       "items": [
         {
           "id": "build",
           "label": "Build",
-          "title": "Membangun",
-          "text": "Website, aplikasi, atau sistem yang dirancang sesuai kebutuhan dan alur kerja usaha Anda."
+          "title": "Dibangun",
+          "text": "Website atau sistem dibuat mengikuti cara kerja usaha Anda."
         },
         {
           "id": "automate",
           "label": "Automate",
-          "title": "Merapikan alur kerja",
-          "text": "Pekerjaan berulang seperti rekap, pengingat, dan laporan dibuat berjalan otomatis."
+          "title": "Dirapikan",
+          "text": "Rekap, pengingat, dan laporan jalan sendiri."
         },
         {
           "id": "grow",
           "label": "Grow",
-          "title": "Mendukung pertumbuhan",
-          "text": "Data yang jelas dan proses yang rapi membantu usaha berkembang dengan lebih terukur."
+          "title": "Dipantau",
+          "text": "Data yang jelas membantu Anda mengambil keputusan."
         }
       ]
     },
     "creativeIntro": {
-      "eyebrow": "Layanan Kreatif",
+      "eyebrow": "Layanan kreatif",
       "title": "Creative & Brand Solutions",
-      "text": "Selain website dan sistem, kami juga menangani identitas brand, desain, motion graphic, dan audio. Ideas shaped into experiences.",
-      "cta": "Lihat Layanan Kreatif"
+      "text": "Logo, poster, video motion, dan audio untuk brand Anda. Ideas shaped into experiences.",
+      "cta": "Lihat layanan kreatif"
     },
     "posters": {
       "projects": [
@@ -198,21 +213,64 @@
           "href": "https://alfacipta.my.id"
         }
       ]
+    },
+    "packages": {
+      "eyebrow": "Paket",
+      "title": "Harga tampil. Tanpa chat dulu.",
+      "text": "Ini kisaran harga awal. Angka yang berlaku kami tulis sebelum Anda bayar.",
+      "items": [
+        {
+          "id": "website-profil",
+          "name": "Website Profil",
+          "price": "Mulai Rp1 juta",
+          "unit": "",
+          "text": "Halaman profil usaha: layanan, kontak, dan tombol WhatsApp. Cepat dibuka di HP.",
+          "cta": "Tanya Website Profil",
+          "wa": "Halo, saya mau tanya Website Profil."
+        },
+        {
+          "id": "link-order",
+          "name": "Link Order",
+          "price": "Rp750 ribu",
+          "unit": "sekali bayar",
+          "text": "Satu link berisi semua jalan ke order: WhatsApp, grup promo, TikTok, Instagram.",
+          "cta": "Tanya Link Order",
+          "wa": "Halo, saya mau tanya Link Order."
+        },
+        {
+          "id": "sistem-jastip",
+          "name": "Sistem Jastip",
+          "price": "Rp1,5–2,5 juta",
+          "unit": "sekali bayar",
+          "text": "Order, pembayaran QRIS, dan stok jadi satu. Rekap tidak lagi scroll chat.",
+          "cta": "Lihat Sistem Jastip",
+          "href": "sistem-jastip.html"
+        },
+        {
+          "id": "tim-live",
+          "name": "Tim Live",
+          "price": "Mulai Rp3 juta",
+          "unit": "",
+          "text": "Dashboard tim live selling: sesi live, absensi, keuangan, dan leaderboard.",
+          "cta": "Tanya Tim Live",
+          "wa": "Halo, saya mau tanya Tim Live."
+        }
+      ]
     }
   },
   "about": {
     "hero": {
       "eyebrow": "Tentang",
-      "title": "Tentang Alfa Cipta Persada",
-      "text": "Alfa Cipta Persada membangun website, aplikasi, sistem, dan otomasi untuk usaha yang ingin lebih mudah mendapat pelanggan dan mengurangi pekerjaan manual."
+      "title": "Dikerjakan langsung oleh developernya",
+      "text": "Alfa Cipta Persada membuat website, sistem order, dan dashboard untuk usaha kecil."
     },
     "profile": {
       "eyebrow": "Profil",
       "title": "Joanda Alfarobby",
       "paragraphs": [
-        "Joanda Alfarobby adalah Software Developer di balik Alfa Cipta Persada. Kami membangun website, aplikasi, sistem, dan produk software yang membantu usaha mendapat pelanggan dan mengurangi pekerjaan manual.",
-        "Pendekatan kami sederhana: pahami kebutuhan lebih dulu, bangun dengan rapi, lalu rilis dalam kondisi siap pakai. Tidak ada fitur yang sekadar pajangan.",
-        "Berbasis di Indonesia dan terbuka untuk proyek dari seluruh Indonesia secara jarak jauh."
+        "Joanda Alfarobby adalah Software Developer di balik Alfa Cipta Persada. Anda bicara langsung dengan orang yang mengerjakannya.",
+        "Caranya sederhana: pahami kebutuhan, bangun dengan rapi, rilis dalam kondisi siap pakai. Tidak ada fitur pajangan.",
+        "Berbasis di Indonesia. Terima proyek dari mana saja, secara jarak jauh."
       ],
       "facts": [
         {
@@ -225,65 +283,65 @@
         },
         {
           "label": "Fokus",
-          "value": "Web, aplikasi, sistem, dashboard, produk software, otomasi"
+          "value": "Website, sistem order, dashboard, otomasi"
         }
       ]
     },
     "valuesIntro": {
-      "eyebrow": "Nilai Kerja",
-      "title": "Cara Kami Bekerja",
-      "text": "Empat prinsip yang kami pegang di setiap proyek."
+      "eyebrow": "Prinsip",
+      "title": "Empat prinsip kerja",
+      "text": "Dipegang di setiap proyek."
     },
     "values": [
       {
         "icon": "layers",
-        "title": "Rapi & Terstruktur",
-        "text": "Kode dan konten tertata, mudah dirawat, dan mudah dikembangkan."
+        "title": "Rapi",
+        "text": "Kode dan konten tertata, jadi mudah dirawat."
       },
       {
         "icon": "zap",
-        "title": "Cepat & Ringan",
-        "text": "Tanpa library berat, sehingga halaman terbuka cepat, termasuk di jaringan seluler."
+        "title": "Cepat",
+        "text": "Tanpa library berat. Halaman terbuka cepat, termasuk di sinyal seluler."
       },
       {
         "icon": "check",
-        "title": "Terpercaya",
-        "text": "Komunikasi jelas, progres transparan, dan hasil sesuai kesepakatan."
+        "title": "Jelas",
+        "text": "Progres kami kabarkan. Hasil sesuai kesepakatan."
       },
       {
         "icon": "chart",
-        "title": "Berorientasi Hasil",
-        "text": "Setiap keputusan desain dan fitur diarahkan untuk tujuan bisnis Anda."
+        "title": "Berhasil guna",
+        "text": "Fitur dibuat untuk tujuan usaha Anda, bukan untuk pajangan."
       }
     ],
     "acp": {
       "eyebrow": "Brand",
-      "title": "Alfa Cipta Persada · Creative Ideas for a Better Future",
-      "text": "Alfa Cipta Persada menghadirkan solusi digital yang kreatif, terukur, dan berdampak, dari website dan sistem sampai otomasi. Build. Automate. Grow."
+      "title": "Alfa Cipta Persada",
+      "text": "Kami bikin yang dipakai setiap hari: website, sistem, dan otomasi. Build. Automate. Grow."
     }
   },
   "servicesPage": {
     "hero": {
       "eyebrow": "Layanan",
-      "title": "Layanan Kami",
-      "text": "Dua kelompok keahlian yang saling melengkapi: membangun sistem digitalnya, lalu membentuk identitas dan materi yang mengomunikasikannya."
+      "title": "Pilih yang Anda butuh",
+      "text": "Dua kelompok: software untuk operasional, dan kreatif untuk tampilan brand."
     },
     "process": {
-      "eyebrow": "Alur Kerja",
-      "title": "Dari Ide Sampai Rilis",
-      "text": "Proses yang jelas membuat proyek berjalan tepat waktu dan minim kejutan."
+      "eyebrow": "Alur kerja",
+      "title": "Dari chat sampai jadi",
+      "text": "Lima tahap. Jelas di tiap langkah."
     },
     "groups": {
       "a": {
         "no": "A",
         "title": "Software & Digital Solutions",
-        "text": "Website, sistem, aplikasi, dashboard, dan otomasi untuk operasional dan pertumbuhan bisnis."
+        "text": "Website, sistem order, aplikasi, dashboard, dan otomasi."
       },
       "b": {
         "no": "B",
         "title": "Creative & Brand Solutions",
         "tagline": "Ideas shaped into experiences.",
-        "text": "Identitas visual dan materi komunikasi yang membuat bisnis lebih mudah dikenali dan dipercaya.",
+        "text": "Logo, poster, motion, dan audio agar brand mudah dikenali.",
         "all": "Semua Layanan Kreatif"
       }
     }
@@ -291,35 +349,35 @@
   "portfolioPage": {
     "hero": {
       "eyebrow": "Pilihan Karya",
-      "title": "Karya yang Sudah Berjalan",
-      "text": "Proyek yang sudah selesai dan bisa Anda buka sendiri."
+      "title": "Karya yang sudah jalan",
+      "text": "Bisa dibuka dan dicoba sendiri."
     },
     "note": "Pada sistem internal klien, nama dan data pribadi disamarkan."
   },
   "contactPage": {
     "hero": {
       "eyebrow": "Kontak",
-      "title": "Mari Bicara",
-      "text": "Ceritakan kebutuhan Anda. Kami bantu memetakan solusi yang paling tepat."
+      "title": "Tanya dulu, gratis",
+      "text": "Tulis kebutuhan Anda. Kami balas dengan saran dan perkiraan biaya."
     },
     "info": {
       "title": "Informasi Kontak",
       "response": "Biasanya dibalas dalam 1x24 jam"
     },
     "steps": {
-      "title": "Cara bekerja sama",
+      "title": "Caranya",
       "items": [
         {
           "title": "Kirim kebutuhan",
-          "text": "Ceritakan tujuan dan kebutuhan Anda lewat formulir atau WhatsApp. Singkat saja sudah cukup."
+          "text": "Tulis singkat lewat WhatsApp atau formulir."
         },
         {
-          "title": "Kami pelajari dan balas",
-          "text": "Kami membalas dengan pertanyaan lanjutan, gambaran solusi, dan estimasi tertulis."
+          "title": "Kami balas",
+          "text": "Dengan pertanyaan, saran, dan perkiraan biaya tertulis."
         },
         {
-          "title": "Mulai bekerja",
-          "text": "Setelah lingkup dan estimasi disepakati bersama, pengerjaan dimulai bertahap dengan kabar perkembangan."
+          "title": "Mulai kerja",
+          "text": "Setelah cocok, pengerjaan jalan bertahap dan Anda dapat kabar."
         }
       ]
     }
@@ -327,7 +385,7 @@
   "notFound": {
     "eyebrow": "Halaman tidak ditemukan",
     "title": "Tersesat?",
-    "text": "Halaman yang Anda cari tidak ada atau sudah dipindahkan. Kembali ke beranda atau hubungi kami."
+    "text": "Halaman ini tidak ada atau sudah pindah. Kembali ke beranda, atau chat kami."
   },
   "productsPage": {
     "hero": {
@@ -344,8 +402,8 @@
     "pages": {
       "home": {
         "path": "",
-        "title": "Alfa Cipta Persada | Jasa Website, Sistem & Otomasi",
-        "description": "Jasa pembuatan website, sistem informasi, aplikasi, dashboard bisnis, dan otomasi. Rapi, cepat, dan mobile-first. Diskusikan kebutuhan Anda bersama kami."
+        "title": "Alfa Cipta Persada | Website, Sistem Order & Dashboard untuk Usaha",
+        "description": "Website profil mulai Rp1 juta, Link Order Rp750 ribu, Sistem Jastip Rp1,5–2,5 juta. Harga tampil. Tanya dulu lewat WhatsApp."
       },
       "about": {
         "path": "about.html",
@@ -364,8 +422,8 @@
       },
       "contact": {
         "path": "contact.html",
-        "title": "Kontak & Diskusi Kebutuhan | Alfa Cipta Persada",
-        "description": "Hubungi Alfa Cipta Persada untuk konsultasi website, sistem, aplikasi, dashboard, atau otomasi. Respon via WhatsApp atau email, biasanya dalam 1x24 jam."
+        "title": "Kontak & Tanya Dulu | Alfa Cipta Persada",
+        "description": "Tanya website, sistem order, dashboard, atau otomasi lewat WhatsApp atau email. Biasanya dibalas dalam 1x24 jam."
       },
       "products": {
         "path": "products/",
@@ -388,6 +446,11 @@
         "path": "creative.html",
         "title": "Creative & Brand Solutions: Branding, Desain & Motion | Alfa Cipta Persada",
         "description": "Creative direction, brand identity, graphic design, motion graphics, dan audio production dari Alfa Cipta Persada. Ideas shaped into experiences."
+      },
+      "jastip": {
+        "path": "sistem-jastip.html",
+        "title": "Sistem Jastip: Satu Link, Semua Jalan ke Order | Alfa Cipta Persada",
+        "description": "Sistem order untuk usaha jastip: link order, bayar QRIS dengan upload bukti, stok ditahan 24 jam. Rp1,5–2,5 juta sekali bayar. Tanya dulu lewat WhatsApp."
       }
     }
   },
@@ -403,12 +466,12 @@
     "backHome": "kembali ke beranda",
     "hire": "Hubungi",
     "detail": "Detail",
-    "allServices": "Semua Layanan",
-    "viewPortfolio": "Lihat Pilihan Karya",
+    "allServices": "Lihat semua layanan",
+    "viewPortfolio": "Lihat semua karya",
     "allFaq": "Semua Pertanyaan",
     "chatWa": "Chat WhatsApp",
     "contactPage": "Halaman Kontak",
-    "consult": "Konsultasi",
+    "consult": "Tanya via WhatsApp",
     "servicesEyebrow": "Layanan",
     "portfolioEyebrow": "Karya",
     "allArticles": "Semua Artikel",
@@ -417,7 +480,7 @@
     "published": "Diterbitkan",
     "relatedPosts": "Artikel Lainnya",
     "backBlog": "Semua artikel",
-    "ctaArticle": "Punya kebutuhan serupa?",
+    "ctaArticle": "Butuh yang serupa?",
     "footerMenu": "Menu",
     "footerContact": "Kontak",
     "rights": "Hak cipta dilindungi.",
@@ -445,7 +508,7 @@
     "stOpenWa": "Membuka WhatsApp…",
     "stOpenMail": "Membuka aplikasi email Anda…",
     "stSending": "Mengirim…",
-    "stOk": "Terima kasih! Pesan terkirim, kami segera membalas.",
+    "stOk": "Terima kasih. Pesan terkirim, kami segera balas.",
     "stErr": "Gagal mengirim. Silakan coba lewat WhatsApp atau email.",
     "waIntro": "Halo Alfa Cipta Persada,",
     "waName": "Nama",
@@ -453,7 +516,7 @@
     "waService": "Layanan",
     "waMsg": "Pesan",
     "mailSubject": "Permintaan proyek dari",
-    "waConsult": "Halo Alfa Cipta Persada, saya ingin konsultasi tentang layanan {layanan}.",
+    "waConsult": "Halo, saya mau tanya layanan {layanan}. Saya dari halaman Layanan di alfacipta.my.id.",
     "formSubject": "Pesan baru dari website Alfa Cipta Persada",
     "loading": "Memuat konten…",
     "breadHome": "Beranda",
@@ -466,12 +529,13 @@
       "portfolio": "Pilihan Karya",
       "contact": "Kontak",
       "blog": "Blog",
-      "creative": "Creative & Brand Solutions"
+      "creative": "Creative & Brand Solutions",
+      "jastip": "Sistem Jastip"
     },
-    "cardTitle": "Ceritakan kebutuhan Anda",
-    "cardSub": "Ceritakan secara singkat, kami bantu memetakan solusinya.",
-    "stageTitle": "Dari ide menjadi karya",
-    "stageSub": "Beberapa proyek yang sudah berjalan",
+    "cardTitle": "Tulis kebutuhan Anda",
+    "cardSub": "Singkat saja. Kami balas dengan saran dan perkiraan biaya.",
+    "stageTitle": "Dari ide jadi barang jadi",
+    "stageSub": "Beberapa karya yang sudah jalan",
     "scrollHint": "Gulir untuk melanjutkan",
     "caseNeed": "Kebutuhan",
     "caseSolution": "Solusi",

@@ -1,0 +1,104 @@
+{
+  "seo": {
+    "title": "Jastip System: One Link, Every Route to an Order | Alfa Cipta Persada",
+    "description": "An order system for jastip (personal shopping) businesses: order link, QRIS payment with proof upload, stock held for 24 hours. Rp1.5–2.5 million one-time. Ask first on WhatsApp."
+  },
+  "hero": {
+    "eyebrow": "Jastip System",
+    "title": "One link. Every route to an order.",
+    "text": "The buyer clicks, fills in the order, uploads proof of payment. You just do the recap.",
+    "cta": "Chat on WhatsApp",
+    "price": "Rp1.5–2.5 million",
+    "unit": "one-time",
+    "priceLabel": "Price"
+  },
+  "problem": {
+    "title": "Manual recaps eat your time",
+    "items": [
+      "Orders arrive by chat and scatter across many groups.",
+      "The recap lives in a notes app, and stock lives in your head.",
+      "Proof of payment is hard to match to an order."
+    ]
+  },
+  "steps": {
+    "title": "How it works",
+    "items": [
+      {
+        "title": "Click the link",
+        "text": "The buyer opens the order link from your bio or group."
+      },
+      {
+        "title": "Fill in the order",
+        "text": "Pick the items, then enter the buyer details."
+      },
+      {
+        "title": "Upload proof of payment",
+        "text": "Pay with QRIS, then upload the proof. Proof is checked manually."
+      }
+    ]
+  },
+  "features": {
+    "title": "What already works",
+    "items": [
+      {
+        "title": "Order link",
+        "text": "One link for every order."
+      },
+      {
+        "title": "QRIS and proof upload",
+        "text": "Buyers pay with QRIS and upload proof. The QRIS is static and proof is checked manually, so this is not automatic payment."
+      },
+      {
+        "title": "Stock held for 24 hours",
+        "text": "Ordered items are held for 24 hours."
+      },
+      {
+        "title": "Limit of 3 unpaid orders",
+        "text": "Each WhatsApp number can have at most 3 unpaid orders."
+      },
+      {
+        "title": "Three roles",
+        "text": "Owner, recorder, and staff each have their own access."
+      }
+    ]
+  },
+  "packages": {
+    "title": "Packages and prices",
+    "text": "These are starting ranges. The price that applies is written down before you pay.",
+    "items": [
+      {
+        "id": "link-order",
+        "name": "Link Order",
+        "price": "Rp750 thousand",
+        "unit": "one-time",
+        "text": "One link holding every route to an order: WhatsApp, promo group, TikTok, Instagram.",
+        "cta": "Ask about Link Order",
+        "wa": "Hello, I would like to ask about Link Order."
+      },
+      {
+        "id": "sistem-jastip",
+        "name": "Jastip System",
+        "price": "Rp1.5–2.5 million",
+        "unit": "one-time",
+        "text": "Order link, QRIS and proof upload, stock held for 24 hours, and three roles.",
+        "cta": "Ask about the Jastip System",
+        "wa": "Hello, I would like to ask about the Jastip System."
+      },
+      {
+        "id": "tim-live",
+        "name": "Live Team",
+        "price": "From Rp3 million",
+        "unit": "",
+        "text": "A dashboard for live-selling teams: live sessions, attendance, finance, and leaderboard.",
+        "cta": "Ask about Live Team",
+        "wa": "Hello, I would like to ask about the Live Team dashboard."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Want to try it for your jastip business?",
+    "text": "Ask first, it is free.",
+    "cta": "Chat on WhatsApp"
+  },
+  "wa": "Hello, I would like to ask about the Jastip System."
+}

@@ -1,66 +1,66 @@
 {
   "eyebrow": "FAQ",
-  "title": "Pertanyaan yang Sering Diajukan",
-  "text": "Jawaban singkat untuk hal-hal yang paling sering ditanyakan sebelum memulai proyek.",
+  "title": "Pertanyaan yang sering muncul",
+  "text": "Jawaban singkat sebelum Anda mulai.",
   "items": [
     {
-      "q": "Berapa lama pembuatan website atau sistem?",
-      "a": "Waktu pengerjaan ditentukan bersama setelah kebutuhan jelas. Faktor utamanya adalah lingkup pekerjaan dan kelengkapan materi dari Anda. Website sederhana umumnya lebih singkat dibanding sistem informasi atau dashboard custom, yang dikerjakan bertahap.",
+      "q": "Berapa lama pengerjaannya?",
+      "a": "Tergantung paket dan seberapa cepat bahan dari Anda siap. Perkiraan waktu kami tulis sebelum Anda bayar.",
       "home": true
     },
     {
-      "q": "Berapa biaya pembuatan website atau aplikasi?",
-      "a": "Biaya bergantung pada kebutuhan, fitur, dan tingkat kerumitan. Setelah kami memahami kebutuhan Anda, kami kirim estimasi biaya dan waktu secara tertulis sebelum pengerjaan dimulai.",
+      "q": "Berapa biayanya?",
+      "a": "Website Profil mulai Rp1 juta. Link Order Rp750 ribu. Sistem Jastip Rp1,5–2,5 juta. Tim Live mulai Rp3 juta. Lihat bagian Paket di beranda.",
       "home": true
     },
     {
-      "q": "Apakah bisa dibuatkan sistem atau dashboard sesuai alur bisnis kami?",
-      "a": "Bisa, sesuai lingkup yang disepakati. Kami membangun sistem informasi, dashboard, dan otomasi yang mengikuti alur kerja bisnis Anda, termasuk manajemen pengguna, hak akses, dan laporan.",
+      "q": "Saya diajari sampai bisa pakai, atau ditinggal begitu saja?",
+      "a": "Kami tunjukkan cara pakainya ke Anda dan tim setelah selesai.",
       "home": true
     },
     {
-      "q": "Apakah website bisa dibuka dengan nyaman di ponsel?",
-      "a": "Ya. Website dan aplikasi kami dirancang mobile-first dan responsif, serta diuji di beberapa ukuran layar yang umum sebelum dirilis."
-    },
-    {
-      "q": "Siapa pemilik domain dan hosting-nya?",
-      "a": "Kami menyarankan domain dan hosting didaftarkan atas nama Anda agar kendali tetap ada pada Anda. Kami membantu proses pembelian, pengaturan, dan penayangan.",
+      "q": "Sistemnya jadi milik saya?",
+      "a": "Sistem dibuat untuk usaha Anda. Soal siapa memegang kode dan desain, kami tulis jelas sebelum mulai.",
       "home": true
     },
     {
-      "q": "Apakah ada dukungan setelah website selesai?",
-      "a": "Setelah rilis, kami membantu menangani kendala yang berasal dari hasil pekerjaan dalam periode yang disepakati bersama. Perawatan rutin atau pengembangan lanjutan bersifat opsional dan dibahas terpisah."
-    },
-    {
-      "q": "Bagaimana keamanan data di sistem yang dibuat?",
-      "a": "Kami menerapkan praktik keamanan sesuai kebutuhan proyek, seperti autentikasi, pembagian hak akses berdasarkan peran, dan aturan keamanan database, untuk membatasi akses data hanya kepada pihak yang berwenang."
-    },
-    {
-      "q": "Apa yang perlu disiapkan sebelum berdiskusi?",
-      "a": "Cukup gambaran tujuan, calon pengguna, dan contoh referensi jika ada. Belum punya konsep pun tidak masalah, kita rumuskan bersama saat berdiskusi.",
+      "q": "Biaya tahunannya apa saja?",
+      "a": "Umumnya domain, dibayar tiap tahun ke penyedia domain. Kalau sistemnya butuh hosting atau database berbayar, kami sebutkan sebelum Anda setuju.",
       "home": true
     },
     {
-      "q": "Bagaimana cara memulai proyek bersama Alfa Cipta Persada?",
-      "a": "Hubungi kami lewat WhatsApp atau halaman kontak dan ceritakan kebutuhan Anda. Kami akan menanggapi, memetakan kebutuhan, lalu menyusun rencana pengerjaan beserta estimasinya."
-    },
-    {
-      "q": "Bagaimana sistem pembayarannya?",
-      "a": "Skema pembayaran disepakati di awal dan dituangkan secara tertulis. Umumnya bertahap, yaitu uang muka sebelum pengerjaan dan pelunasan setelah pekerjaan selesai dan disetujui.",
+      "q": "Bisa revisi?",
+      "a": "Bisa. Jumlah revisi disepakati di awal. Perubahan di luar itu dihitung terpisah.",
       "home": true
     },
     {
-      "q": "Apakah source code dan desainnya menjadi milik kami?",
-      "a": "Hak atas hasil pekerjaan, termasuk kode dan desain, dibahas dan disepakati sebelum proyek dimulai, lalu dituangkan dalam kesepakatan tertulis. Untuk layanan pihak ketiga seperti hosting atau database, berlaku ketentuan masing-masing penyedia."
+      "q": "Bagaimana cara bayarnya?",
+      "a": "Bertahap: uang muka dulu, lunas setelah selesai dan Anda setujui. Kesepakatannya kami tulis di awal."
     },
     {
-      "q": "Berapa kali revisi yang termasuk?",
-      "a": "Jumlah putaran revisi disepakati di awal sesuai lingkup proyek. Perubahan di luar lingkup awal dibahas terpisah dan diestimasi sebelum dikerjakan.",
+      "q": "Bisa dibuka nyaman di HP?",
+      "a": "Bisa. Semua dibuat untuk layar HP dulu, lalu diuji di beberapa ukuran layar sebelum tayang."
+    },
+    {
+      "q": "Domain dan hosting atas nama siapa?",
+      "a": "Kami sarankan atas nama Anda, supaya kendali tetap di tangan Anda. Kami bantu belinya dan memasangnya."
+    },
+    {
+      "q": "Bagaimana dengan keamanan data?",
+      "a": "Ada login, pembagian akses per peran, dan aturan keamanan database. Data hanya terbuka untuk yang berhak."
+    },
+    {
+      "q": "Perlu siapkan apa sebelum chat?",
+      "a": "Cukup tujuan Anda dan contoh referensi kalau ada. Belum punya konsep juga tidak apa-apa.",
       "home": true
     },
     {
-      "q": "Apakah ada biaya bulanan setelah website jadi?",
-      "a": "Biaya rutin umumnya hanya domain dan hosting yang dibayarkan ke penyedianya. Perawatan atau pengembangan lanjutan bersifat opsional dan disepakati terpisah bila Anda membutuhkannya."
+      "q": "Setelah tayang, kalau ada masalah?",
+      "a": "Masalah dari hasil kerja kami, kami bantu perbaiki dalam periode yang disepakati. Perawatan rutin dan fitur baru dibahas terpisah."
+    },
+    {
+      "q": "Bagaimana mulainya?",
+      "a": "Chat WhatsApp atau isi halaman kontak. Tanya dulu, gratis."
     }
   ]
 }

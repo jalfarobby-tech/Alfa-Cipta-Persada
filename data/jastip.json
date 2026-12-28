@@ -1,0 +1,104 @@
+{
+  "seo": {
+    "title": "Sistem Jastip: Satu Link, Semua Jalan ke Order | Alfa Cipta Persada",
+    "description": "Sistem order untuk usaha jastip: link order, bayar QRIS dengan upload bukti, stok ditahan 24 jam. Rp1,5–2,5 juta sekali bayar. Tanya dulu lewat WhatsApp."
+  },
+  "hero": {
+    "eyebrow": "Sistem Jastip",
+    "title": "Satu link. Semua jalan ke order.",
+    "text": "Pembeli klik, isi pesanan, upload bukti bayar. Anda tinggal rekap.",
+    "cta": "Chat WhatsApp",
+    "price": "Rp1,5–2,5 juta",
+    "unit": "sekali bayar",
+    "priceLabel": "Harga"
+  },
+  "problem": {
+    "title": "Rekap manual itu menguras waktu",
+    "items": [
+      "Order masuk lewat chat dan tercecer di banyak grup.",
+      "Rekap ditulis di catatan, stok diingat-ingat.",
+      "Bukti bayar sulit dicocokkan dengan pesanan."
+    ]
+  },
+  "steps": {
+    "title": "Cara kerjanya",
+    "items": [
+      {
+        "title": "Klik link",
+        "text": "Pembeli membuka link order dari bio atau grup."
+      },
+      {
+        "title": "Isi pesanan",
+        "text": "Pilih barang, lalu isi data pemesan."
+      },
+      {
+        "title": "Upload bukti bayar",
+        "text": "Bayar lewat QRIS, lalu upload buktinya. Bukti dicek manual."
+      }
+    ]
+  },
+  "features": {
+    "title": "Yang sudah jalan",
+    "items": [
+      {
+        "title": "Link order",
+        "text": "Satu link untuk semua pesanan."
+      },
+      {
+        "title": "QRIS dan upload bukti",
+        "text": "Pembeli bayar lewat QRIS lalu upload bukti. QRIS-nya statis dan bukti dicek manual, jadi bukan pembayaran otomatis."
+      },
+      {
+        "title": "Stok ditahan 24 jam",
+        "text": "Barang yang dipesan ditahan 24 jam."
+      },
+      {
+        "title": "Batas 3 pesanan belum bayar",
+        "text": "Satu nomor WhatsApp maksimal 3 pesanan yang belum dibayar."
+      },
+      {
+        "title": "Tiga peran",
+        "text": "Pemilik, pencatat, dan petugas punya akses sendiri-sendiri."
+      }
+    ]
+  },
+  "packages": {
+    "title": "Paket dan harga",
+    "text": "Ini kisaran harga awal. Angka yang berlaku kami tulis sebelum Anda bayar.",
+    "items": [
+      {
+        "id": "link-order",
+        "name": "Link Order",
+        "price": "Rp750 ribu",
+        "unit": "sekali bayar",
+        "text": "Satu link berisi semua jalan ke order: WhatsApp, grup promo, TikTok, Instagram.",
+        "cta": "Tanya Link Order",
+        "wa": "Halo, saya mau tanya Link Order."
+      },
+      {
+        "id": "sistem-jastip",
+        "name": "Sistem Jastip",
+        "price": "Rp1,5–2,5 juta",
+        "unit": "sekali bayar",
+        "text": "Link order, QRIS dan upload bukti, stok ditahan 24 jam, dan tiga peran.",
+        "cta": "Tanya Sistem Jastip",
+        "wa": "Halo, saya mau tanya Sistem Jastip."
+      },
+      {
+        "id": "tim-live",
+        "name": "Tim Live",
+        "price": "Mulai Rp3 juta",
+        "unit": "",
+        "text": "Dashboard tim live selling: sesi live, absensi, keuangan, dan leaderboard.",
+        "cta": "Tanya Tim Live",
+        "wa": "Halo, saya mau tanya Tim Live."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Mau dicoba untuk jastip Anda?",
+    "text": "Tanya dulu, gratis.",
+    "cta": "Chat WhatsApp"
+  },
+  "wa": "Halo, saya mau tanya Sistem Jastip."
+}

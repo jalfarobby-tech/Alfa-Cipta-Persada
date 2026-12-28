@@ -1,62 +1,66 @@
 {
   "eyebrow": "FAQ",
-  "title": "Frequently Asked Questions",
-  "text": "Short answers to what people ask most before starting a project.",
+  "title": "Questions that come up often",
+  "text": "Short answers before you start.",
   "items": [
     {
-      "q": "How long does it take to build a website or system?",
-      "a": "Timing is agreed together once the requirements are clear. The main factors are the scope of work and how complete the material from you is. A simple website is usually quicker than a custom information system or dashboard, which is built in stages.",
+      "q": "How long does it take?",
+      "a": "It depends on the package and how fast your material is ready. We write down the estimate before you pay.",
       "home": true
     },
     {
-      "q": "How much does a website or application cost?",
-      "a": "Cost depends on your needs, features, and complexity. Once we understand what you need, we send a written estimate of cost and time before work starts.",
+      "q": "How much does it cost?",
+      "a": "Business Website from Rp1 million. Link Order Rp750 thousand. Jastip System Rp1.5–2.5 million. Live Team from Rp3 million. See Packages on the home page.",
       "home": true
     },
     {
-      "q": "Can you build a system or dashboard around our business workflow?",
-      "a": "Yes, within the agreed scope. We build information systems, dashboards, and automation that follow your business workflow, including user management, access rights, and reports.",
+      "q": "Will I be taught to use it, or just left with it?",
+      "a": "We show you and your team how to use it once it is done.",
       "home": true
     },
     {
-      "q": "Does the website work well on phones?",
-      "a": "Yes. Our websites and applications are designed mobile-first and responsive, and tested on several common screen sizes before release."
-    },
-    {
-      "q": "Who owns the domain and hosting?",
-      "a": "We recommend registering the domain and hosting in your name so you stay in control. We help with the purchase, setup, and going live.",
+      "q": "Will the system be mine?",
+      "a": "The system is built for your business. Who holds the code and design, we write down clearly before starting.",
       "home": true
     },
     {
-      "q": "Is there support after the website is finished?",
-      "a": "After release, we help resolve issues that come from our work within a period agreed together. Regular maintenance or further development is optional and discussed separately."
-    },
-    {
-      "q": "How is data security handled?",
-      "a": "We apply security practices suited to the project, such as authentication, role-based access, and database security rules, to limit data access to authorized people."
-    },
-    {
-      "q": "What should we prepare before we talk?",
-      "a": "Just a rough idea of your goals, who will use it, and reference examples if you have any. No concept yet is fine; we shape it together during the discussion.",
+      "q": "What are the yearly costs?",
+      "a": "Usually the domain, paid yearly to the domain provider. If the system needs paid hosting or a database, we tell you before you agree.",
       "home": true
     },
     {
-      "q": "How does payment work?",
-      "a": "The payment scheme is agreed at the start and put in writing. It is usually in stages: a down payment before work begins and the balance once the work is finished and approved.",
+      "q": "Can I request revisions?",
+      "a": "Yes. The number of revisions is agreed at the start. Changes beyond that are priced separately.",
       "home": true
     },
     {
-      "q": "Do we own the source code and design?",
-      "a": "Rights to the deliverables, including code and design, are discussed and agreed before the project starts and put in a written agreement. Third-party services such as hosting or databases follow each provider's terms."
+      "q": "How do I pay?",
+      "a": "In stages: a down payment first, the rest once it is done and you approve. The agreement is written at the start."
     },
     {
-      "q": "How many revisions are included?",
-      "a": "The number of revision rounds is agreed at the start according to the project scope. Changes outside the original scope are discussed separately and estimated before any work is done.",
+      "q": "Does it open well on a phone?",
+      "a": "Yes. Everything is built for phone screens first, then tested on several screen sizes before release."
+    },
+    {
+      "q": "Whose name are the domain and hosting under?",
+      "a": "We suggest yours, so you stay in control. We help buy and set them up."
+    },
+    {
+      "q": "What about data security?",
+      "a": "There is login, role-based access, and database security rules. Data is only open to those who should see it."
+    },
+    {
+      "q": "What should I prepare before chatting?",
+      "a": "Just your goal and a reference example if you have one. No concept yet is fine too.",
       "home": true
     },
     {
-      "q": "Are there monthly fees after the website is done?",
-      "a": "Recurring costs are usually just the domain and hosting paid to the provider. Maintenance or further development is optional and agreed separately if you need it."
+      "q": "What if something goes wrong after launch?",
+      "a": "Problems caused by our work, we help fix within the agreed period. Routine maintenance and new features are discussed separately."
+    },
+    {
+      "q": "How do we start?",
+      "a": "Chat on WhatsApp or fill in the contact page. Ask first, it is free."
     }
   ]
 }

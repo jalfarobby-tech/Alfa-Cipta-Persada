@@ -2,8 +2,8 @@
   "services": [
     {
       "id": "web-development",
-      "short": "Company websites, landing pages, and online stores that are fast, responsive, and SEO-friendly.",
-      "description": "A website that loads fast, is easy to find on Google, and makes prospects contact you right away.",
+      "short": "A business site that opens fast on a phone and is easy to find on Google.",
+      "description": "Visitors open the site and can chat or order right away.",
       "features": [
         "Mobile-first responsive design",
         "SEO (Search Engine Optimization) & fast performance",
@@ -13,8 +13,8 @@
     },
     {
       "id": "system-development",
-      "short": "Custom information systems for business operations: data, users, access rights, and reports.",
-      "description": "Systems designed around your business workflow, not the other way around.",
+      "short": "A system to handle data, stock, and orders in one place.",
+      "description": "Built around how you work, not the other way round.",
       "features": [
         "Data & user management",
         "Roles & access rights",
@@ -24,8 +24,8 @@
     },
     {
       "id": "application-development",
-      "short": "Interactive web apps and PWAs that feel good on both phone and desktop.",
-      "description": "Applications focused on speed, ease of use, and real user needs.",
+      "short": "Web apps that feel good on a phone or a laptop.",
+      "description": "Fast, simple, and made for daily use.",
       "features": [
         "Web apps & PWA",
         "Simple interface",
@@ -35,8 +35,8 @@
     },
     {
       "id": "business-dashboard",
-      "short": "Visual dashboards to monitor sales, team performance, and business data in real time.",
-      "description": "Turn raw data into insights that are easy to read and act on.",
+      "short": "See sales and team performance at a glance.",
+      "description": "Numbers from your own data, tidy and easy to read.",
       "features": [
         "Charts & KPIs",
         "Filtering and data export",
@@ -46,8 +46,8 @@
     },
     {
       "id": "automation",
-      "short": "Automate repetitive tasks: notifications, data recaps, reporting, and integrations between apps.",
-      "description": "Save time and reduce manual errors with automated workflows.",
+      "short": "Recaps, reports, and reminders run on their own.",
+      "description": "Less copy-paste work and fewer typos.",
       "features": [
         "Automated reports & recaps",
         "Google Sheets/WhatsApp integration",
@@ -57,8 +57,8 @@
     },
     {
       "id": "digital-solutions",
-      "short": "End-to-end digital solutions: consulting, planning, and supporting digital products for your business.",
-      "description": "A digital partner to find the right solution, including products such as NFC cards.",
+      "short": "Not sure where to start? We map the need first.",
+      "description": "We help pick what comes first, including supporting products like NFC cards.",
       "features": [
         "Needs consultation",
         "Planning & roadmap",
@@ -70,28 +70,28 @@
   "process": [
     {
       "step": "01",
-      "title": "Consultation",
-      "text": "Understanding your goals, target users, and needs."
+      "title": "Talk",
+      "text": "Tell us your goal and what you need."
     },
     {
       "step": "02",
-      "title": "Planning",
-      "text": "Defining scope and design, with a time and cost estimate."
+      "title": "Plan",
+      "text": "We write down scope, cost, and time estimate."
     },
     {
       "step": "03",
-      "title": "Development",
-      "text": "Building in stages with regular progress updates."
+      "title": "Build",
+      "text": "Done step by step. You get news at each step."
     },
     {
       "step": "04",
-      "title": "Test & Launch",
-      "text": "Testing across devices, then deploying to your domain."
+      "title": "Test & release",
+      "text": "Tried on many phones and screens, then live on your domain."
     },
     {
       "step": "05",
-      "title": "Support",
-      "text": "Guidance and fixes after the site goes live."
+      "title": "After launch",
+      "text": "Something broken from our work? We help fix it."
     }
   ],
   "creative": {
@@ -100,8 +100,8 @@
     "items": [
       {
         "id": "creative-direction",
-        "short": "Creative concepts, visual strategy, and campaign direction.",
-        "description": "A clear creative direction before any design starts, so every piece tells the same story.",
+        "short": "A clear creative direction before design starts.",
+        "description": "Concept first, design after, so every piece fits together.",
         "features": [
           "Creative concept development",
           "Visual communication strategy and art direction",
@@ -111,8 +111,8 @@
       },
       {
         "id": "brand-identity",
-        "short": "Visual identity and brand consistency.",
-        "description": "An identity that stays consistent everywhere, from the logo to promotional material.",
+        "short": "A logo and look that stay consistent everywhere.",
+        "description": "From logo to promo material, one visual language.",
         "features": [
           "Visual identity and logo application",
           "Brand guidelines",
@@ -122,8 +122,8 @@
       },
       {
         "id": "graphic-design",
-        "short": "Posters, social media content, and promotional material.",
-        "description": "Visual communication that is tidy, easy to read, and ready for any channel.",
+        "short": "Posters, social content, and catalogues that are tidy and easy to read.",
+        "description": "Ready for any channel.",
         "features": [
           "Promotional posters",
           "Social media design",
@@ -133,8 +133,8 @@
       },
       {
         "id": "motion-graphics",
-        "short": "Promo videos, animation, and visual storytelling.",
-        "description": "Motion that makes the message clearer, not just decoration.",
+        "short": "Motion that clarifies the message, not just decoration.",
+        "description": "Animated ads, promo videos, and logo animation.",
         "features": [
           "Motion graphics and animated advertising",
           "Promotional videos",
@@ -144,8 +144,8 @@
       },
       {
         "id": "audio-production",
-        "short": "Voice-over, music, and sound design.",
-        "description": "Clean, balanced audio that completes your videos and promotional material.",
+        "short": "Clean sound for video and promo material.",
+        "description": "From recording to final mix.",
         "features": [
           "Voice-over direction",
           "Audio editing and mixing",
@@ -155,8 +155,8 @@
       },
       {
         "id": "creative-quality-control",
-        "short": "Quality checks before anything is published.",
-        "description": "A final check so material is consistent, readable, and ready to publish.",
+        "short": "Checked once more before release: colour, text, and sound.",
+        "description": "So the material is consistent, readable, and ready to publish.",
         "features": [
           "Visual consistency and design quality",
           "Readability, proportion, and color",

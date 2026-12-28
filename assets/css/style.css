@@ -1292,3 +1292,49 @@ h1,h2,h3,h4{color:#fff}
 }
 @media (hover:hover){.poster-row img{transition:transform .5s var(--ease),opacity .35s}.poster-row a:hover img{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.poster-row img{transition:none!important}.poster-row a:hover img{transform:none}}
+
+/* ===== Paket & harga, halaman Sistem Jastip (mobile-first) ===== */
+.eyebrow:empty{display:none}
+.pk-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
+.pk-row{display:grid;gap:14px;padding:26px 0;border-bottom:1px solid var(--line)}
+.pk-main h3{margin:0 0 8px;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.pk-main p{margin:0;color:var(--gray);max-width:46ch}
+.pk-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+.pk-price b{font-size:clamp(1.55rem,6.2vw,2.1rem);font-weight:500;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:#fff}
+.pk-price span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+.pk-go .btn{min-height:46px}
+@media (min-width:860px){
+  .pk-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;align-items:center;gap:40px;padding:32px 0}
+  .pk-price{display:grid;gap:4px}
+}
+.ciptain{margin-top:10px;font-size:.82rem;color:var(--gray)}
+
+[data-page=jastip] .jp-lead{margin:18px 0 0;font-size:clamp(1.05rem,4.4vw,1.35rem);line-height:1.5;max-width:30ch;color:#e6e6e6}
+.jp-hero-foot{display:grid;gap:22px;margin-top:30px}
+.jp-price{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.jp-price small{flex-basis:100%;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.jp-price b{font-size:1.5rem;font-weight:500}
+.jp-price span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+.jp-two{display:grid;gap:22px}
+.jp-problem{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.jp-problem li{padding:16px 0;border-bottom:1px solid var(--line);color:#d8d8d8}
+.jp-steps{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line-strong);margin-top:26px}
+.jp-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.jp-n{grid-row:span 2;font-size:.78rem;letter-spacing:.14em;color:var(--gray);padding-top:4px}
+.jp-steps h3,.jp-feat h3{margin:0 0 6px;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.jp-steps p,.jp-feat p{margin:0;color:var(--gray)}
+.jp-feat{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line-strong)}
+.jp-feat li{padding:20px 0;border-bottom:1px solid var(--line)}
+.jp-end{display:grid;gap:14px;justify-items:start}
+.jp-end p{margin:0;font-size:1.15rem;color:#e6e6e6}
+@media (min-width:860px){
+  .jp-two{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+  .jp-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;border-top:1px solid var(--line-strong)}
+  .jp-steps li{display:block;border-bottom:0;padding:26px 0 0}
+  .jp-n{display:block;margin-bottom:10px;padding:0}
+  .jp-feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+  .jp-hero-foot{grid-template-columns:auto 1fr;align-items:end;gap:48px}
+}
+[data-page=jastip] .cs-h{margin:0 0 6px;font-size:clamp(1.2rem,5vw,1.8rem);letter-spacing:.16em;text-transform:uppercase;font-weight:400;line-height:1.3;color:#fff}
+[data-page=jastip] .section{padding-block:clamp(44px,8vw,88px)}
+@media (min-width:860px){.pk-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 290px}.pk-go{justify-self:end}}

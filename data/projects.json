@@ -121,7 +121,7 @@
     },
     {
       "id": "icabeee-dashboard",
-      "title": "Dashboard Manajemen Tim Live",
+      "title": "Dashboard Tim Live Selling",
       "category": "dashboard",
       "summary": "Sistem internal untuk memantau karyawan live selling: sesi live, absensi, keuangan, leaderboard, dan notifikasi real-time.",
       "stack": [
@@ -198,7 +198,7 @@
     },
     {
       "id": "icabeee-website",
-      "title": "ICABEEE TEAM Company Website",
+      "title": "Website Agensi Live Commerce",
       "category": "website",
       "summary": "Website perusahaan agensi live commerce: layanan, tim, brand partner, dan lowongan. Cepat dibuka di HP dan sudah dioptimalkan untuk Google.",
       "stack": [

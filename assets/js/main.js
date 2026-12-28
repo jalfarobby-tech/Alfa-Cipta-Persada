@@ -659,7 +659,7 @@ ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
     const d = t.demo;
     const wa = (m) => waLink(site, m);
     const photo = (p) => p.image
-      ? `<img src="${esc(url(p.image))}" alt="${esc(p.alt)}" width="600" height="600" loading="lazy" decoding="async">`
+      ? `<img src="${esc(url(p.image))}"${p.small ? ` srcset="${esc(url(p.small))} 400w, ${esc(url(p.image))} 800w" sizes="(max-width: 760px) 46vw, 340px"` : ''} alt="${esc(p.alt)}" width="800" height="800" loading="lazy" decoding="async">`
       : `<span class="tj-empty" role="img" aria-label="${esc(p.alt)}"></span>`;
     return `
 <div class="tj-strip"><div class="tj-wrap"><a href="${esc(url('template/'))}">&larr; ${esc(d.strip.back)}</a><span>${esc(d.strip.text)}</span><a class="tj-ask" href="${esc(wa())}" target="_blank" rel="noopener">${esc(d.strip.cta)}</a></div></div>

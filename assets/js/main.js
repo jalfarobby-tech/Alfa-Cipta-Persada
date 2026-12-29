@@ -635,7 +635,7 @@ ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
 
 <section class="section"><div class="container">
   <article class="tp-feature reveal">
-    <a class="tp-thumb" href="${esc(url(f.demoHref))}" aria-label="${esc(f.demo)}: ${esc(f.name)}"><img src="${esc(url(f.thumb))}" alt="${esc(f.thumbAlt)}" width="780" height="1565" loading="lazy" decoding="async"></a>
+    <a class="tp-thumb" href="${esc(url(f.demoHref))}" aria-label="${esc(f.demo)}: ${esc(f.name)}"><img src="${esc(url(f.thumb))}" srcset="${esc(url(f.thumb.replace("-800","-400")))} 400w, ${esc(url(f.thumb))} 800w, ${esc(url(f.thumb.replace("-800","-1200")))} 1200w" sizes="(min-width:860px) 300px, 260px" alt="${esc(f.thumbAlt)}" width="800" height="1694" loading="lazy" decoding="async"></a>
     <div class="tp-body">
       <span class="tp-tag">${esc(f.tag)}</span>
       <h2>${esc(f.name)}</h2>

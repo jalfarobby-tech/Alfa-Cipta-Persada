@@ -73,17 +73,17 @@
   ],
   "nav": [
     {
-      "label": "Home",
+      "label": "Beranda",
       "href": "index.html",
       "page": "home"
     },
     {
-      "label": "About",
+      "label": "Tentang",
       "href": "about.html",
       "page": "about"
     },
     {
-      "label": "Services",
+      "label": "Layanan",
       "href": "services.html",
       "page": "services"
     },
@@ -109,7 +109,7 @@
       "hidden": true
     },
     {
-      "label": "Contact",
+      "label": "Kontak",
       "href": "contact.html",
       "page": "contact"
     }

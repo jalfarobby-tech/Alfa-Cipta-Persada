@@ -24,6 +24,27 @@
       "thumb": "assets/img/template/jastip-manager-hp.webp",
       "thumbAlt": "Customer list in the Jastip Manager app (sample data)"
     },
+    "more": [
+      {
+        "id": "kafe",
+        "demoHref": "template/kafe.html",
+        "thumb": "assets/img/template/kafe-hp.webp",
+        "tag": "Available",
+        "name": "3D Cafe Design",
+        "text": "A cafe website with a 3D drink you can spin. Visitors pick from the menu and the glass changes.",
+        "features": [
+          "Textured 3D scene up front",
+          "Menu and prices",
+          "Seating areas, hours, and address",
+          "Order button to WhatsApp"
+        ],
+        "price": "From Rp1 million",
+        "demo": "View demo",
+        "cta": "Ask about this design",
+        "wa": "Halo, saya mau tanya desain Kafe.",
+        "thumbAlt": "The cafe website demo on a phone"
+      }
+    ],
     "soon": {
       "title": "Coming soon",
       "text": "The next designs we are preparing.",
@@ -31,10 +52,6 @@
       "cta": "Ask first",
       "wa": "Halo, saya mau tanya desain {n}.",
       "items": [
-        {
-          "id": "kafe",
-          "name": "Cafe"
-        },
         {
           "id": "barbershop",
           "name": "Barbershop"

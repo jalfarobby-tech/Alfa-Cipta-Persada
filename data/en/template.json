@@ -8,21 +8,21 @@
     "featured": {
       "id": "jastip",
       "tag": "Available",
-      "name": "Jastip Design",
-      "text": "An example website for jastip sellers. Buyers browse the catalog, follow the order steps, then chat on WhatsApp.",
+      "name": "Jastip Manager",
+      "text": "An app for jastip businesses. Record orders, build the shopping list, send bills, and track profit from a phone.",
       "features": [
-        "Product catalog with photos and prices",
-        "3-step ordering",
-        "Order rules and shipping schedule",
-        "FAQ and WhatsApp button"
+        "Record orders and payment status",
+        "A shopping list you just tick off",
+        "Receipts and bills ready for WhatsApp",
+        "Owner, recorder, and shopper access"
       ],
-      "price": "From Rp750 thousand",
-      "demo": "View demo",
-      "demoHref": "template/jastip.html",
-      "cta": "Ask about this design",
-      "wa": "Halo, saya mau tanya desain Jastip.",
-      "thumb": "assets/img/template/jastip-thumb.webp",
-      "thumbAlt": "The Jastip template demo on a phone"
+      "price": "Rp1.5–2.5 million",
+      "demo": "View the app",
+      "demoHref": "https://jalfarobby-tech.github.io/Jastip-Manager/",
+      "cta": "Ask about Jastip Manager",
+      "wa": "Halo, saya mau tanya Jastip Manager.",
+      "thumb": "assets/img/template/jastip-manager-hp.webp",
+      "thumbAlt": "Customer list in the Jastip Manager app (sample data)"
     },
     "soon": {
       "title": "Coming soon",

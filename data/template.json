@@ -8,21 +8,21 @@
     "featured": {
       "id": "jastip",
       "tag": "Tersedia",
-      "name": "Desain Jastip",
-      "text": "Contoh website untuk penjual jastip. Pembeli lihat katalog, ikuti cara order, lalu chat WhatsApp.",
+      "name": "Jastip Manager",
+      "text": "Aplikasi untuk usaha jastip. Catat pesanan, susun daftar belanja, kirim tagihan, dan pantau untung dari HP.",
       "features": [
-        "Katalog produk dengan foto dan harga",
-        "Cara order 3 langkah",
-        "Aturan order dan jadwal kirim",
-        "FAQ dan tombol WhatsApp"
+        "Catat pesanan dan status bayar pelanggan",
+        "Daftar belanja tinggal centang",
+        "Nota dan tagihan siap kirim ke WhatsApp",
+        "Akses pemilik, pencatat, dan petugas"
       ],
-      "price": "Mulai Rp750 ribu",
-      "demo": "Lihat demo",
-      "demoHref": "template/jastip.html",
-      "cta": "Tanya desain ini",
-      "wa": "Halo, saya mau tanya desain Jastip.",
-      "thumb": "assets/img/template/jastip-thumb.webp",
-      "thumbAlt": "Tampilan demo template Jastip di HP"
+      "price": "Rp1,5–2,5 juta",
+      "demo": "Lihat aplikasi",
+      "demoHref": "https://jalfarobby-tech.github.io/Jastip-Manager/",
+      "cta": "Tanya Jastip Manager",
+      "wa": "Halo, saya mau tanya Jastip Manager.",
+      "thumb": "assets/img/template/jastip-manager-hp.webp",
+      "thumbAlt": "Daftar pelanggan di aplikasi Jastip Manager (data contoh)"
     },
     "soon": {
       "title": "Segera hadir",

@@ -1473,3 +1473,12 @@ html:has([data-page=tjastip]){scroll-padding-top:76px}
 .pk-more{flex-direction:column;align-items:flex-start;gap:0}
 .pk-more .card-link{margin-top:0}
 @media (min-width:640px){.pk-more{flex-direction:row;align-items:center;gap:6px 18px}}
+
+/* Layanan bagian B: di ponsel jadi daftar ringkas, detail muncul di layar lebar */
+@media (max-width:640px){
+  [data-page=services] .cr-grid .cr-card{display:grid;grid-template-columns:34px minmax(0,1fr) 20px;align-items:center;min-height:56px;padding:6px 0}
+  [data-page=services] .cr-grid .cr-art,[data-page=services] .cr-grid .cr-card p{display:none}
+  [data-page=services] .cr-grid .cr-no{position:static;margin:0;grid-column:1;grid-row:1}
+  [data-page=services] .cr-grid .cr-card h3{grid-column:2;grid-row:1;margin:0;font-size:.82rem}
+  [data-page=services] .cr-grid .cr-card .card-link{grid-column:3;grid-row:1;margin:0;padding:0;font-size:0;gap:0;justify-content:flex-end}
+}

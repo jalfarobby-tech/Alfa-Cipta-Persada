@@ -634,6 +634,7 @@ ${ctaBand(site)}`;
 ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
 
 <section class="section"><div class="container">
+  ${[f, ...(g.more || [])].map((f) => `
   <article class="tp-feature reveal">
     <a class="tp-thumb" href="${esc(url(f.demoHref))}" aria-label="${esc(f.demo)}: ${esc(f.name)}"><img src="${esc(url(f.thumb))}" srcset="${esc(url(f.thumb.replace("-800","-400")))} 400w, ${esc(url(f.thumb))} 800w, ${esc(url(f.thumb.replace("-800","-1200")))} 1200w" sizes="(min-width:860px) 300px, 260px" alt="${esc(f.thumbAlt)}" width="800" height="1694" loading="lazy" decoding="async"></a>
     <div class="tp-body">
@@ -641,10 +642,10 @@ ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
       <h2>${esc(f.name)}</h2>
       <p>${esc(f.text)}</p>
       <ul class="tp-feat">${f.features.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <p class="tp-price"><b>${esc(f.price)}</b></p>
+      ${f.price ? `<p class="tp-price"><b>${esc(f.price)}</b></p>` : ''}
       <div class="btn-row">${button(f.demo, f.demoHref, { ico: 'arrow' })}${button(f.cta, wa(f.wa), { ghost: true, ext: true, ico: 'message' })}</div>
     </div>
-  </article>
+  </article>`).join('')}
 </div></section>
 
 <section class="section section--alt"><div class="container">

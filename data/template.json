@@ -40,10 +40,6 @@
           "name": "Barbershop"
         },
         {
-          "id": "kost",
-          "name": "Kost"
-        },
-        {
           "id": "company-profile",
           "name": "Company Profile UMKM"
         },
@@ -58,7 +54,27 @@
       "text": "Tidak ada yang cocok? Minta dibuatkan sesuai kebutuhan. Harga sesuai kesepakatan.",
       "cta": "Ceritakan kebutuhan Anda",
       "wa": "Halo, saya mau tanya paket Custom."
-    }
+    },
+    "more": [
+      {
+        "id": "kost",
+        "tag": "Tersedia",
+        "name": "Desain Kost",
+        "text": "Contoh website untuk pemilik kost. Calon penghuni pilih kamar dari gambar gedung, hitung biaya, lalu chat WhatsApp.",
+        "features": [
+          "Pilih kamar dari gambar gedung",
+          "Denah tiap tipe kamar",
+          "Kalkulator biaya sewa",
+          "Peta sekitar, FAQ, dan tombol WhatsApp"
+        ],
+        "demo": "Lihat demo",
+        "demoHref": "template/kost-seruni/index.html",
+        "cta": "Tanya desain ini",
+        "wa": "Halo, saya mau tanya desain Kost.",
+        "thumb": "assets/img/template/kost-seruni-thumb.webp",
+        "thumbAlt": "Tampilan demo template Kost di HP"
+      }
+    ]
   },
   "demo": {
     "brand": "TitipKita",

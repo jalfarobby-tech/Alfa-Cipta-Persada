@@ -13,7 +13,7 @@
 
   /* ---------- Helpers ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|template\/|portfolio\.html|contact\.html|blog\/)/;
+  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|template\/(?!kafe)|portfolio\.html|contact\.html|blog\/)/;
   const url = (p) => {
     if (/^(https?:|mailto:|tel:|#)/.test(p)) return p;
     return lang === 'en' && PAGE_ROUTE.test(p) ? `${root}en/${p}` : root + p;
@@ -634,8 +634,8 @@ ${ctaBand(site)}`;
 ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
 
 <section class="section"><div class="container">
-  <article class="tp-feature reveal">
-    <a class="tp-thumb" href="${esc(url(f.demoHref))}" aria-label="${esc(f.demo)}: ${esc(f.name)}"><img src="${esc(url(f.thumb))}" alt="${esc(f.thumbAlt)}" width="780" height="1565" loading="lazy" decoding="async"></a>
+  ${[f, ...(g.more || [])].map((f) => `<article class="tp-feature reveal">
+    <a class="tp-thumb" href="${esc(url(f.demoHref))}" aria-label="${esc(f.demo)}: ${esc(f.name)}"><img src="${esc(url(f.thumb))}" alt="${esc(f.thumbAlt)}" width="780" height="1560" loading="lazy" decoding="async"></a>
     <div class="tp-body">
       <span class="tp-tag">${esc(f.tag)}</span>
       <h2>${esc(f.name)}</h2>
@@ -644,7 +644,7 @@ ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
       <p class="tp-price"><b>${esc(f.price)}</b></p>
       <div class="btn-row">${button(f.demo, f.demoHref, { ico: 'arrow' })}${button(f.cta, wa(f.wa), { ghost: true, ext: true, ico: 'message' })}</div>
     </div>
-  </article>
+  </article>`).join('')}
 </div></section>
 
 <section class="section section--alt"><div class="container">

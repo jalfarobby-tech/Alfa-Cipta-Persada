@@ -13,7 +13,7 @@
 
   /* ---------- Helpers ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|template\/(?!kafe)|portfolio\.html|contact\.html|blog\/)/;
+  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|template\/(?!kafe|kost-seruni)|portfolio\.html|contact\.html|blog\/)/;
   const url = (p) => {
     if (/^(https?:|mailto:|tel:|#)/.test(p)) return p;
     return lang === 'en' && PAGE_ROUTE.test(p) ? `${root}en/${p}` : root + p;
@@ -264,7 +264,7 @@
       .filter((s) => s.url)
       .map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}">${icon(s.icon)}</a>`)
       .join('');
-    $('#site-footer').innerHTML = `<span class="diag diag--tr" aria-hidden="true"></span><div class="container"><div class="footer-grid"><div>${brand(site)}<p class="subbrand">${esc(site.brand.name)}</p><p>${esc(site.brand.acpTagline)}. ${esc(site.brand.fullName)} by ${esc(site.owner.name)}.</p>${site.brand.ciptainNote ? `<p class="ciptain">${esc(site.brand.ciptainNote)}</p>` : ''}${social ? `<div class="social">${social}</div>` : ''}</div><div><h4>${esc(UI.footerMenu)}</h4><ul class="footer-links">${links}</ul></div><div><h4>${esc(UI.footerContact)}</h4><ul class="footer-contact"><li>${icon('mail')}<a href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a></li><li>${icon('message')}<a href="${esc(waLink(site))}" target="_blank" rel="noopener">${esc(site.contact.whatsappDisplay)}</a></li><li>${icon('pin')}<span>${esc(site.contact.location)}</span></li></ul></div></div><div class="footer-bottom"><span>&copy; ${new Date().getFullYear()} ${esc(site.brand.fullName)}. ${esc(UI.rights)}</span><span>${esc(site.brand.tagline)}</span></div></div>`;
+    $('#site-footer').innerHTML = `<span class="diag diag--tr" aria-hidden="true"></span><div class="container"><div class="footer-grid"><div>${brand(site)}<p class="subbrand">${esc(site.brand.name)}</p><p>${esc(site.brand.acpTagline)}. ${esc(site.brand.fullName)} by ${esc(site.owner.name)}.</p>${site.brand.ciptainNote ? `<p class="ciptain">${esc(site.brand.ciptainNote)}</p>` : ''}${social ? `<div class="social">${social}</div>` : ''}</div><div><h3>${esc(UI.footerMenu)}</h3><ul class="footer-links">${links}</ul></div><div><h3>${esc(UI.footerContact)}</h3><ul class="footer-contact"><li>${icon('mail')}<a href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a></li><li>${icon('message')}<a href="${esc(waLink(site))}" target="_blank" rel="noopener">${esc(site.contact.whatsappDisplay)}</a></li><li>${icon('pin')}<span>${esc(site.contact.location)}</span></li></ul></div></div><div class="footer-bottom"><span>&copy; ${new Date().getFullYear()} ${esc(site.brand.fullName)}. ${esc(UI.rights)}</span><span>${esc(site.brand.tagline)}</span></div></div>`;
   }
 
   /* ---------- Halaman: Home ---------- */
@@ -634,14 +634,15 @@ ${ctaBand(site)}`;
 ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
 
 <section class="section"><div class="container">
-  ${[f, ...(g.more || [])].map((f) => `<article class="tp-feature reveal">
-    <a class="tp-thumb" href="${esc(url(f.demoHref))}" aria-label="${esc(f.demo)}: ${esc(f.name)}"><img src="${esc(url(f.thumb))}" alt="${esc(f.thumbAlt)}" width="780" height="1560" loading="lazy" decoding="async"></a>
+  ${[f, ...(g.more || [])].map((f) => `
+  <article class="tp-feature reveal">
+    <a class="tp-thumb" href="${esc(url(f.demoHref))}" aria-label="${esc(f.demo)}: ${esc(f.name)}"><img src="${esc(url(f.thumb))}" srcset="${esc(url(f.thumb.replace("-800","-400")))} 400w, ${esc(url(f.thumb))} 800w, ${esc(url(f.thumb.replace("-800","-1200")))} 1200w" sizes="(min-width:860px) 300px, 260px" alt="${esc(f.thumbAlt)}" width="800" height="1694" loading="lazy" decoding="async"></a>
     <div class="tp-body">
       <span class="tp-tag">${esc(f.tag)}</span>
       <h2>${esc(f.name)}</h2>
       <p>${esc(f.text)}</p>
       <ul class="tp-feat">${f.features.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <p class="tp-price"><b>${esc(f.price)}</b></p>
+      ${f.price ? `<p class="tp-price"><b>${esc(f.price)}</b></p>` : ''}
       <div class="btn-row">${button(f.demo, f.demoHref, { ico: 'arrow' })}${button(f.cta, wa(f.wa), { ghost: true, ext: true, ico: 'message' })}</div>
     </div>
   </article>`).join('')}
@@ -844,12 +845,30 @@ ${ctaBand(site)}`;
       {
         '@type': pm.type, '@id': pageId, url: abs(path), name: document.title, description: metaDesc, inLanguage: inLang,
         isPartOf: { '@id': siteId }, about: { '@id': orgId },
+        dateModified: seo.modified || undefined,
+        speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hero .lead', '.faq-item summary', '.faq-item .faq-a'] },
         primaryImageOfPage: { '@type': 'ImageObject', url: abs(proj ? proj.caseStudy.og : (((seo.pages || {})[page] || {}).ogImage || seo.ogImage)), width: 1200, height: 630 },
         breadcrumb: page === 'home' ? undefined : { '@id': `${abs(path)}#breadcrumb` },
         mainEntity: page === 'about' ? { '@id': personId } : (page === 'portfolio' ? { '@id': `${abs(path)}#projects` } : (post ? { '@id': `${abs(path)}#article` } : (proj ? { '@id': `${abs(path)}#work` } : undefined)))
       }
     ];
 
+    /* Penawaran berharga (hanya harga yang tampil di halaman) */
+    const money = (str) => {
+      const n = [...String(str).matchAll(/(\d+(?:,\d+)?)(?:\s*[–-]\s*(\d+(?:,\d+)?))?\s*(juta|ribu|million|thousand)/gi)][0];
+      if (!n) return null;
+      const mul = /juta|million/i.test(n[3]) ? 1e6 : 1e3, f = (v) => Math.round(parseFloat(v.replace(',', '.')) * mul);
+      return { low: f(n[1]), high: n[2] ? f(n[2]) : undefined };
+    };
+    const pkList = page === 'home' && site.home.packages ? site.home.packages.items : page === 'jastip' && data.jastip && data.jastip.packages ? (data.jastip.packages.items || []) : [];
+    pkList.forEach((p) => {
+      const pr = money(p.price);
+      if (!pr) return;
+      graph.push({
+        '@type': 'Service', '@id': `${abs(path)}#offer-${p.id}`, name: p.name, description: p.text, provider: { '@id': orgId }, areaServed: { '@type': 'Country', name: 'Indonesia' },
+        offers: { '@type': 'Offer', priceCurrency: 'IDR', availability: 'https://schema.org/InStock', url: abs(path), priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'IDR', minPrice: pr.low, maxPrice: pr.high, price: pr.high || /mulai|from|starting/i.test(p.price) ? undefined : pr.low } }
+      });
+    });
     if (page !== 'home') {
       const crumbs = [{ name: UI.breadHome, item: abs(lp) }];
       if (post) crumbs.push({ name: UI.pageNames.blog, item: abs(`${lp}blog/`) });
@@ -1265,10 +1284,26 @@ ${ctaBand(site)}`;
     });
   }
 
+  /* Prefetch halaman tujuan saat disentuh/diarahkan kursor: pindah halaman terasa instan, tanpa membebani muat awal */
+  function setupPrefetch() {
+    if (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''))) return;
+    const seen = new Set();
+    const go = (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.origin !== location.origin || a.target === '_blank' || a.hash && a.pathname === location.pathname) return;
+      if (seen.has(a.pathname)) return;
+      seen.add(a.pathname);
+      const l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.pathname; l.as = 'document';
+      document.head.appendChild(l);
+    };
+    document.addEventListener('pointerover', go, { passive: true });
+    document.addEventListener('touchstart', go, { passive: true });
+  }
+
   /* ---------- Init ---------- */
   async function init() {
     const main = $('#main');
-    const prerendered = !!(main && main.dataset.pre);
+    const prerendered = !!(main && main.dataset.pre) && !/[?&]nopre\b/.test(location.search);
     if (main && !prerendered && page !== 'notfound') {
       document.documentElement.classList.add('js');
       main.setAttribute('aria-busy', 'true');
@@ -1282,10 +1317,11 @@ ${ctaBand(site)}`;
       names.forEach((n, i) => { data[n] = loaded[i]; });
 
       UI = site.ui || {};
-      if (page !== 'tjastip') { renderHeader(site); renderFooter(site); }
+      /* Halaman sudah berisi HTML statis: jangan dirender ulang (LCP cepat, tanpa kedip), cukup pasang interaksi */
+      if (page !== 'tjastip' && !prerendered) { renderHeader(site); renderFooter(site); }
       const render = PAGES[page];
       document.documentElement.classList.add('js');
-      if (render) main.innerHTML = render(data);
+      if (render && !prerendered) main.innerHTML = render(data);
       main.removeAttribute('aria-busy');
       setupImageLoading(main);
       if (page !== 'tjastip') setupHeader();
@@ -1297,6 +1333,7 @@ ${ctaBand(site)}`;
       setupStage();
       setupFlow();
       setupPosterRows();
+      setupPrefetch();
       injectSEO(site, data);
       setupReveal();
       setupMotion();

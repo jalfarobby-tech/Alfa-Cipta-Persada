@@ -1,0 +1,58 @@
+# Alfa Cipta Persada
+
+> Website, sistem order, dashboard, dan otomasi untuk usaha. Harga paket tampil. Dikelola oleh Joanda Alfarobby (Software Developer), Indonesia. Bahasa: Indonesia dan English.
+
+Slogan: Build. Automate. Grow. Kontak: WhatsApp +628197284796, email alfacreativeproject@gmail.com. Harga paket tampil di situs; angka yang berlaku ditulis sebelum pembayaran. Sistem Jastip memakai QRIS statis, bukti bayar dicek manual.
+
+## Paket dan harga awal
+
+- Website Profil: Mulai Rp1 juta. Halaman profil usaha: layanan, kontak, dan tombol WhatsApp. Cepat dibuka di HP.
+- Link Order: Rp750 ribu sekali bayar. Halaman link untuk bio dan grup: WhatsApp, katalog, dan tombol order dalam satu alamat.
+- Sistem Jastip: Rp1,5–2,5 juta sekali bayar. Order, pembayaran QRIS, dan stok jadi satu. Rekap tidak lagi scroll chat.
+- Tim Live: Mulai Rp3 juta. Dashboard tim live selling: sesi live, absensi, keuangan, dan leaderboard.
+- Custom: Sesuai kesepakatan. Website, sistem, atau dashboard sesuai kebutuhan usaha Anda. Fitur dan harga sesuai kesepakatan, ditulis jelas sebelum mulai.
+
+## Halaman utama
+
+- [Alfa Cipta Persada | Website, Sistem Order & Dashboard untuk Usaha](https://alfacipta.my.id/): Website profil mulai Rp1 juta, Link Order Rp750 ribu, Sistem Jastip Rp1,5–2,5 juta. Harga tampil. Tanya dulu lewat WhatsApp.
+- [Layanan Website, Sistem, Aplikasi & Kreatif | Alfa Cipta Persada](https://alfacipta.my.id/services.html): Web development, sistem informasi, aplikasi, dashboard, otomasi, serta layanan kreatif dan branding: identitas visual, desain, motion graphic, dan audio.
+- [Sistem Jastip: Satu Link, Semua Jalan ke Order | Alfa Cipta Persada](https://alfacipta.my.id/sistem-jastip.html): Sistem order untuk usaha jastip: link order, bayar QRIS dengan upload bukti, stok ditahan 24 jam. Rp1,5–2,5 juta sekali bayar. Tanya dulu lewat WhatsApp.
+- [Desain dan Template Website untuk Usaha | Alfa Cipta Persada](https://alfacipta.my.id/template/): Pilih desain website siap pakai untuk usaha: desain jastip mulai Rp750 ribu. Lihat demo, lalu tanya lewat WhatsApp. Nama, foto, dan harga disesuaikan.
+- [Pilihan Karya: Website, Sistem & Kreatif | Alfa Cipta Persada](https://alfacipta.my.id/portfolio.html): Contoh proyek nyata: website, dashboard, sistem, link in bio, dan materi kreatif (poster dan motion graphic) beserta teknologinya.
+- [Creative & Brand Solutions: Branding, Desain & Motion | Alfa Cipta Persada](https://alfacipta.my.id/creative.html): Creative direction, brand identity, graphic design, motion graphics, dan audio production dari Alfa Cipta Persada. Ideas shaped into experiences.
+- [Blog: Panduan Website, Sistem & SEO | Alfa Cipta Persada](https://alfacipta.my.id/blog/): Artikel praktis seputar biaya website, sistem informasi untuk bisnis, dan SEO (Search Engine Optimization) dari Alfa Cipta Persada.
+- [Tentang Joanda Alfarobby | Alfa Cipta Persada](https://alfacipta.my.id/about.html): Kenali Joanda Alfarobby, Software Developer di balik Alfa Cipta Persada: pendekatan kerja, teknologi (MySQL, Supabase, Firebase), dan proyek yang dibangun.
+- [Kontak & Tanya Dulu | Alfa Cipta Persada](https://alfacipta.my.id/contact.html): Tanya website, sistem order, dashboard, atau otomasi lewat WhatsApp atau email. Biasanya dibalas dalam 1x24 jam.
+
+## Layanan
+
+- Web Development: Website usaha yang cepat dibuka di HP dan mudah ditemukan di Google.
+- System Development: Sistem untuk mengurus data, stok, dan pesanan di satu tempat.
+- Application Development: Aplikasi web yang enak dipakai di HP maupun laptop.
+- Business Dashboard: Lihat penjualan dan kinerja tim sekali pandang.
+- Automation: Rekap, laporan, dan pengingat jalan sendiri.
+- Digital Solutions: Bingung mulai dari mana? Kita petakan dulu kebutuhannya.
+
+## Layanan kreatif
+
+- Creative Direction: Arah kreatif jelas sebelum desain dikerjakan.
+- Brand Identity: Logo dan tampilan yang konsisten di semua tempat.
+- Graphic Design: Poster, konten sosmed, dan katalog yang rapi dan mudah dibaca.
+- Motion Graphics: Gerak yang memperjelas pesan, bukan sekadar hiasan.
+- Audio Production: Suara bersih untuk video dan materi promosi.
+- Creative Quality Control: Dicek lagi sebelum tayang: warna, teks, dan suara.
+
+## Artikel
+
+- [Berapa Biaya Membuat Website Company Profile? Ini Faktor yang Menentukan](https://alfacipta.my.id/blog/biaya-membuat-website-company-profile.html): Biaya website company profile berbeda untuk tiap bisnis. Kenali faktor penentu harganya dan apa yang perlu disiapkan sebelum meminta penawaran.
+- [Kapan Bisnis Butuh Sistem Sendiri, Bukan Sekadar Spreadsheet?](https://alfacipta.my.id/blog/kapan-bisnis-butuh-sistem-sendiri.html): Spreadsheet membantu di awal. Kenali tanda bisnis Anda sudah perlu sistem sendiri, dan cara memulainya tanpa langsung membangun yang besar.
+- [Checklist SEO (Search Engine Optimization) untuk Website Baru Sebelum Online](https://alfacipta.my.id/blog/checklist-seo-website-baru.html): Daftar periksa praktis agar website baru lebih mudah ditemukan di Google: judul, deskripsi, kecepatan, tampilan mobile, sitemap, dan Google Search Console.
+
+## Versi English
+
+- https://alfacipta.my.id/en/
+
+## Teknis
+
+- Sitemap: https://alfacipta.my.id/sitemap.xml
+- Teks lengkap: https://alfacipta.my.id/llms-full.txt

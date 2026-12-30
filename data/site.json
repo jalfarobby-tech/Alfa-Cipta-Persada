@@ -485,7 +485,8 @@
         "description": "Demo desain website jastip: katalog, cara order 3 langkah, aturan kirim, dan FAQ. Contoh dengan nama fiktif. Mulai Rp750 ribu.",
         "ogImage": "assets/img/template/og-desain.jpg"
       }
-    }
+    },
+    "modified": "2026-12-30"
   },
   "ui": {
     "lang": "id",

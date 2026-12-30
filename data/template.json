@@ -21,10 +21,55 @@
       "demoHref": "https://jalfarobby-tech.github.io/Jastip-Manager/",
       "cta": "Tanya Jastip Manager",
       "wa": "Halo, saya mau tanya Jastip Manager.",
-      "thumb": "assets/img/template/jastip-manager-hp.webp",
-      "thumbAlt": "Daftar pelanggan di aplikasi Jastip Manager (data contoh)"
+      "thumb": "assets/img/template/jastip-manager-800.webp",
+      "thumbAlt": "Beranda aplikasi Jastip Manager: tugas hari ini dan perkiraan untung bersih (data contoh)"
+    },
+    "soon": {
+      "title": "Segera hadir",
+      "text": "Desain berikutnya yang kami siapkan.",
+      "status": "Segera",
+      "cta": "Tanya dulu",
+      "wa": "Halo, saya mau tanya desain {n}.",
+      "items": [
+        {
+          "id": "barbershop",
+          "name": "Barbershop"
+        },
+        {
+          "id": "company-profile",
+          "name": "Company Profile UMKM"
+        },
+        {
+          "id": "toko-online",
+          "name": "Toko Online"
+        }
+      ]
+    },
+    "custom": {
+      "name": "Custom",
+      "text": "Tidak ada yang cocok? Minta dibuatkan sesuai kebutuhan. Harga sesuai kesepakatan.",
+      "cta": "Ceritakan kebutuhan Anda",
+      "wa": "Halo, saya mau tanya paket Custom."
     },
     "more": [
+      {
+        "id": "kost",
+        "tag": "Tersedia",
+        "name": "Desain Kost",
+        "text": "Contoh website untuk pemilik kost. Calon penghuni pilih kamar dari gambar gedung, hitung biaya, lalu chat WhatsApp.",
+        "features": [
+          "Pilih kamar dari gambar gedung",
+          "Denah tiap tipe kamar",
+          "Kalkulator biaya sewa",
+          "Peta sekitar, FAQ, dan tombol WhatsApp"
+        ],
+        "demo": "Lihat demo",
+        "demoHref": "template/kost-seruni/index.html",
+        "cta": "Tanya desain ini",
+        "wa": "Halo, saya mau tanya desain Kost.",
+        "thumb": "assets/img/template/kost-seruni-thumb.webp",
+        "thumbAlt": "Tampilan demo template Kost di HP"
+      },
       {
         "id": "kafe",
         "demoHref": "template/kafe.html",
@@ -44,38 +89,7 @@
         "wa": "Halo, saya mau tanya desain Kafe.",
         "thumbAlt": "Demo website kafe di HP"
       }
-    ],
-    "soon": {
-      "title": "Segera hadir",
-      "text": "Desain berikutnya yang kami siapkan.",
-      "status": "Segera",
-      "cta": "Tanya dulu",
-      "wa": "Halo, saya mau tanya desain {n}.",
-      "items": [
-        {
-          "id": "barbershop",
-          "name": "Barbershop"
-        },
-        {
-          "id": "kost",
-          "name": "Kost"
-        },
-        {
-          "id": "company-profile",
-          "name": "Company Profile UMKM"
-        },
-        {
-          "id": "toko-online",
-          "name": "Toko Online"
-        }
-      ]
-    },
-    "custom": {
-      "name": "Custom",
-      "text": "Tidak ada yang cocok? Minta dibuatkan sesuai kebutuhan. Harga sesuai kesepakatan.",
-      "cta": "Ceritakan kebutuhan Anda",
-      "wa": "Halo, saya mau tanya paket Custom."
-    }
+    ]
   },
   "demo": {
     "brand": "TitipKita",

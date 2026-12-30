@@ -27,6 +27,17 @@ esc = lambda s: (s or '').replace('&', '&amp;').replace('"', '&quot;').replace('
 def load(p): return json.loads((ROOT / p).read_text(encoding='utf8'))
 def save_json(p, d): (ROOT / p).write_text(json.dumps(d, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
 
+CSS_OUT, JS_OUT = 'assets/css/style.css', 'assets/js/main.js'
+def minify_assets():
+    """Buat salinan minify (style.min.css, main.min.js) untuk produksi. Sumber tetap terbaca. Jika esbuild tak ada, pakai sumber."""
+    global CSS_OUT, JS_OUT
+    import subprocess
+    for src, out in (('assets/css/style.css', 'assets/css/style.min.css'), ('assets/js/main.js', 'assets/js/main.min.js')):
+        r = subprocess.run(['npx', '-y', 'esbuild@0.24.0', src, '--minify', '--legal-comments=none', f'--outfile={out}', '--log-level=error'], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode != 0 or not (ROOT / out).exists():
+            print('! esbuild gagal, pakai sumber tanpa minify:', r.stderr.strip()[:200]); return
+    CSS_OUT, JS_OUT = 'assets/css/style.min.css', 'assets/js/main.min.js'
+
 def asset_ver():   # cache-busting: berubah otomatis saat CSS/JS berubah
     h = hashlib.md5()
     for f in ('assets/css/style.css', 'assets/js/main.js'):
@@ -92,7 +103,7 @@ def shell(d, site):
   <header id="site-header" class="site-header"></header>
   <main id="main"></main>
   <footer id="site-footer" class="site-footer"></footer>
-  <script src="{root}assets/js/main.js?v={asset_ver()}" defer></script>
+  <script src="{root}{JS_OUT}?v={asset_ver()}" defer></script>
 </body>
 </html>
 '''
@@ -117,6 +128,7 @@ def head(site, d, ld=''):
     a(f'<meta name="author" content="{esc(site["owner"]["name"])}">')
     a(f'<meta name="theme-color" content="{site["seo"]["themeColor"]}">')
     a('<meta name="color-scheme" content="dark">')
+    a('<meta name="geo.region" content="ID"><meta name="geo.placename" content="Indonesia"><meta name="content-language" content="' + lang + '">')
     if not noindex:
         a(f'<link rel="canonical" href="{canon}">')
         alts = d.get('altpath') or {lang: cfg['path']}
@@ -141,6 +153,7 @@ def head(site, d, ld=''):
         if og_type == 'article':
             a(f'<meta property="article:published_time" content="{d["published"]}">')
             a(f'<meta property="article:author" content="{esc(site["owner"]["name"])}">')
+        a(f'<link rel="alternate" type="text/plain" href="{base}/llms.txt" title="Ringkasan untuk AI (llms.txt)">')
         a('<meta name="twitter:card" content="summary_large_image">')
         a(f'<meta name="twitter:title" content="{esc(cfg["title"])}">')
         a(f'<meta name="twitter:description" content="{esc(cfg["description"])}">')
@@ -155,7 +168,7 @@ def head(site, d, ld=''):
     for w in (400, 500):
         if (ROOT / f'assets/fonts/poppins-latin-{w}-normal.woff2').exists():
             a(f'<link rel="preload" href="{pre}assets/fonts/poppins-latin-{w}-normal.woff2" as="font" type="font/woff2" crossorigin>')
-    a(f'<link rel="stylesheet" href="{pre}assets/css/style.css?v={asset_ver()}">')
+    a(f'<link rel="stylesheet" href="{pre}{CSS_OUT}?v={asset_ver()}">')
     if ld: a(f'<script type="application/ld+json" data-ld="1">{ld}</script>')
     return '<head>\n  ' + '\n  '.join(L) + '\n</head>'
 
@@ -166,7 +179,8 @@ def write_head(sites, d, ld=''):
     html = path.read_text(encoding='utf8')
     new = head(sites[d['lang']], d, ld)
     html = re.sub(r'<head>.*?</head>', lambda m: new, html, count=1, flags=re.S)
-    html = re.sub(r'(assets/js/main\.js)(\?v=[0-9a-f]+)?"', lambda m: m.group(1) + '?v=' + asset_ver() + '"', html)
+    html = re.sub(r'assets/js/main(?:\.min)?\.js(?:\?v=[0-9a-f]+)?"', lambda m: JS_OUT + '?v=' + asset_ver() + '"', html)
+    html = re.sub(r'assets/css/style(?:\.min)?\.css(?:\?v=[0-9a-f]+)?"', lambda m: CSS_OUT + '?v=' + asset_ver() + '"', html)
     path.write_text(html, encoding='utf8')
 
 def write_sitemap_robots(sites, defs, blogs, products):
@@ -189,8 +203,52 @@ def write_sitemap_robots(sites, defs, blogs, products):
             links += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{base}/{d["altpath"]["id"]}"/>\n'
         body += f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lastmod}</lastmod>\n    <priority>{pr}</priority>\n{links}  </url>\n"
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + body + '</urlset>\n', encoding='utf8')
-    robots = 'User-agent: *\nAllow: /\n' + ('' if products.get('enabled') else 'Disallow: /products/\n') + f'\nSitemap: {base}/sitemap.xml\n'
+    dis = '' if products.get('enabled') else 'Disallow: /products/\n'
+    ai = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User',
+          'Google-Extended', 'Applebot-Extended', 'Bingbot', 'DuckDuckBot', 'CCBot', 'Meta-ExternalAgent', 'Amazonbot', 'cohere-ai']
+    robots = '# Semua mesin pencari dan asisten AI boleh membaca situs ini. Ringkasan untuk AI: /llms.txt\n'
+    robots += 'User-agent: *\nAllow: /\n' + dis + '\n'
+    for bot in ai: robots += f'User-agent: {bot}\nAllow: /\n' + dis + '\n'
+    robots += f'Sitemap: {base}/sitemap.xml\n'
     (ROOT / 'robots.txt').write_text(robots, encoding='utf8')
+
+def write_llms(sites, blogs, projects):
+    """llms.txt (ringkas) dan llms-full.txt (lengkap) dari data JSON, untuk mesin jawaban AI (GEO/AEO)."""
+    s = sites['id']; base = s['url'].rstrip('/'); b = s['brand']; o = s['owner']; c = s['contact']
+    sv = load('data/services.json'); faq = load('data/faq.json'); js = load('data/jastip.json'); tp = load('data/template.json')
+    wa = '+' + re.sub(r'\D', '', str(c['whatsapp']))
+    pk = s['home'].get('packages', {}).get('items', [])
+    L = [f"# {b['fullName']}", '',
+         f"> {b['description']} Dikelola oleh {o['name']} ({o['role']}), Indonesia. Bahasa: Indonesia dan English.", '',
+         f"Slogan: {b['tagline']} Kontak: WhatsApp {wa}, email {c['email']}. Harga paket tampil di situs; angka yang berlaku ditulis sebelum pembayaran. Sistem Jastip memakai QRIS statis, bukti bayar dicek manual.", '']
+    L += ['## Paket dan harga awal', '']
+    L += [f"- {p['name']}: {p['price']}{(' ' + p['unit']) if p.get('unit') else ''}. {p['text']}" for p in pk]
+    L += ['', '## Halaman utama', '']
+    for d_ in ('', 'services.html', 'sistem-jastip.html', 'template/', 'portfolio.html', 'creative.html', 'blog/', 'about.html', 'contact.html'):
+        for d in PAGES_INDEX:
+            if d['cfg']['path'] == d_ and d['lang'] == 'id':
+                L.append(f"- [{d['cfg']['title']}]({base}/{d_}): {d['cfg']['description']}")
+    L += ['', '## Layanan', '']
+    for x in sv['services']: L.append(f"- {x['title']}: {x['short']}")
+    L += ['', '## Layanan kreatif', '']
+    for x in sv.get('creative', {}).get('items', []): L.append(f"- {x['title']}: {x.get('short') or x.get('description', '')}")
+    L += ['', '## Artikel', '']
+    for p in blogs['id']['posts']: L.append(f"- [{p['title']}]({base}/blog/{p['id']}.html): {p['description']}")
+    L += ['', '## Versi English', '', f"- {base}/en/", '', '## Teknis', '', f"- Sitemap: {base}/sitemap.xml", f"- Teks lengkap: {base}/llms-full.txt", '']
+    (ROOT / 'llms.txt').write_text('\n'.join(L), encoding='utf8')
+
+    F = L[:L.index('## Halaman utama')]
+    F += ['## Pertanyaan yang sering muncul', '']
+    for q in faq['items']: F += [f"### {q['q']}", q['a'], '']
+    F += ['## Detail layanan', '']
+    for x in sv['services']:
+        F += [f"### {x['title']}", x['description'], '', *[f"- {f}" for f in x.get('features', [])], '']
+    F += ['## Cara kerja', '']
+    for st in sv.get('process', []): F.append(f"{st['step']}. {st['title']}: {st['text']}")
+    F += ['', '## Proyek', '']
+    for p in projects['id']['projects']: F.append(f"- {p['title']}: {p['summary']}")
+    F += ['', f"Sumber: {base}/", '']
+    (ROOT / 'llms-full.txt').write_text('\n'.join(F), encoding='utf8')
 
 def prerender(defs):
     try:
@@ -207,9 +265,9 @@ def prerender(defs):
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1280, 'height': 900})
         for d in defs:
             if not d['ld']: continue
-            pg.goto(f"http://127.0.0.1:{port}/{d['file']}"); pg.wait_for_selector('#main .section, #main .hero, #main .page-hero, #main .tj-hero', timeout=8000)
+            pg.goto(f"http://127.0.0.1:{port}/{d['file']}?nopre=1"); pg.wait_for_selector('#main .section, #main .hero, #main .page-hero, #main .tj-hero', timeout=8000)
             pg.wait_for_function("document.querySelector('script[data-ld]')", timeout=8000)
-            out[d['key'] + '|' + d['lang']] = pg.evaluate("""() => ({
+            out[d['key'] + '|' + d['lang']] = pg.evaluate("""() => (document.querySelectorAll('.img-loading').forEach(i => i.classList.remove('img-loading')), {
               header: document.querySelector('#site-header').innerHTML,
               main: document.querySelector('#main').innerHTML,
               footer: document.querySelector('#site-footer').innerHTML,
@@ -232,9 +290,11 @@ def main():
     ap.add_argument('--prerender', action='store_true', help='tanam konten statis ke HTML (butuh Playwright)')
     a = ap.parse_args()
 
+    minify_assets()
     site0 = load('data/site.json'); products = load('data/products.json')
     if a.domain: site0['url'] = a.domain.rstrip('/')
     site0['owner']['photoPublished'] = (ROOT / site0['owner']['photo']).exists()   # foto profil otomatis terdeteksi
+    site0.setdefault('seo', {})['modified'] = datetime.date.today().isoformat()
     save_json('data/site.json', site0)
     sites = {l: load_lang('site', l) for l in LANGS}
     blogs = {l: load_lang('blog', l) for l in LANGS}
@@ -249,7 +309,9 @@ def main():
             if f.name != 'index.html' and rel not in keep: f.unlink()
 
     for d in defs: write_head(sites, d)              # tahap 1: head bersih (tanpa JSON-LD lama)
+    global PAGES_INDEX; PAGES_INDEX = defs
     write_sitemap_robots(sites, defs, blogs, products)
+    write_llms(sites, blogs, projects)
     if a.prerender:
         pre = prerender(defs)
         for d in defs:

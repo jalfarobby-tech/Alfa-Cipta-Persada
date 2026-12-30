@@ -1,0 +1,127 @@
+# Alfa Cipta Persada
+
+> Website, sistem order, dashboard, dan otomasi untuk usaha. Harga paket tampil. Dikelola oleh Joanda Alfarobby (Software Developer), Indonesia. Bahasa: Indonesia dan English.
+
+Slogan: Build. Automate. Grow. Kontak: WhatsApp +628197284796, email alfacreativeproject@gmail.com. Harga paket tampil di situs; angka yang berlaku ditulis sebelum pembayaran. Sistem Jastip memakai QRIS statis, bukti bayar dicek manual.
+
+## Paket dan harga awal
+
+- Website Profil: Mulai Rp1 juta. Halaman profil usaha: layanan, kontak, dan tombol WhatsApp. Cepat dibuka di HP.
+- Link Order: Rp750 ribu sekali bayar. Halaman link untuk bio dan grup: WhatsApp, katalog, dan tombol order dalam satu alamat.
+- Sistem Jastip: Rp1,5–2,5 juta sekali bayar. Order, pembayaran QRIS, dan stok jadi satu. Rekap tidak lagi scroll chat.
+- Tim Live: Mulai Rp3 juta. Dashboard tim live selling: sesi live, absensi, keuangan, dan leaderboard.
+- Custom: Sesuai kesepakatan. Website, sistem, atau dashboard sesuai kebutuhan usaha Anda. Fitur dan harga sesuai kesepakatan, ditulis jelas sebelum mulai.
+
+## Pertanyaan yang sering muncul
+
+### Berapa lama pengerjaannya?
+Tergantung paket dan seberapa cepat bahan dari Anda siap. Perkiraan waktu kami tulis sebelum Anda bayar.
+
+### Berapa biayanya?
+Website Profil mulai Rp1 juta. Link Order Rp750 ribu. Sistem Jastip Rp1,5–2,5 juta. Tim Live mulai Rp3 juta. Lihat bagian Paket di beranda. Kebutuhan di luar paket masuk Custom. Harga sesuai kesepakatan, ditulis jelas sebelum mulai.
+
+### Saya diajari sampai bisa pakai, atau ditinggal begitu saja?
+Kami tunjukkan cara pakainya ke Anda dan tim setelah selesai.
+
+### Sistemnya jadi milik saya?
+Sistem dibuat untuk usaha Anda. Soal siapa memegang kode dan desain, kami tulis jelas sebelum mulai.
+
+### Biaya tahunannya apa saja?
+Umumnya domain, dibayar tiap tahun ke penyedia domain. Kalau sistemnya butuh hosting atau database berbayar, kami sebutkan sebelum Anda setuju.
+
+### Bisa revisi?
+Bisa. Jumlah revisi disepakati di awal. Perubahan di luar itu dihitung terpisah.
+
+### Bagaimana cara bayarnya?
+Bertahap: uang muka dulu, lunas setelah selesai dan Anda setujui. Kesepakatannya kami tulis di awal.
+
+### Bisa dibuka nyaman di HP?
+Bisa. Semua dibuat untuk layar HP dulu, lalu diuji di beberapa ukuran layar sebelum tayang.
+
+### Domain dan hosting atas nama siapa?
+Kami sarankan atas nama Anda, supaya kendali tetap di tangan Anda. Kami bantu belinya dan memasangnya.
+
+### Bagaimana dengan keamanan data?
+Ada login, pembagian akses per peran, dan aturan keamanan database. Data hanya terbuka untuk yang berhak.
+
+### Perlu siapkan apa sebelum chat?
+Cukup tujuan Anda dan contoh referensi kalau ada. Belum punya konsep juga tidak apa-apa.
+
+### Setelah tayang, kalau ada masalah?
+Masalah dari hasil kerja kami, kami bantu perbaiki dalam periode yang disepakati. Perawatan rutin dan fitur baru dibahas terpisah.
+
+### Bagaimana mulainya?
+Chat WhatsApp atau isi halaman kontak. Tanya dulu, gratis.
+
+## Detail layanan
+
+### Web Development
+Calon pelanggan buka website, langsung bisa chat atau order.
+
+- Desain responsif mobile-first
+- SEO (Search Engine Optimization) & performa cepat
+- Mudah diperbarui
+- Siap deploy ke hosting/domain
+
+### System Development
+Dibuat mengikuti cara kerja Anda, bukan sebaliknya.
+
+- Manajemen data & pengguna
+- Role & hak akses
+- Laporan otomatis
+- Arsitektur yang mudah dikembangkan
+
+### Application Development
+Fokusnya cepat, sederhana, dan dipakai setiap hari.
+
+- Web app & PWA
+- Antarmuka sederhana
+- Integrasi layanan pihak ketiga
+- Dukungan perangkat mobile
+
+### Business Dashboard
+Angka dari data Anda, tampil rapi dan mudah dibaca.
+
+- Grafik & KPI
+- Filter dan ekspor data
+- Sinkronisasi data
+- Tampilan ringkas untuk pimpinan
+
+### Automation
+Kurangi kerja salin-tempel dan salah ketik.
+
+- Otomasi laporan & rekap
+- Integrasi Google Sheets/WhatsApp
+- Notifikasi terjadwal
+- Skrip & workflow custom
+
+### Digital Solutions
+Kami bantu pilih mana yang perlu lebih dulu, termasuk produk pendukung seperti kartu NFC.
+
+- Konsultasi kebutuhan
+- Perencanaan & roadmap
+- Produk digital pendukung
+- Pendampingan setelah rilis
+
+## Cara kerja
+
+01. Ngobrol: Ceritakan tujuan dan kebutuhan Anda.
+02. Rencana: Kami tulis lingkup, biaya, dan perkiraan waktu.
+03. Pengerjaan: Dikerjakan bertahap. Anda dapat kabar tiap tahap.
+04. Uji & rilis: Dicoba di berbagai HP dan layar, lalu tayang di domain Anda.
+05. Setelah tayang: Ada yang error dari hasil kerja kami? Kami bantu perbaiki.
+
+## Proyek
+
+- jastipkuy: Poster Promosi Halaman Order: Dua poster feed untuk halaman order jastipkuy dan titipkuyy. Satu menunjukkan bahwa halaman itu dipakai bisnis sungguhan, satu lagi menjelaskan fungsi tiap tautan lewat anotasi.
+- Dashboard Tim Live Selling: Sistem internal untuk memantau karyawan live selling: sesi live, absensi, keuangan, leaderboard, dan notifikasi real-time.
+- KOMPAK: Kompres Foto & Olah PDF: Situs 25 alat gratis untuk kompres foto, gabung PDF, Word ke PDF, dan lainnya. Berjalan di perangkat pengguna, tanpa upload dan tanpa daftar.
+- Jastip Manager: Aplikasi untuk mengelola usaha jastip dari HP: daftar belanja per toko, status bayar pelanggan, dan nota yang dikirim lewat WhatsApp.
+- Invoice Generator: Pembuat invoice di browser: isi item, diskon, pajak, dan DP, lalu simpan sebagai PDF atau salin pesan WhatsApp. Data tetap di perangkat Anda.
+- Website Agensi Live Commerce: Website perusahaan agensi live commerce: layanan, tim, brand partner, dan lowongan. Cepat dibuka di HP dan sudah dioptimalkan untuk Google.
+- Joanda Alfarobby: Website Profil Pribadi: Website profil satu halaman untuk menampilkan proyek, keahlian, dan sertifikat. Tanpa framework, jadi ringan dan cepat dibuka.
+- Website Kost Al-Madinah: Website kost putri dua unit di Mendalo, Jambi: fasilitas, peta lokasi per unit, dan tombol WhatsApp ke masing-masing pengelola.
+- Form Lamaran Kerja Online: Form lamaran kerja yang diisi bertahap. Berkas diunggah lewat form dan datanya masuk otomatis ke spreadsheet.
+- Link in Bio: jastipkuy & titipkuyy: Halaman link-in-bio untuk dua brand jastip: order WhatsApp, grup promo, TikTok, dan Instagram dalam satu halaman.
+
+Sumber: https://alfacipta.my.id/

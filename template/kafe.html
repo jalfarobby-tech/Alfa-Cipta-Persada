@@ -4,12 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kedai Teduh, contoh desain website kafe | Alfa Cipta Persada</title>
-<meta name="description" content="Contoh website kafe: menu 3D, pesan lewat WhatsApp, denah ruang, dan jam buka.">
+<meta name="description" content="Contoh website kafe: menu 3D, pesan lewat WhatsApp, pilihan tempat duduk, dan jam buka.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#B04A1C">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="../assets/template/kafe/img/aren.webp">
-<link rel="preload" as="font" type="font/woff2" href="../assets/template/kafe/fonts/bricolage-grotesque-latin-800-normal.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/template/kafe/kafe.css">
 </head>
 <body>
@@ -37,10 +35,12 @@
     </div>
   </div></section>
   <section class="room" id="ruang"><div class="wrap">
-    <h2>Tempat duduk</h2>
-    <div class="spots" role="group" aria-label="Pilih sudut"><button type="button" aria-pressed="true" data-z="1" data-x="50" data-y="50" data-t="Satu ruang, tiga pilihan duduk.">Semua</button><button type="button" aria-pressed="false" data-z="2" data-x="68" data-y="54" data-t="Bar: empat kursi, pas untuk mampir sebentar.">Bar</button><button type="button" aria-pressed="false" data-z="2" data-x="40" data-y="68" data-t="Meja: dua kursi per meja, enak buat ngobrol.">Meja</button><button type="button" aria-pressed="false" data-z="2.1" data-x="22" data-y="46" data-t="Bangku jendela: paling terang, ada colokan.">Jendela</button></div>
-    <div class="view"><img id="room" src="../assets/template/kafe/img/ruang.webp" alt="Ruang Kedai Teduh: bar, dua meja, dan bangku dekat jendela" width="1331" height="1144" loading="lazy"></div>
-    <p id="roomtext" aria-live="polite">Satu ruang, tiga pilihan duduk.</p>
+    <h2>Pilih tempat duduk</h2>
+    <p class="lead">Kalau minum di sini, pilihanmu ikut terkirim bersama pesanan.</p>
+    <div class="place">
+      <div class="view" id="view"><img src="../assets/template/kafe/img/bar.webp" alt="Empat kursi di bar Kedai Teduh, mesin espresso, dan rak gelas" data-v="bar" width="1080" height="810" decoding="async" loading="lazy" class="on"><img src="../assets/template/kafe/img/meja.webp" alt="Meja bundar dengan dua kursi di dekat dinding bata" data-v="meja" width="1080" height="810" decoding="async" loading="lazy"><img src="../assets/template/kafe/img/jendela.webp" alt="Bangku empuk panjang di bawah jendela besar" data-v="jendela" width="1080" height="810" decoding="async" loading="lazy"></div>
+      <fieldset class="seats"><legend class="sr">Tempat duduk</legend><label class="seat"><input type="radio" name="seat" value="Bar" data-v="bar" checked><span><b>Bar</b><small>4 kursi</small><em>Pas untuk mampir sebentar sambil lihat kopi diseduh.</em></span></label><label class="seat"><input type="radio" name="seat" value="Meja" data-v="meja"><span><b>Meja</b><small>2 meja berdua</small><em>Enak untuk ngobrol berdua.</em></span></label><label class="seat"><input type="radio" name="seat" value="Jendela" data-v="jendela"><span><b>Jendela</b><small>Bangku panjang</small><em>Sudut paling terang, ada colokan.</em></span></label></fieldset>
+    </div>
   </div></section>
   <section class="visit" id="lokasi"><div class="wrap">
     <h2>Alamat dan jam</h2>

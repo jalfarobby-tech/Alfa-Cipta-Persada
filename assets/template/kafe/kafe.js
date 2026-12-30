@@ -2,13 +2,22 @@
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const rp = (n) => 'Rp' + n.toLocaleString('id-ID');
 
-  /* foto utama mengikuti minuman yang dipilih */
+  /* warna, foto, dan teks halaman depan mengikuti minuman yang dipilih */
+  let now = 'aren';
   $$('.picks button').forEach((b) => b.addEventListener('click', () => {
+    const d = b.dataset; now = d.k;
     $$('.picks button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    $$('#shot img').forEach((i) => { const on = i.dataset.k === b.dataset.k; if (on) i.loading = 'eager'; i.classList.toggle('on', on); });
-    $('#tag span').textContent = b.dataset.label;
-    $('#tag b').textContent = b.dataset.price;
+    $$('#shot img').forEach((i) => { const on = i.dataset.k === d.k; if (on) i.loading = 'eager'; i.classList.toggle('on', on); });
+    document.documentElement.style.setProperty('--hero', d.bg);
+    document.documentElement.style.setProperty('--on', d.fg);
+    $('meta[name=theme-color]').content = d.bg;
+    $('#nowname').textContent = d.name;
+    $('#nowtext').textContent = d.text;
+    $('#nowprice').textContent = rp(+d.price);
   }));
+  $('#add').addEventListener('click', () => {
+    $(`.step[data-id="${now}"] button[data-d="1"]`).click();
+  });
 
   /* keranjang: jumlah, total, dan pesan WhatsApp */
   const qty = {};

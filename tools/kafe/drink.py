@@ -1,34 +1,9 @@
 import sys; sys.path.insert(0,__file__.rsplit('/',1)[0]); from lib import *
 kind,out,w,h,spl=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5])
 reset()
-wood=noisy('wood','3a1f10','8a5530',scale=(0.35,5,5),nscale=3.2,rough=0.33,bump=0.25,coat=0.25)
-for i in range(-4,5): box((14,0.86,0.3),(random.uniform(-1,1),i*0.875,-0.15),wood,0.015)
-# latar: dinding plester, rak, botol, tanaman, lampu (buram karena depth of field)
-box((24,0.4,14),(0,9,3),noisy('wall','1f3a30','2b4d40',nscale=1.4,rough=0.9),0)
-shelf=noisy('shelf','4a2a17','6e4326',scale=(0.4,4,4),rough=0.5)
-for z in (1.5,3.4):
-    box((11,0.9,0.14),(1.5,8.4,z),shelf)
-    x=-3.6
-    while x<6.5:
-        k=random.random(); c=random.choice(['e7ddc8','a8552f','d8a23a','274f40','cfc4ae'])
-        hh=random.uniform(0.45,0.95)
-        if k<0.55: lathe([(0,0),(0.24,0),(0.26,0.1),(0.26,hh*0.75),(0.1,hh),(0,hh)],mat('jar',c,0.25,coat=0.5),(x,8.3,z+0.07),32)
-        else: lathe([(0,0),(0.2,0),(0.3,0.38),(0.27,0.4),(0,0.36)],mat('cup',c,0.3),(x,8.3,z+0.07),32)
-        x+=random.uniform(0.6,1.0)
-leaf=mat('leaf','2f5d34',0.45)
-def plant(cx,cy,cz,n,spread):
-    for i in range(n):
-        d=Vector((random.gauss(0,spread),random.gauss(0,spread*0.6),random.gauss(0,spread)))
-        o=sphere(0.28,Vector((cx,cy,cz))+d,leaf,(1,0.55,0.12),2); o.rotation_euler=(random.uniform(-1,1),random.uniform(-1,1),random.uniform(0,6))
-plant(-4.6,6.6,2.4,140,0.62); lathe([(0,0),(0.55,0),(0.75,1.2),(0,1.2)],mat('pot','a8552f',0.7),(-4.6,6.6,0),40)
-for x,z in [(-2.2,4.6),(2.6,5.0),(5.2,4.2),(-5.4,5.2),(0.6,5.6)]: sphere(0.13,(x,6.5,z),mat('bulb','ffd9a0',0.5,emit='ffc170',estr=45))
-# properti meja
-bean=mat('bean','2e170b',0.32,coat=0.2)
-for x,y in [(-1.55,-0.5),(-1.85,-0.15),(-1.5,-0.02),(1.7,-0.75),(-2.0,-0.65)]:
-    a=random.uniform(0,6); o=sphere(0.14,(x,y,0.075),bean,(1.25,0.88,0.56),4); o.rotation_euler.z=a
-    tube([(x-0.15*math.cos(a),y-0.15*math.sin(a),0.14),(x,y,0.158),(x+0.15*math.cos(a),y+0.15*math.sin(a),0.14)],0.012,mat('gr','120803',0.8))
-aren=noisy('aren','5a2c0e','8f511f',nscale=9,rough=0.6,bump=0.9)
-for p,r in [((1.75,0.35,0.19),0.4),((2.2,0.05,0.19),1.1),((1.95,0.22,0.56),0.8)]: box((0.42,0.42,0.38),p,aren,0.09,(0,0,r))
+def catcher():
+    o=box((30,30,0.3),(0,0,-0.151),mat('floor','808080',1),0); o.is_shadow_catcher=True
+catcher()
 ICED=kind in ('aren','pandan','jeruk')
 if ICED:
     H=2.55
@@ -41,7 +16,7 @@ if ICED:
     lathe([(rad(H)+0.022*math.cos(t),H+0.022*math.sin(t)) for t in [i*math.pi/6 for i in range(13)]],mat('lip','eef8f4',0.02,trans=1))
     lathe([(0,0.04),(0.6,0.04),(0.62,0.15),(0,0.165)],mat('base','ffffff',0.02,trans=1,ior=1.45))
     def liquid(name,stops,seed):
-        m=mat(name,'ffffff',0.22); nt=m.node_tree;N=nt.nodes;L=nt.links;b=N['Principled BSDF']
+        m=mat(name,'ffffff',0.42); nt=m.node_tree;N=nt.nodes;L=nt.links;b=N['Principled BSDF']
         g=N.new('ShaderNodeNewGeometry'); sx=N.new('ShaderNodeSeparateXYZ'); no=N.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=2.6; no.inputs['Detail'].default_value=7; no.inputs['Distortion'].default_value=1.4
         add=N.new('ShaderNodeMath'); add.operation='MULTIPLY_ADD'; add.inputs[1].default_value=1.5; add.inputs[2].default_value=-0.75
         su=N.new('ShaderNodeMath'); su.operation='ADD'; dv=N.new('ShaderNodeMath'); dv.operation='DIVIDE'; dv.inputs[1].default_value=2.2
@@ -113,13 +88,14 @@ else:
             a=random.uniform(0,6.283); r=random.triangular(0.55,0.98,0.95); sphere(random.uniform(0.008,0.028),(r*math.cos(a),r*math.sin(a),1.3),fo,(1,1,0.6),1)
 # cahaya jendela dari kiri, dengan bayangan daun
 gobo=mat('gobo','101010',1)
-for i in range(70):
+for i in range(0):
     o=sphere(0.34,(-7+random.gauss(0,1.5),-1+random.gauss(0,1.8),7+random.gauss(0,0.9)),gobo,(1,0.5,0.08),1); o.rotation_euler=(random.uniform(-1,1),random.uniform(-1,1),random.uniform(0,6)); o.visible_camera=False; o.visible_glossy=False; o.visible_transmission=False
-light('SUN',(-9,-2,9),4.2,'ffd2a0',1.2,(0,0,1))
+light('SUN',(-6,-5,10),3.6,'ffe0bc',14,(0,0,1))
 light('AREA',(-5,-3,3.5),260,'fff0dd',3,(0,0,1.4))
 light('AREA',(5,-1,2.5),110,'bcd8ff',2,(0,0,1.4))
 light('AREA',(1.5,3.5,4.5),300,'ffc98a',2,(0,0,1.2))
 light('AREA',(0,3,7),500,'ffcf95',4,(0,8,2))
 tz=1.62 if ICED else 0.85
-camera((0,-11.2,4.3 if ICED else 5.0),(0,0,tz),85,fstop=0.28,focus=(0,-0.75,tz))
-render(out,w,h,spl,world='2a2019')
+camera((0,-11.2,4.3 if ICED else 5.0),(0,0,tz),92)
+bpy.context.scene.cycles.film_transparent_glass=True
+render(out,w,h,spl,world='8a7a6a',wstr=0.7,transparent=True)

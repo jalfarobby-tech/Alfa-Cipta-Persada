@@ -1,4 +1,73 @@
+# Semua mesin pencari dan asisten AI boleh membaca situs ini. Ringkasan untuk AI: /llms.txt
 User-agent: *
+Allow: /
+Disallow: /products/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /products/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /products/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /products/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /products/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /products/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /products/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /products/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /products/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /products/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /products/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /products/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /products/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /products/
+
+User-agent: CCBot
+Allow: /
+Disallow: /products/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /products/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /products/
+
+User-agent: cohere-ai
 Allow: /
 Disallow: /products/
 

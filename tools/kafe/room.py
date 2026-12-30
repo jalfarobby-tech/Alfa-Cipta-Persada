@@ -11,12 +11,12 @@ leaf=[mat('lf%d'%i,c,0.5) for i,c in enumerate(['2f6b37','3f7f3a','24542d'])]
 clay=mat('clay','b0603a',0.75)
 # alas dan lantai tegel
 box((10.4,10.4,0.7),(0,0,-0.36),noisy('base','151210','241e19',rough=0.8),0.08)
-t1=mat('t1','e3dcc8',0.3,coat=0.4); t2=mat('t2','1f5345',0.3,coat=0.4); t3=mat('t3','d49a2c',0.35)
-for i in range(10):
-    for j in range(10):
-        x,y=-4.5+i,-4.5+j; a=(i+j)%2
-        box((0.985,0.985,0.08),(x,y,0.02),t1,0.012)
-        o=lathe([(0,0),(0.3,0),(0.3,0.006),(0,0.006)],t2 if a else t3,(x,y,0.062),4 if a else 24)
+planks=[noisy('fl%d'%i,c1,c2,scale=(0.5,6,6),nscale=2.2,rough=0.3,bump=0.12,coat=0.25) for i,(c1,c2) in enumerate([('6a3f20','a9713f'),('744824','b47c48'),('5e371c','9a6436'),('7d5029','bd8752')])]
+for j in range(20):
+    y=-4.75+j*0.5; x=-5.0-random.uniform(0,1.8)
+    while x<5.0:
+        ln=random.uniform(1.8,3.2); x0,x1=max(x,-5.0),min(x+ln,5.0); x+=ln
+        if x1-x0>0.05: box((x1-x0-0.012,0.488,0.08),((x0+x1)/2,y,0.02),random.choice(planks),0.008)
 # dinding belakang (y=5) dan kiri (x=-5)
 box((10.4,0.35,5.6),(0,5.15,2.8),wall,0.03); box((0.35,10.4,5.6),(-5.15,0,2.8),plaster,0.03)
 # panel bata di dinding kiri
@@ -78,12 +78,15 @@ def text(body,loc,size,m,rot=(math.radians(90),0,0),ext=0.02):
     cu=bpy.data.curves.new('t','FONT'); cu.body=body; cu.size=size; cu.align_x='CENTER'; cu.extrude=ext; cu.bevel_depth=0.004
     o=bpy.data.objects.new('t',cu); o.location=loc; o.rotation_euler=rot; link(o,m); return o
 chalk=mat('chalk','e8e2d2',0.9)
-text('MENU',(-2.6,4.83,4.0),0.3,chalk)
-for i,l in enumerate(['kopi susu aren   22','latte            25','tubruk           12','pandan latte     24','kopi jeruk       23']): text(l,(-2.6,4.83,3.55-i*0.24),0.15,chalk)
+def label(body,x,z,size,align):
+    o=text(body,(x,4.82,z),size,chalk,ext=0.004); o.data.bevel_depth=0; o.data.align_x=align
+label('MENU',-2.6,4.02,0.3,'CENTER')
+for i,(n,hg) in enumerate([('Gula aren','22'),('Latte','25'),('Tubruk','12'),('Pandan','24'),('Jeruk','23')]):
+    z=3.62-i*0.255; label(n,-3.37,z,0.19,'LEFT'); label(hg,-1.83,z,0.19,'RIGHT')
 text('Kedai Teduh',(1.2,4.95,4.55),0.62,mat('neon','ffd08a',0.4,emit='ffb45e',estr=7))
 # lampu gantung
 shade=mat('sh','1a3d32',0.3,0.5,coat=0.5)
-for x in (-0.9,0.9,2.7):
+for x in (0.9,2.7):
     tube([(x,2.3,6.2),(x,2.3,4.0),(x,2.3,3.75)],0.012,black)
     lathe([(0.04,0.34),(0.12,0.32),(0.38,0),(0.35,0),(0.1,0.27),(0.02,0.29)],shade,(x,2.3,3.45),40)
     sphere(0.11,(x,2.3,3.52),mat('bl','ffd9a0',0.4,emit='ffbe70',estr=25))

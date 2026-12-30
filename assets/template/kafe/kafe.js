@@ -35,7 +35,8 @@
     $('#count').textContent = `${n} item`;
     $('#total').textContent = rp(sum);
     const mode = $('input[name=mode]:checked').value;
-    cart.href = 'https://wa.me/628197284796?text=' + encodeURIComponent(`Halo, saya coba demo Kedai Teduh.\n${lines.join('\n')}\nTotal: ${rp(sum)}\n${mode}`);
+    const seat = mode === 'Minum di sini' ? `, tempat: ${$('input[name=seat]:checked').value}` : '';
+    cart.href = 'https://wa.me/628197284796?text=' + encodeURIComponent(`Halo, saya coba demo Kedai Teduh.\n${lines.join('\n')}\nTotal: ${rp(sum)}\n${mode}${seat}`);
   };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.step button'); if (!b) return;
@@ -45,13 +46,10 @@
   });
   $$('input[name=mode]').forEach((r) => r.addEventListener('change', update));
 
-  /* dekatkan satu sudut ruangan */
-  const room = $('#room');
-  $$('.spots button').forEach((b) => b.addEventListener('click', () => {
-    $$('.spots button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    const z = +b.dataset.z, x = +b.dataset.x, y = +b.dataset.y;
-    room.style.transform = `translate(${(50 - x) * z * (z > 1 ? 1 : 0)}%, ${(50 - y) * z * (z > 1 ? 1 : 0)}%) scale(${z})`;
-    $('#roomtext').textContent = b.dataset.t;
+  /* pemandangan mengikuti tempat duduk yang dipilih */
+  $$('input[name=seat]').forEach((r) => r.addEventListener('change', () => {
+    $$('#view img').forEach((i) => { const on = i.dataset.v === r.dataset.v; if (on) i.loading = 'eager'; i.classList.toggle('on', on); });
+    update();
   }));
 
   /* status buka, waktu Jambi (WIB) */

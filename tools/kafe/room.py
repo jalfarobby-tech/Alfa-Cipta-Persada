@@ -25,7 +25,16 @@ for r in range(13):
         y=-0.2+c*0.56+(0.28 if r%2 else 0)
         box((0.1,0.52,0.2),(-4.93,y,0.22+r*0.23),random.choice(brick),0.025)
 # jendela di dinding kiri, cahaya sore
-box((0.12,2.9,2.7),(-4.95,-2.6,2.7),mat('sky','ffd9a0',0.5,emit='ffc98a',estr=3.2),0)
+def luar():
+    # pemandangan luar jendela: pepohonan buram dan langit sore
+    m=mat('sky','ffd9a0',0.5,emit='ffc98a',estr=2.4); nt=m.node_tree; N=nt.nodes; L=nt.links; bs=N['Principled BSDF']
+    tc=N.new('ShaderNodeTexCoord'); n=N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=1.1; n.inputs['Detail'].default_value=7; n.inputs['Roughness'].default_value=0.7
+    rp=N.new('ShaderNodeValToRGB'); e=rp.color_ramp.elements; e[0].position=0.25; e[0].color=hexc('6e7f4e'); e[1].position=0.75; e[1].color=hexc('ffe6bd')
+    k=e.new(0.5); k.color=hexc('d9c690')
+    L.new(tc.outputs['Object'],n.inputs['Vector']); L.new(n.outputs['Fac'],rp.inputs[0]); L.new(rp.outputs[0],bs.inputs['Emission Color'])
+    bs.inputs['Base Color'].default_value=(0,0,0,1)
+    return m
+box((0.12,2.9,2.7),(-4.95,-2.6,2.7),luar(),0)
 for dy in (-1.45,0,1.45): box((0.2,0.09,2.8),(-4.86,-2.6+dy,2.7),dark,0.01)
 for dz in (-1.37,0,1.37): box((0.2,3.0,0.09),(-4.86,-2.6,2.7+dz),dark,0.01)
 box((0.55,3.2,0.14),(-4.72,-2.6,1.24),wood,0.02)
@@ -35,7 +44,8 @@ def plant(x,y,z,s,n=90,h=1.0):
         d=Vector((random.gauss(0,0.22*s),random.gauss(0,0.22*s),0.55*s+abs(random.gauss(0,0.42*s*h))))
         o=sphere(0.17*s,Vector((x,y,z))+d,random.choice(leaf),(1,0.55,0.1),2); o.rotation_euler=(random.uniform(-0.9,0.9),random.uniform(-0.9,0.9),random.uniform(0,6))
 plant(-4.72,-3.6,1.31,0.55,40,0.6); plant(-4.72,-1.6,1.31,0.45,30,0.5)
-plant(-4.1,4.1,0.06,1.7,220,1.5); plant(4.3,4.2,0.06,1.3,150,1.3); plant(-4.3,-4.3,0.06,1.2,120,1.1)
+plant(-4.1,4.1,0.06,1.7,220,1.5); plant(4.3,4.2,0.06,1.3,150,1.3); plant(-4.3,-4.6,0.06,1.2,120,1.1)
+plant(-4.4,1.3,0.06,1.1,110,1.0)
 # bar
 for i in range(26): box((0.17,0.12,1.55),(-1.9+i*0.21,1.95,0.84),wood,0.05)
 box((5.5,1.05,1.55),(0.72,2.55,0.84),dark,0.02)
@@ -118,12 +128,24 @@ for (x,y) in [(-2.4,-1.3),(1.9,-2.5)]:
     table(x,y); chair(x-1.15,y,math.radians(90)); chair(x+1.15,y,math.radians(-90))
 # karpet, bangku panjang
 box((3.2,2.6,0.02),(1.9,-2.5,0.07),noisy('rug','7a2f1e','a8482c',nscale=30,rough=1,bump=0.6),0.01)
-box((0.8,2.6,0.45),(-4.55,1.9,0.29),wood,0.04)
-for i in range(3): box((0.7,0.8,0.18),(-4.55,1.05+i*0.85,0.6),noisy('cush','c98a22','e0a532',nscale=40,rough=0.95,bump=0.5),0.08)
+box((0.85,2.9,0.6),(-4.5,-2.6,0.36),wood,0.04)
+for i in range(3): box((0.75,0.84,0.2),(-4.5,-3.5+i*0.9,0.75),noisy('cush','c98a22','e0a532',nscale=40,rough=0.95,bump=0.5),0.08)
 # cahaya
 light('SUN',(-9,-6,8),3.0,'ffc88a',2,(0,0,0))
 light('AREA',(-4.3,-2.6,3.0),220,'ffc58a',2.4,(2,-2,0))
 light('AREA',(8,-8,9),550,'cfe0ff',7,(0,0,1))
 light('AREA',(0,0,9),260,'ffe6c4',6,(0,0,0))
-camera((17,-20,17),(0,0,2.0),ortho=15.6)
-render(out,w,h,spl,world='223830',wstr=0.55,transparent=True)
+view=sys.argv[5] if len(sys.argv)>5 else 'iso'
+if view=='iso':
+    camera((17,-20,17),(0,0,2.0),ortho=15.6)
+    render(out,w,h,spl,world='223830',wstr=0.55,transparent=True)
+else:
+    # pemandangan setinggi mata untuk tiap tempat duduk
+    loc,tgt,lens,fokus={'bar':((-2.9,-3.6,3.1),(0.9,2.4,1.85),34,(0.5,1.3,1.2)),
+        'meja':((1.0,-4.6,3.2),(-2.7,-0.7,1.45),36,(-2.4,-1.3,1.4)),
+        'jendela':((0.3,-5.4,3.0),(-4.6,-2.3,1.75),38,(-4.2,-2.6,1.3))}[view]
+    # tembok samping agar tepi gambar tidak kosong
+    box((0.35,14,7),(6.6,0,3.5),wall,0.03); box((14,0.35,7),(0,-7.4,3.5),wall,0.03)
+    light('AREA',(1.5,-3,5.2),130,'ffd9ad',4,(-1,0,0))
+    camera(loc,tgt,lens,fstop=0.5,focus=fokus)
+    render(out,w,h,spl,world='5a4636',wstr=0.6,exposure=0.25)

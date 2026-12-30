@@ -20,7 +20,7 @@ html = re.sub(r'src="\.\./assets/template/kafe/img/(\w+)\.webp"', r'data-img="\1
 loader = ('const GAMBAR = ' + json.dumps(imgs) + ';\n'
           'document.querySelectorAll("img[data-img]").forEach((i) => { i.src = GAMBAR[i.dataset.img]; });\n')
 
-html = re.sub(r'<link rel="icon"[^>]*>\n', '', html)
+html = re.sub(r'<link rel="(icon|preload)"[^>]*>\n', '', html)
 html = html.replace('<link rel="stylesheet" href="../assets/template/kafe/kafe.css">', f'<style>\n{css}</style>')
 html = html.replace('href="./"', f'href="{site}template/"')
 html = html.replace('<script src="../assets/template/kafe/kafe.js" defer></script>',

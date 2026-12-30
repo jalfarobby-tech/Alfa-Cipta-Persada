@@ -41,15 +41,52 @@ if ICED:
         s=random.choice([0.008,0.01,0.012,0.012,0.017,0.026]) 
         sphere(s,(r*math.cos(a),r*math.sin(a),z),drop,(1,1,1.15),1)
     if kind=='jeruk':
-        peel=noisy('peel','e8780a','ff9a1a',nscale=30,rough=0.4,bump=0.4); pulp=noisy('pulp','ffab2a','ffd060',nscale=14,rough=0.2)
-        c=Vector((-0.86,-0.1,2.55))
-        for rr,d,m in [(0.46,0.11,peel),(0.4,0.13,mat('pith','fff0cf',0.5)),(0.36,0.14,pulp)]:
-            o=lathe([(0,-d/2),(rr,-d/2),(rr,d/2),(0,d/2)],m,c,64); o.rotation_euler=(math.radians(90),0,math.radians(18))
-            for p in o.data.polygons: p.use_smooth=False
+        import numpy as np
+        N_=512; yy,xx=np.mgrid[0:N_,0:N_]; u,v=(xx-256)/256,(yy-256)/256; r=np.hypot(u,v); an=np.arctan2(v,u)
+        rng=np.random.default_rng(3)
+        def noise(nx,ny,a,b):
+            g=rng.random((ny+2,nx+2)); fx,fy=a%nx,np.clip(b,0,ny); i,j=fx.astype(int),fy.astype(int); tx,ty=fx-i,fy-j
+            return (g[j,i]*(1-tx)+g[j,(i+1)%nx]*tx)*(1-ty)+(g[j+1,i]*(1-tx)+g[j+1,(i+1)%nx]*tx)*ty
+        def c(h): return np.array([int(h[i:i+2],16)/255 for i in (0,2,4)]+[1])
+        col=np.zeros((N_,N_,4)); col[:]=c('e96f06')
+        def paint(m,k):
+            m=np.clip(m,0,1)[...,None]; col[:]=col*(1-m)+c(k)*m
+        paint((.95-r)/.02,'fbe6b8'); paint((.87-r)/.02,'f7990f')
+        fib=noise(150,9,(an+math.pi)/6.2832*150,r*9)
+        col[...,:3]*=(.72+.62*fib)[...,None]
+        paint((fib-.72)*3*(r<.82),'ffd36a')
+        wob=(noise(30,8,(an+math.pi)/6.2832*30,r*8)-.5)*.05
+        seg=np.abs(((an+wob/(r+.2))/(6.2832/9))%1-.5)*(6.2832/9)*r
+        paint((seg-(.5*6.2832/9*r-.016))/.008*(r<.87),'fbdc9c')
+        paint((.15-r+wob)/.05,'f9e3b0')
+        col[...,:3]=np.clip(col[...,:3],0,1); col[...,3]=1
+        img=bpy.data.images.new('slice',N_,N_); img.pixels.foreach_set(col.astype(np.float32).ravel()); img.pack()
+        m=mat('slice','ffffff',0.22); nt=m.node_tree; N=nt.nodes; L=nt.links; bs=N['Principled BSDF']
+        t=N.new('ShaderNodeTexImage'); t.image=img; t.extension='EXTEND'
+        tc=N.new('ShaderNodeTexCoord'); mp=N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.5/.47,.5/.47,1); mp.inputs['Location'].default_value=(.5,.5,0)
+        L.new(tc.outputs['Object'],mp.inputs[0]); L.new(mp.outputs[0],t.inputs['Vector']); L.new(t.outputs['Color'],bs.inputs['Base Color'])
+        L.new(t.outputs['Color'],bs.inputs['Emission Color']); bs.inputs['Emission Strength'].default_value=0.12
+        bp=N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=0.6; bp.inputs['Distance'].default_value=0.04
+        L.new(t.outputs['Color'],bp.inputs['Height']); L.new(bp.outputs[0],bs.inputs['Normal'])
+        o=lathe([(0,-.05),(.455,-.05),(.47,-.035),(.47,.035),(.455,.05),(0,.05)],m,(-0.86,-0.12,2.56),96)
+        o.rotation_euler=(math.radians(90),math.radians(9),math.radians(16))
     if kind=='pandan':
-        pl=mat('pl','3f7a2c',0.4)
-        for dx,tip in [(-0.2,(-1.05,0.1,3.5)),(-0.05,(-0.55,0.3,3.8))]:
-            tube([(dx-0.2,0.2,1.9),((dx-0.45),0.2,2.8),tip],0.035,pl)
+        pl=noisy('pl','2f6a22','5b9a36',scale=(9,9,0.6),nscale=3,rough=0.38,coat=0.3)
+        def blade(p0,p1,p2,wd,tw):
+            V=[];F=[];n=40
+            P=[Vector(p0),Vector(p1),Vector(p2)]
+            for i in range(n+1):
+                t=i/n; c=P[0]*(1-t)**2+P[1]*2*t*(1-t)+P[2]*t*t
+                w=wd*min(1,(1-t)*2.6)**0.8
+                side=Vector((math.cos(tw+t*0.7),math.sin(tw+t*0.7),0))
+                fold=Vector((0,-0.45*w,0))
+                V+= [c-side*w,c+fold,c+side*w]
+            for i in range(n):
+                k=i*3; F+=[(k,k+1,k+4,k+3),(k+1,k+2,k+5,k+4)]
+            me=bpy.data.meshes.new('leaf'); me.from_pydata(V,[],F); me.update()
+            o=bpy.data.objects.new('leaf',me); link(o,pl); smooth(o)
+        blade((-0.15,0.2,1.7),(-0.45,0.15,3.0),(-1.05,0.0,3.65),0.14,0.25)
+        blade((-0.05,0.3,1.7),(-0.2,0.35,3.3),(-0.48,0.3,4.0),0.12,-0.35)
 else:
     cer=noisy('cer','e9e2d2','f4efe4',nscale=40,rough=0.16,coat=0.6,pos=(0.3,0.55))
     lathe([(0,0.02),(0.95,0.02),(1.5,0.17),(1.57,0.24),(1.5,0.265),(1.05,0.13),(0,0.13)],cer)
@@ -60,21 +97,30 @@ else:
         img=bpy.data.images.new('art',512,512); px=[]
         def lin(h): return [int(h[i:i+2],16)/255 for i in (0,2,4)]+[1]
         base,edge,milk=lin('a9672f'),lin('6b3514'),lin('f6e8d2')
-        def mix(a,b,t):
-            t=max(0.0,min(1.0,t)); return [a[i]*(1-t)+b[i]*t for i in range(4)]
-        def heart(u,v,s,cy):
-            x,y=u/s,(v-cy)/s
-            return (x*x+y*y-1)**3-x*x*y**3
-        for y in range(512):
-            for x in range(512):
-                u,v=(x-256)/256,(y-256)/256; r=math.hypot(u,v)
-                c=mix(base,edge,(r-0.74)/0.22)
-                wob=0.008*math.sin(9*math.atan2(v,u))
-                # hati tiga lapis
-                for s,cy,col in ((0.56,-0.02,milk),(0.44,0.0,base),(0.35,0.01,milk)):
-                    c=mix(c,col,0.5-heart(u+wob,v,s,cy)*14)
-                px.extend(c)
-        img.pixels=px; img.pack()
+        import numpy as np
+        yy,xx=np.mgrid[0:512,0:512]; u,v=(xx-256)/256,(yy-256)/256
+        rng=np.random.default_rng(5)
+        def noise(n):
+            g=rng.random((n+2,n+2)); fx,fy=xx*n/512,yy*n/512; i,j=fx.astype(int),fy.astype(int); tx,ty=fx-i,fy-j
+            tx,ty=tx*tx*(3-2*tx),ty*ty*(3-2*ty)
+            return (g[j,i]*(1-tx)+g[j,i+1]*tx)*(1-ty)+(g[j+1,i]*(1-tx)+g[j+1,i+1]*tx)*ty
+        n1,n2,n3=noise(9)-.5,noise(24)-.5,noise(120)-.5
+        u2,v2=u+.05*n1+.022*n2,v+.05*noise(11)-.025+.022*n2
+        col=np.zeros((512,512,4)); col[:]=base
+        def paint(mask,c,k=1.0):
+            m=np.clip(mask,0,1)[...,None]*k; col[:]=col*(1-m)+np.array(c)*m
+        r=np.hypot(u2,v2); paint((r-.66)/.3,edge)
+        def heart(s,cx,cy):
+            x,y=(u2-cx)/s,(v2-cy)/(s*.92)
+            return np.clip(.5-((x*x+y*y-1)**3-x*x*y**3)*3.2,0,1)
+        # tiga tumpuk: dua sabit lalu hati kecil di ujung
+        for sz,cy,cut in ((.50,-.22,.13),(.38,.12,.10)):
+            paint(heart(sz,0,cy)*(1-heart(sz*.86,0,cy+cut)),milk,.95)
+        paint(heart(.23,0,.42),milk,.95)
+        paint(1-np.abs(u2)/.018-((v2<-.6)|(v2>.5))*9,milk,.8)
+        col[...,:3]=np.clip(col[...,:3]*(1+.16*n3[...,None]+.10*n2[...,None]),0,1); col[...,3]=1
+        px=col.astype(np.float32).ravel()
+        img.pixels.foreach_set(px); img.pack()
         t=N.new('ShaderNodeTexImage'); t.image=img; t.extension='EXTEND'
         tc=N.new('ShaderNodeTexCoord'); mp=N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(0.5/0.99,0.5/0.99,1); mp.inputs['Location'].default_value=(0.5,0.5,0)
         L.new(tc.outputs['Object'],mp.inputs[0]); L.new(mp.outputs[0],t.inputs['Vector']); L.new(t.outputs['Color'],b.inputs['Base Color'])

@@ -36,13 +36,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1{font-size:clamp(2.5rem,11.5vw,5.6rem);margin-top:12px}
 .copy p{margin:10px auto 0;max-width:30ch}
 .stage{grid-area:stage;position:relative;width:100%;max-width:440px;aspect-ratio:4/5;margin-top:-18px}
-.stage::before{content:"";position:absolute;left:12%;right:12%;top:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.34),transparent)}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(24px) scale(.96);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .stage img.on{opacity:1;transform:none}
-.picks{grid-area:picks;position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-width:420px}
-.picks button{padding:0;aspect-ratio:1;border-radius:50%;border:3px solid color-mix(in srgb,currentColor 35%,transparent);background:var(--c);overflow:hidden;transition:transform .2s,border-color .2s}
-.picks button[aria-pressed=true]{border-color:var(--on);transform:translateY(-6px)}
-.picks img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform:scale(1.35)}
+.picks{grid-area:picks;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%;max-width:440px}
+.picks button{display:grid;justify-items:center;padding:4px 2px 8px;border:2px solid transparent;border-radius:16px;background:color-mix(in srgb,currentColor 12%,transparent);transition:background-color .2s,transform .2s}
+.picks button[aria-pressed=true]{background:var(--milk);color:var(--espresso);transform:translateY(-4px)}
+.picks img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 56%}
+.picks span{font-size:.72rem;font-weight:600;line-height:1.2;white-space:nowrap}
 .now{grid-area:now;margin-top:20px}
 .now h2{font-size:1.7rem}
 .now p{margin-top:4px;min-height:1.6em}
@@ -63,10 +63,11 @@ h1{font-size:clamp(2.5rem,11.5vw,5.6rem);margin-top:12px}
 .card:last-child>img{width:46%}
 .card:last-child .info{padding:14px 14px 14px 0}
 .step{display:flex;align-items:center;margin-left:auto}
-.step button{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:none;font-size:1.4rem;line-height:1}
+.step button{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:none;display:grid;place-items:center}
+.step svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 .step button[data-d="1"]{background:var(--f,var(--espresso));border-color:var(--f,var(--espresso));color:var(--c,#fff)}
 .step button[data-d="-1"],.step output{display:none}
-.step.has button[data-d="-1"]{display:block}
+.step.has button[data-d="-1"]{display:grid}
 .step.has output{display:block;min-width:28px;text-align:center;font-weight:600}
 .side{margin-top:48px}
 .foods{margin-top:12px}

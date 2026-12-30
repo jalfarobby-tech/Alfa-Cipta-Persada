@@ -1,0 +1,4 @@
+# Render gambar demo kafe (Blender sebagai modul Python)
+# pip install bpy
+# python drink.py aren|latte|tubruk|pandan|jeruk hasil.png 900 1125 72
+# python room.py ruang.png 1500 1390 64

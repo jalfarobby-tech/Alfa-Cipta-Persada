@@ -31,12 +31,12 @@
         "thumb": "assets/img/template/kafe-hp.webp",
         "tag": "Tersedia",
         "name": "Desain Kafe 3D",
-        "text": "Website kafe dengan minuman 3D yang bisa diputar. Pengunjung pilih menu, gelasnya ikut berubah.",
+        "text": "Website kafe dengan gambar 3D. Pengunjung lihat minuman, susun pesanan, lalu kirim lewat WhatsApp.",
         "features": [
-          "Adegan 3D bertekstur di halaman depan",
-          "Daftar menu dan harga",
-          "Sudut tempat, jam buka, dan alamat",
-          "Tombol pesan lewat WhatsApp"
+          "Foto minuman dan ruangan dari render 3D",
+          "Menu dengan total pesanan otomatis",
+          "Pesanan terkirim ke WhatsApp",
+          "Status buka, jam, dan alamat"
         ],
         "price": "Mulai Rp1 juta",
         "demo": "Lihat demo",

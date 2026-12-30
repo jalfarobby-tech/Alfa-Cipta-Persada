@@ -31,12 +31,12 @@
         "thumb": "assets/img/template/kafe-hp.webp",
         "tag": "Available",
         "name": "3D Cafe Design",
-        "text": "A cafe website with a 3D drink you can spin. Visitors pick from the menu and the glass changes.",
+        "text": "A cafe website with 3D-rendered images. Visitors browse drinks, build an order, and send it on WhatsApp.",
         "features": [
-          "Textured 3D scene up front",
-          "Menu and prices",
-          "Seating areas, hours, and address",
-          "Order button to WhatsApp"
+          "3D-rendered drinks and room view",
+          "Menu with an automatic order total",
+          "Orders sent to WhatsApp",
+          "Open status, hours, and address"
         ],
         "price": "From Rp1 million",
         "demo": "View demo",

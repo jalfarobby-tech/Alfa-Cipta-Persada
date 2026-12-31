@@ -185,7 +185,7 @@ dialog[open]{animation:naik .34s cubic-bezier(.2,.8,.2,1)}
 @keyframes dari-kiri{from{translate:-48px 0;opacity:0}}
 .seq ol{list-style:none}
 .seq li{position:relative}
-.seq img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.seq img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .seq p{position:absolute;left:0;bottom:24px;display:grid;justify-items:start}
 .seq b{background:var(--putih);padding:4px 12px 2px var(--pad);font:900 clamp(2.6rem,12vw,6.5rem)/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em}
 .seq span{background:var(--tinta);color:var(--putih);padding:8px 14px 8px var(--pad);font-weight:600}
@@ -201,7 +201,10 @@ dialog[open]{animation:naik .34s cubic-bezier(.2,.8,.2,1)}
   .seq.jalan img{position:absolute;right:0;top:0;width:60%;clip-path:inset(calc((1 - var(--t,0)) * 100%) 0 0 0);scale:none}
   .seq.jalan p{bottom:42%;translate:-32px 0;opacity:0;transition:translate .5s,opacity .35s}
   .seq.jalan .on p{translate:0 0;opacity:1}
-  .seq:not(.jalan) ol{display:grid;grid-template-columns:repeat(3,1fr)}
+  .seq:not(.jalan) ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .seq:not(.jalan) b{font-size:2.6rem;padding-left:16px}
+  .seq:not(.jalan) span{padding-left:16px}
+  .seq:not(.jalan) p{translate:none;opacity:1;bottom:24px}
 }
 @supports(animation-timeline:view()){
   .shots img{animation:geser linear both;animation-timeline:view(block)}

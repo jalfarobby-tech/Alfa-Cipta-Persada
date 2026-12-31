@@ -22,7 +22,9 @@
       "cta": "Tanya Jastip Manager",
       "wa": "Halo, saya mau tanya Jastip Manager.",
       "thumb": "assets/img/template/jastip-manager-800.webp",
-      "thumbAlt": "Beranda aplikasi Jastip Manager: tugas hari ini dan perkiraan untung bersih (data contoh)"
+      "thumbAlt": "Beranda aplikasi Jastip Manager: tugas hari ini dan perkiraan untung bersih (data contoh)",
+      "cat": "app",
+      "preview": "assets/img/template/pv-jastip"
     },
     "soon": {
       "title": "Segera hadir",
@@ -64,7 +66,9 @@
         "cta": "Tanya desain ini",
         "wa": "Halo, saya mau tanya desain Kost.",
         "thumb": "assets/img/template/kost-seruni-thumb.webp",
-        "thumbAlt": "Tampilan demo template Kost di HP"
+        "thumbAlt": "Tampilan demo template Kost di HP",
+        "cat": "kost",
+        "preview": "assets/img/template/pv-kost"
       },
       {
         "id": "kafe",
@@ -83,7 +87,9 @@
         "demo": "Lihat demo",
         "cta": "Tanya desain ini",
         "wa": "Halo, saya mau tanya desain Kafe.",
-        "thumbAlt": "Demo website kafe di HP"
+        "thumbAlt": "Demo website kafe di HP",
+        "cat": "kafe",
+        "preview": "assets/img/template/pv-kafe"
       },
       {
         "id": "barber",
@@ -103,7 +109,9 @@
         "thumb": "assets/img/template/barber-jaya-800.webp",
         "thumbW": 800,
         "thumbH": 1731,
-        "thumbAlt": "Layar kasir demo Barbershop di HP: dua layanan masuk nota, total Rp85.000 (data contoh)"
+        "thumbAlt": "Layar kasir demo Barbershop di HP: dua layanan masuk nota, total Rp85.000 (data contoh)",
+        "cat": "jasa",
+        "preview": "assets/img/template/pv-barber"
       },
       {
         "id": "kopi-pagi",
@@ -122,9 +130,22 @@
         "demo": "Lihat demo",
         "cta": "Tanya desain ini",
         "wa": "Halo, saya mau tanya desain Kafe Papan Menu.",
-        "thumbAlt": "Tampilan demo Kafe Papan Menu di HP"
+        "thumbAlt": "Tampilan demo Kafe Papan Menu di HP",
+        "cat": "kafe",
+        "preview": "assets/img/template/pv-kopi-pagi"
       }
-    ]
+    ],
+    "filters": {
+      "all": "Semua",
+      "app": "Aplikasi",
+      "kafe": "Kafe",
+      "kost": "Kost",
+      "jasa": "Jasa",
+      "view": "Lihat",
+      "order": "Pesan",
+      "empty": "Belum ada desain di kategori ini.",
+      "label": "Kategori desain"
+    }
   },
   "demo": {
     "brand": "TitipKita",

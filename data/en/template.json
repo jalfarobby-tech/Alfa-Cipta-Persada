@@ -22,7 +22,9 @@
       "cta": "Ask about Jastip Manager",
       "wa": "Halo, saya mau tanya Jastip Manager.",
       "thumb": "assets/img/template/jastip-manager-800.webp",
-      "thumbAlt": "Jastip Manager home screen: tasks for today and estimated net profit (sample data)"
+      "thumbAlt": "Jastip Manager home screen: tasks for today and estimated net profit (sample data)",
+      "cat": "app",
+      "preview": "assets/img/template/pv-jastip"
     },
     "more": [
       {
@@ -39,7 +41,9 @@
         "demo": "View demo",
         "cta": "Ask about this design",
         "wa": "Halo, saya mau tanya desain Kost.",
-        "thumbAlt": "The boarding house demo website on a phone"
+        "thumbAlt": "The boarding house demo website on a phone",
+        "cat": "kost",
+        "preview": "assets/img/template/pv-kost"
       },
       {
         "id": "kafe",
@@ -58,7 +62,9 @@
         "demo": "View demo",
         "cta": "Ask about this design",
         "wa": "Halo, saya mau tanya desain Kafe.",
-        "thumbAlt": "The cafe website demo on a phone"
+        "thumbAlt": "The cafe website demo on a phone",
+        "cat": "kafe",
+        "preview": "assets/img/template/pv-kafe"
       },
       {
         "id": "barber",
@@ -74,7 +80,9 @@
         "demo": "View demo",
         "cta": "Ask about this design",
         "wa": "Halo, saya mau tanya desain Barbershop.",
-        "thumbAlt": "The demo till screen on a phone: two services on the receipt, total Rp85,000 (sample data)"
+        "thumbAlt": "The demo till screen on a phone: two services on the receipt, total Rp85,000 (sample data)",
+        "cat": "jasa",
+        "preview": "assets/img/template/pv-barber"
       },
       {
         "id": "kopi-pagi",
@@ -93,7 +101,9 @@
         "demo": "View demo",
         "cta": "Ask about this design",
         "wa": "Halo, saya mau tanya desain Kafe Papan Menu.",
-        "thumbAlt": "The menu board cafe demo on a phone"
+        "thumbAlt": "The menu board cafe demo on a phone",
+        "cat": "kafe",
+        "preview": "assets/img/template/pv-kopi-pagi"
       }
     ],
     "soon": {
@@ -122,6 +132,17 @@
       "text": "Nothing fits? Ask us to build it around your needs. Price by agreement.",
       "cta": "Tell us what you need",
       "wa": "Halo, saya mau tanya paket Custom."
+    },
+    "filters": {
+      "all": "All",
+      "app": "App",
+      "kafe": "Cafe",
+      "kost": "Boarding house",
+      "jasa": "Services",
+      "view": "View",
+      "order": "Order",
+      "empty": "No designs in this category yet.",
+      "label": "Design categories"
     }
   },
   "demo": {

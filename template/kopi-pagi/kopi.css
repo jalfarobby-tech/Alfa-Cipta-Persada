@@ -176,7 +176,7 @@ dialog[open]{animation:naik .34s cubic-bezier(.2,.8,.2,1)}
   .row .qty,.row .habis{grid-column:3;grid-row:1/3;align-self:center;margin:0 0 0 12px;justify-self:end;min-width:136px;justify-content:flex-end}
   .row .habis{justify-content:center}
 }
-.list,.info,.board-head{overflow-x:clip}
+.hero,.list,.info,.board-head{overflow-x:clip}
 .barista{animation:singkap 1s cubic-bezier(.7,0,.2,1) both}
 @keyframes singkap{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
 .brand{animation:dari-kanan .6s .5s cubic-bezier(.2,.8,.2,1) both}

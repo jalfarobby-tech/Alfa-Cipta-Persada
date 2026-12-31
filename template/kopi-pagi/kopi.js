@@ -117,6 +117,23 @@
     $$('.slip').forEach((s, i) => s.animate([9, -6, 3.5, -1.5, 0].map((r) => ({ transform: `rotate(${r}deg)` })), { duration: 1300, delay: i * 70, easing: 'ease-out', fill: 'backwards' }));
   }), { threshold: 0.35 }).observe($('.rail'));
 
+  /* bagian halaman meluncur masuk saat terlihat */
+  if (!calm) {
+    const from = new Map();
+    const io = new IntersectionObserver((es) => es.filter((x) => x.isIntersecting).forEach((x, i) => {
+      const el = x.target;
+      io.unobserve(el);
+      el.style.opacity = '';
+      el.animate([{ opacity: 0, transform: from.get(el) }, { opacity: 1, transform: 'none' }], { duration: 650, delay: i * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    }), { rootMargin: '0px 0px -6% 0px' });
+    const enter = (sel, how) => $$(sel).forEach((el, i) => { from.set(el, how(i)); el.style.opacity = '0'; io.observe(el); });
+    enter('.info div', (i) => `translateX(${i % 2 ? 48 : -48}px)`);
+    enter('.board-head, .group h2', () => 'translateX(-72px)');
+    enter('.rail li', () => 'translateY(-48px)');
+    enter('.shots img', () => 'translateX(96px) rotate(3deg)');
+    enter('.row', (i) => `translateX(${i % 2 ? 72 : -72}px)`);
+  }
+
   update();
   setInterval(update, 60000);
 })();

@@ -1500,3 +1500,77 @@ html:has([data-page=tjastip]){scroll-padding-top:76px}
   .tp-body .btn-row{flex-direction:column;align-items:stretch}
   .tp-body .btn-row .btn{width:100%;justify-content:center}
 }
+
+/* ========== Tampilan laptop / desktop (>=1100px): tata letak multi-kolom, bukan versi HP yang dilebarkan ========== */
+@media (min-width:1100px){
+  .section-head{max-width:780px;margin-bottom:56px}
+  .section-head h2{font-size:clamp(1.9rem,2.3vw,2.55rem)}
+  .section-head p{font-size:1.05rem;max-width:62ch}
+  body[data-page] .section{padding-block:clamp(88px,8vw,132px)}
+
+  /* Paket: kartu berjajar */
+  .pk-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;border-top:0}
+  .pk-cards .pk-row{grid-column:span 2;display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:34px 30px 30px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));transition:border-color .3s,transform .3s var(--ease),background .3s}
+  .pk-cards .pk-row:hover{border-color:rgba(255,255,255,.4);transform:translateY(-4px)}
+  .pk-cards .pk-row:nth-child(4):nth-last-child(2),.pk-cards .pk-row:nth-child(5):last-child{grid-column:span 3}
+  .pk-cards:has(.pk-row:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pk-cards:has(.pk-row:nth-child(4):last-child) .pk-row{grid-column:span 1}
+  .pk-cards .pk-main h3{font-size:.95rem;margin-bottom:12px}
+  .pk-cards .pk-main p{max-width:none;font-size:.95rem;line-height:1.7}
+  .pk-cards .pk-price{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+  .pk-cards .pk-price b{font-size:clamp(1.6rem,1.9vw,2.1rem)}
+  .pk-cards .pk-go{justify-self:stretch}
+  .pk-cards .pk-go .btn{width:100%;justify-content:center}
+
+  /* Daftar layanan beranda: 3 kartu per baris */
+  body[data-page] .svc-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  body[data-page] .svc-list .service-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:230px;padding:32px 30px 28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));transition:border-color .3s,transform .3s var(--ease)}
+  body[data-page] .svc-list .service-card:hover{border-color:rgba(255,255,255,.4);transform:translateY(-4px)}
+  body[data-page] .svc-list .service-card::before{font-size:.78rem;margin:0}
+  body[data-page] .svc-list .service-card h3{font-size:1.02rem}
+  body[data-page] .svc-list .service-card p{margin:0;font-size:.95rem;line-height:1.7;max-width:none}
+  body[data-page] .svc-list .service-card .card-link{margin:auto 0 0;align-self:flex-end}
+
+  /* Artikel: kartu 3 kolom */
+  body[data-page] .post-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:0}
+  body[data-page] .post-list .post-card{display:flex;flex-direction:column;gap:14px;padding:30px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));transition:border-color .3s,transform .3s var(--ease)}
+  body[data-page] .post-list .post-card:hover{border-color:rgba(255,255,255,.4);transform:translateY(-4px)}
+  body[data-page] .post-list .post-meta{flex-direction:row;gap:6px 14px}
+  body[data-page] .post-list .post-meta span+span::before{display:inline-block}
+  body[data-page] .post-list h3{font-size:1.1rem;line-height:1.5}
+  body[data-page] .post-list p{max-width:none;font-size:.95rem;line-height:1.7}
+  body[data-page] .post-list .card-link{margin:auto 0 0;align-self:flex-end}
+
+  /* FAQ: judul di kiri (menempel), pertanyaan di kanan */
+  .container:has(>.faq){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start}
+  .container:has(>.faq) .section-head{position:sticky;top:110px;margin:0;flex-direction:column;align-items:flex-start}
+  .container:has(>.faq) .faq{max-width:none}
+  .faq-item summary{padding:22px 26px;font-size:1.02rem}
+  .faq-a{padding:0 26px 22px}
+
+  /* Hero halaman dalam: judul lebih besar */
+  .page-hero h1{font-size:clamp(2rem,3.2vw,3.2rem)}
+}
+@media (min-width:1280px){html{font-size:106.25%}}
+@media (min-width:1700px){html{font-size:112.5%}}
+
+/* Paket sebagai kartu di HP dan tablet */
+@media (max-width:1099px){
+  .pk-cards{display:grid;gap:14px;border-top:0}
+  .pk-cards .pk-row{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:26px 22px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+  .pk-cards .pk-main p{max-width:none}
+  .pk-cards .pk-price{padding-top:16px;border-top:1px solid var(--line);display:flex}
+  .pk-cards .pk-go .btn{width:100%;justify-content:center}
+}
+@media (min-width:860px) and (max-width:1099px){
+  .pk-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pk-cards .pk-row:last-child:nth-child(odd){grid-column:1/-1}
+}
+
+/* Header di lebar menengah (861–1180px): rapatkan menu supaya tidak meluber */
+@media (min-width:861px) and (max-width:1180px){
+  .nav-menu{gap:18px}
+  .nav-menu ul{gap:16px}
+  .nav-menu li a{letter-spacing:.12em;font-size:.68rem}
+  .nav{gap:12px}
+}

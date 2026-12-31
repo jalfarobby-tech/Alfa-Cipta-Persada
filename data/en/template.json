@@ -75,6 +75,25 @@
         "cta": "Ask about this design",
         "wa": "Halo, saya mau tanya desain Barbershop.",
         "thumbAlt": "The demo till screen on a phone: two services on the receipt, total Rp85,000 (sample data)"
+      },
+      {
+        "id": "kopi-pagi",
+        "demoHref": "template/kopi-pagi/index.html",
+        "thumb": "assets/img/template/kopi-pagi-hp.webp",
+        "tag": "Available",
+        "name": "Menu Board Cafe Design",
+        "text": "A coffee shop website styled like a printed menu. Customers pick items and order on WhatsApp.",
+        "features": [
+          "Menu list with photos and prices",
+          "Editable cart with name and notes",
+          "Automatic open and closed status",
+          "Sold-out items are marked"
+        ],
+        "price": "From Rp1 million",
+        "demo": "View demo",
+        "cta": "Ask about this design",
+        "wa": "Halo, saya mau tanya desain Kafe Papan Menu.",
+        "thumbAlt": "The menu board cafe demo on a phone"
       }
     ],
     "soon": {

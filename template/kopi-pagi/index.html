@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kopi Pagi, contoh desain website kafe | Alfa Cipta Persada</title>
+<meta name="description" content="Contoh website kedai kopi: daftar menu, keranjang, pesan lewat WhatsApp, jam buka, dan info tempat.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/hero.webp">
+<link rel="stylesheet" href="kopi.css">
+<!--
+Sumber foto: Pexels (Pexels License, bebas dipakai). Nama berkas asli berisi nama fotografer dan ID foto.
+  hero, v60              pexels-esrakorkmaz-19723762
+  s-chemex, s-biji       pexels-orlovamaria-4916539
+  latte, s-es            pexels-little-forest-2150377525-31199326
+  matcha                 pexels-samet-burak-daglioglu-574092183-32300845
+  cokelat, roti, paket-roti      pexels-catscoming-6189287
+  wafel, paket-wafel, s-jendela  pexels-amar-28056729
+Foto dipotong, dikompres, dan disesuaikan sedikit terang serta warnanya.
+-->
+</head>
+<body>
+<div class="strip"><a href="../">Semua desain</a><a href="https://wa.me/628197284796?text=Halo%2C%20saya%20mau%20tanya%20desain%20Kafe%20Papan%20Menu." target="_blank" rel="noopener">Tanya desain ini</a></div>
+<header class="hero">
+  <div class="intro">
+    <p class="brand">Kopi Pagi</p>
+    <h1>Menu hari ini.</h1>
+    <p class="open"><strong id="status">Jam buka</strong> <span class="mono">07.00 – 17.00</span> setiap hari</p>
+    <dl class="info"><div><dt>Alamat</dt><dd>Jalan Contoh No. 8, Jambi</dd></div><div><dt>Rute</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Jalan+Contoh+No.+8+Jambi" target="_blank" rel="noopener">Buka di Google Maps</a></dd></div><div><dt>WiFi</dt><dd>Gratis, sandi di kasir</dd></div><div><dt>Colokan</dt><dd>Ada di meja dinding</dd></div><div><dt>Merokok</dt><dd>Area luar saja</dd></div><div><dt>Parkir</dt><dd>Motor dan mobil</dd></div><div><dt>Bayar</dt><dd>QRIS atau tunai</dd></div></dl>
+  </div>
+  <img class="barista" src="img/hero.webp" alt="Barista menuang air ke kopi V60" width="900" height="1200" fetchpriority="high">
+</header>
+<div class="shots" tabindex="0" role="region" aria-label="Foto kedai, geser ke samping"><img src="img/s-chemex.webp" alt="Barista memasang kertas saring di meja seduh" width="640" height="640" loading="lazy" decoding="async"><img src="img/s-jendela.webp" alt="Meja bundar di depan jendela kafe" width="640" height="640" loading="lazy" decoding="async"><img src="img/s-biji.webp" alt="Biji kopi di wadah timbang" width="640" height="640" loading="lazy" decoding="async"><img src="img/s-es.webp" alt="Gelas es batu di samping secangkir latte" width="640" height="640" loading="lazy" decoding="async"></div>
+<main id="menu">
+  <nav class="cats" aria-label="Kategori menu"><a href="#kopi" aria-current=true>Kopi</a><a href="#nonkopi">Non-kopi</a><a href="#camilan">Camilan</a><a href="#paket">Paket</a></nav>
+  <div class="list"><section class="group" id="kopi" aria-labelledby="h-kopi"><h2 id="h-kopi">Kopi</h2><ul><li class="row" data-id="v60" data-name="Seduh V60" data-price="28000"><img src="img/v60.webp" alt="Kopi V60 menetes ke gelas ukur" width="400" height="400" loading="lazy" decoding="async"><div class="line"><h3>Seduh V60</h3><i aria-hidden="true"></i><b>Rp28.000</b></div><p>Diseduh per cangkir, panas.</p><div class="qty" data-id="v60"><button type="button" data-d="-1" aria-label="Kurangi Seduh V60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output aria-label="Jumlah Seduh V60">0</output><button type="button" data-d="1" aria-label="Tambah Seduh V60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></div></li><li class="row" data-id="latte" data-name="Kopi latte" data-price="26000"><img src="img/latte.webp" alt="Secangkir latte dengan gambar hati" width="400" height="400" loading="lazy" decoding="async"><div class="line"><h3>Kopi latte</h3><i aria-hidden="true"></i><b>Rp26.000</b></div><p>Espresso dan susu kukus, panas.</p><div class="qty" data-id="latte"><button type="button" data-d="-1" aria-label="Kurangi Kopi latte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output aria-label="Jumlah Kopi latte">0</output><button type="button" data-d="1" aria-label="Tambah Kopi latte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></div></li></ul></section><section class="group" id="nonkopi" aria-labelledby="h-nonkopi"><h2 id="h-nonkopi">Non-kopi</h2><ul><li class="row off" data-id="matcha" data-name="Es matcha latte" data-price="28000"><img src="img/matcha.webp" alt="Es matcha latte di gelas tinggi" width="400" height="400" loading="lazy" decoding="async"><div class="line"><h3>Es matcha latte</h3><i aria-hidden="true"></i><b>Rp28.000</b></div><p>Matcha dan susu dingin.</p><span class="habis">Habis hari ini</span></li><li class="row" data-id="cokelat" data-name="Cokelat panas" data-price="24000"><img src="img/cokelat.webp" alt="Secangkir cokelat panas" width="400" height="400" loading="lazy" decoding="async"><div class="line"><h3>Cokelat panas</h3><i aria-hidden="true"></i><b>Rp24.000</b></div><p>Cokelat dan susu, tidak terlalu manis.</p><div class="qty" data-id="cokelat"><button type="button" data-d="-1" aria-label="Kurangi Cokelat panas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output aria-label="Jumlah Cokelat panas">0</output><button type="button" data-d="1" aria-label="Tambah Cokelat panas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></div></li></ul></section><section class="group" id="camilan" aria-labelledby="h-camilan"><h2 id="h-camilan">Camilan</h2><ul><li class="row" data-id="roti" data-name="Roti panggang mentega" data-price="22000"><img src="img/roti.webp" alt="Roti panggang tebal dengan mentega" width="400" height="400" loading="lazy" decoding="async"><div class="line"><h3>Roti panggang mentega</h3><i aria-hidden="true"></i><b>Rp22.000</b></div><p>Roti tebal, gula renyah.</p><div class="qty" data-id="roti"><button type="button" data-d="-1" aria-label="Kurangi Roti panggang mentega"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output aria-label="Jumlah Roti panggang mentega">0</output><button type="button" data-d="1" aria-label="Tambah Roti panggang mentega"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></div></li><li class="row" data-id="wafel" data-name="Wafel pisang" data-price="30000"><img src="img/wafel.webp" alt="Wafel dengan irisan pisang" width="400" height="400" loading="lazy" decoding="async"><div class="line"><h3>Wafel pisang</h3><i aria-hidden="true"></i><b>Rp30.000</b></div><p>Selai kacang, pisang, cokelat.</p><div class="qty" data-id="wafel"><button type="button" data-d="-1" aria-label="Kurangi Wafel pisang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output aria-label="Jumlah Wafel pisang">0</output><button type="button" data-d="1" aria-label="Tambah Wafel pisang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></div></li></ul></section><section class="group" id="paket" aria-labelledby="h-paket"><h2 id="h-paket">Paket</h2><ul><li class="row" data-id="paket-roti" data-name="Paket pagi" data-price="40000"><img src="img/paket-roti.webp" alt="Roti panggang dan secangkir cokelat" width="400" height="400" loading="lazy" decoding="async"><div class="line"><h3>Paket pagi</h3><i aria-hidden="true"></i><b>Rp40.000</b></div><p>Roti panggang dan cokelat panas.</p><div class="qty" data-id="paket-roti"><button type="button" data-d="-1" aria-label="Kurangi Paket pagi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output aria-label="Jumlah Paket pagi">0</output><button type="button" data-d="1" aria-label="Tambah Paket pagi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></div></li><li class="row" data-id="paket-wafel" data-name="Paket wafel" data-price="50000"><img src="img/paket-wafel.webp" alt="Wafel pisang dan latte di meja bundar" width="400" height="400" loading="lazy" decoding="async"><div class="line"><h3>Paket wafel</h3><i aria-hidden="true"></i><b>Rp50.000</b></div><p>Wafel pisang dan kopi latte.</p><div class="qty" data-id="paket-wafel"><button type="button" data-d="-1" aria-label="Kurangi Paket wafel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output aria-label="Jumlah Paket wafel">0</output><button type="button" data-d="1" aria-label="Tambah Paket wafel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></div></li></ul></section></div>
+  <p class="note">Contoh desain. Nama, foto, menu, dan harga bisa diganti.</p>
+</main>
+
+<div class="bar" id="bar">
+  <button type="button" class="sum" id="open" hidden><b id="total"></b><span><span id="count"></span>, ubah rincian</span></button>
+  <p id="empty">Belum ada pesanan. Mau kopi dulu?</p>
+  <a class="order" id="order" href="#menu">Lihat menu</a>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="head"><h2 id="sheet-title">Pesananmu</h2><button type="button" id="close">Tutup</button></div>
+  <ul id="items"></ul>
+  <p id="none" hidden>Pesananmu kosong lagi. Pilih dulu yang kamu mau.</p>
+  <fieldset><legend>Diambil bagaimana?</legend><label><input type="radio" name="mode" value="Minum di sini" checked><span>Minum di sini</span></label><label><input type="radio" name="mode" value="Bawa pulang"><span>Bawa pulang</span></label></fieldset>
+  <label class="field">Nama<input id="name" autocomplete="name" maxlength="40"></label>
+  <label class="field">Catatan<textarea id="memo" rows="2" maxlength="200" placeholder="Misalnya: tanpa gula"></textarea></label>
+  <p class="grand"><span>Total</span><b id="grand"></b></p>
+  <a class="order" id="order2" href="#menu">Pesan via WhatsApp</a>
+</dialog>
+<script src="kopi.js" defer></script>
+</body>
+</html>

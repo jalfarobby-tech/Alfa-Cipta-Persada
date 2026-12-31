@@ -134,6 +134,29 @@
     enter('.row', (i) => `translateX(${i % 2 ? 72 : -72}px)`);
   }
 
+  /* tiga langkah seduh: foto berganti mengikuti gulir */
+  const seq = $('.seq');
+  if (seq && !calm) {
+    seq.classList.add('jalan');
+    const items = [...seq.querySelectorAll('li')];
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    let wait = false;
+    const draw = () => {
+      wait = false;
+      const r = seq.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+      const t = [1, clamp((p - 0.18) / 0.24), clamp((p - 0.6) / 0.24)];
+      const cur = t[2] > 0.5 ? 2 : t[1] > 0.5 ? 1 : 0;
+      items.forEach((li, i) => {
+        li.style.setProperty('--t', t[i]);
+        li.classList.toggle('on', i === cur);
+      });
+      seq.style.setProperty('--p', p);
+    };
+    addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(draw); } }, { passive: true });
+    addEventListener('resize', draw);
+    draw();
+  }
+
   update();
   setInterval(update, 60000);
 })();

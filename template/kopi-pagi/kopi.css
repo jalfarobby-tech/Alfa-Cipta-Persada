@@ -183,6 +183,26 @@ dialog[open]{animation:naik .34s cubic-bezier(.2,.8,.2,1)}
 .open,.day{animation:dari-kiri .6s .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes dari-kanan{from{translate:100% 0;opacity:0}}
 @keyframes dari-kiri{from{translate:-48px 0;opacity:0}}
+.seq ol{list-style:none}
+.seq li{position:relative}
+.seq img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.seq p{position:absolute;left:0;bottom:24px;display:grid;justify-items:start}
+.seq b{background:var(--putih);padding:4px 12px 2px var(--pad);font:900 clamp(2.6rem,12vw,6.5rem)/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em}
+.seq span{background:var(--tinta);color:var(--putih);padding:8px 14px 8px var(--pad);font-weight:600}
+.seq.jalan{height:300vh;background:var(--tinta)}
+.seq.jalan ol{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.seq.jalan li{position:absolute;inset:0;clip-path:inset(calc((1 - var(--t,0)) * 100%) 0 0 0)}
+.seq.jalan img{height:100%;aspect-ratio:auto;scale:calc(1.18 - var(--t,0) * .18)}
+.seq.jalan p{bottom:110px;translate:-105% 0;transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.seq.jalan .on p{translate:0 0}
+.seq.jalan ol::after{content:"";position:absolute;left:0;top:0;height:6px;width:calc(var(--p,0) * 100%);background:var(--merah)}
+@media(min-width:900px){
+  .seq.jalan li{clip-path:none}
+  .seq.jalan img{position:absolute;right:0;top:0;width:60%;clip-path:inset(calc((1 - var(--t,0)) * 100%) 0 0 0);scale:none}
+  .seq.jalan p{bottom:42%;translate:-32px 0;opacity:0;transition:translate .5s,opacity .35s}
+  .seq.jalan .on p{translate:0 0;opacity:1}
+  .seq:not(.jalan) ol{display:grid;grid-template-columns:repeat(3,1fr)}
+}
 @supports(animation-timeline:view()){
   .shots img{animation:geser linear both;animation-timeline:view(block)}
   @keyframes geser{from{object-position:30% 50%;scale:1.0}to{object-position:70% 50%;scale:.96}}

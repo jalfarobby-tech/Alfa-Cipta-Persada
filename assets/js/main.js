@@ -13,7 +13,7 @@
 
   /* ---------- Helpers ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|template\/(?!kafe|kost-seruni|kopi-pagi)|portfolio\.html|contact\.html|blog\/)/;
+  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|template\/(?!kafe|kost-seruni|kopi-pagi|umroh)|portfolio\.html|contact\.html|blog\/)/;
   const url = (p) => {
     if (/^(https?:|mailto:|tel:|#)/.test(p)) return p;
     return lang === 'en' && PAGE_ROUTE.test(p) ? `${root}en/${p}` : root + p;
@@ -643,7 +643,7 @@ ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
       <h2>${esc(x.name)}</h2>
       <p>${esc(x.text)}</p>
       ${x.price ? `<p class="tp-price"><b>${esc(x.price)}</b></p>` : ''}
-      <div class="tp-btns"><a class="btn btn--ghost" href="${esc(url(x.demoHref))}">${esc(fl.view)}</a><a class="btn" href="${esc(wa(x.wa))}" target="_blank" rel="noopener">${esc(fl.order)}</a></div>
+      <div class="tp-btns"><a class="btn btn--ghost" href="${esc(url(x.demoHref))}">${esc(x.view || fl.view)}</a><a class="btn" href="${esc(wa(x.wa))}" target="_blank" rel="noopener">${esc(x.order || fl.order)}</a></div>
     </div>
   </article>`).join('')}</div>
   <p class="tp-empty" hidden>${esc(fl.empty || '')}</p>`; })()}

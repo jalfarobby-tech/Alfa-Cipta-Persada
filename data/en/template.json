@@ -26,6 +26,22 @@
     },
     "more": [
       {
+        "id": "kost",
+        "tag": "Available",
+        "name": "Boarding House Design",
+        "text": "A sample website for boarding house owners. Prospective tenants pick a room from the building picture, work out the cost, then chat on WhatsApp.",
+        "features": [
+          "Pick a room from the building picture",
+          "Floor plan for each room type",
+          "Rent cost calculator",
+          "Nearby map, FAQ, and a WhatsApp button"
+        ],
+        "demo": "View demo",
+        "cta": "Ask about this design",
+        "wa": "Halo, saya mau tanya desain Kost.",
+        "thumbAlt": "The boarding house demo website on a phone"
+      },
+      {
         "id": "kafe",
         "demoHref": "template/kafe.html",
         "thumb": "assets/img/template/kafe-hp.webp",
@@ -43,6 +59,22 @@
         "cta": "Ask about this design",
         "wa": "Halo, saya mau tanya desain Kafe.",
         "thumbAlt": "The cafe website demo on a phone"
+      },
+      {
+        "id": "barber",
+        "tag": "Available",
+        "name": "Barbershop Design",
+        "text": "A barbershop website with a built-in till. Customers see prices, barbers, opening hours, and location. The owner records sales from a phone.",
+        "features": [
+          "Service prices, barber profiles, and opening hours",
+          "A WhatsApp button for each barber",
+          "Till: pick services and products, receipt totals automatically",
+          "Sales history and reports"
+        ],
+        "demo": "View demo",
+        "cta": "Ask about this design",
+        "wa": "Halo, saya mau tanya desain Barbershop.",
+        "thumbAlt": "The demo till screen on a phone: two services on the receipt, total Rp85,000 (sample data)"
       }
     ],
     "soon": {
@@ -52,10 +84,6 @@
       "cta": "Ask first",
       "wa": "Halo, saya mau tanya desain {n}.",
       "items": [
-        {
-          "id": "barbershop",
-          "name": "Barbershop"
-        },
         {
           "id": "kost",
           "name": "Boarding house"

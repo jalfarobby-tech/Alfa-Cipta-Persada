@@ -32,10 +32,6 @@
       "wa": "Halo, saya mau tanya desain {n}.",
       "items": [
         {
-          "id": "barbershop",
-          "name": "Barbershop"
-        },
-        {
           "id": "company-profile",
           "name": "Company Profile UMKM"
         },
@@ -88,6 +84,26 @@
         "cta": "Tanya desain ini",
         "wa": "Halo, saya mau tanya desain Kafe.",
         "thumbAlt": "Demo website kafe di HP"
+      },
+      {
+        "id": "barber",
+        "tag": "Tersedia",
+        "name": "Desain Barbershop",
+        "text": "Website barbershop plus kasir. Pelanggan lihat harga, barber, jam buka, dan lokasi. Pemilik catat transaksi dari HP.",
+        "features": [
+          "Harga layanan, profil barber, dan jam buka",
+          "Tombol WhatsApp untuk tiap barber",
+          "Kasir: pilih layanan dan produk, nota otomatis",
+          "Riwayat dan laporan transaksi"
+        ],
+        "demo": "Lihat demo",
+        "demoHref": "https://jalfarobby-tech.github.io/Barber-Jaya/",
+        "cta": "Tanya desain ini",
+        "wa": "Halo, saya mau tanya desain Barbershop.",
+        "thumb": "assets/img/template/barber-jaya-800.webp",
+        "thumbW": 800,
+        "thumbH": 1731,
+        "thumbAlt": "Layar kasir demo Barbershop di HP: dua layanan masuk nota, total Rp85.000 (data contoh)"
       }
     ]
   },

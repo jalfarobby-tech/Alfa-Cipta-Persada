@@ -50,6 +50,12 @@
     $('#total').textContent = $('#grand').textContent = rp(sum);
     $('#none').hidden = !!n;
 
+    /* foto menu yang dipilih, paling banyak tiga, di batang keranjang */
+    $('#bar').classList.toggle('filled', n > 0);
+    const picked = rows.filter((r) => qty[r.dataset.id]);
+    $('#thumbs').replaceChildren(...picked.slice(-3).map((r) => Object.assign(document.createElement('img'), { src: r.querySelector('img').getAttribute('src'), alt: '' })));
+    if (picked.length > 3) $('#thumbs').append(Object.assign(document.createElement('i'), { textContent: `+${picked.length - 3}` }));
+
     const mode = $('input[name=mode]:checked').value;
     const name = $('#name').value.trim(), memo = $('#memo').value.trim();
     const msg = ['Halo Kopi Pagi, saya mau pesan:', '', ...lines, '', `Total: ${rp(sum)}`, mode, name && `Nama: ${name}`, memo && `Catatan: ${memo}`]
@@ -124,8 +130,8 @@
       const el = x.target;
       io.unobserve(el);
       el.style.opacity = '';
-      el.animate([{ opacity: 0, transform: from.get(el) }, { opacity: 1, transform: 'none' }], { duration: 650, delay: i * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
-    }), { rootMargin: '0px 0px -6% 0px' });
+      el.animate([{ opacity: 0, transform: from.get(el) }, { opacity: 1, transform: 'none' }], { duration: 1150, delay: i * 150, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    }), { rootMargin: '0px 0px -14% 0px' });
     const enter = (sel, how) => $$(sel).forEach((el, i) => { from.set(el, how(i)); el.style.opacity = '0'; io.observe(el); });
     enter('.info div', (i) => `translateX(${i % 2 ? 48 : -48}px)`);
     enter('.board-head, .group h2', () => 'translateX(-72px)');

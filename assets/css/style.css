@@ -1624,10 +1624,26 @@ html:has([data-page=tjastip]){scroll-padding-top:76px}
   .js .poster-row li.reveal{opacity:1;transform:none}
 
   /* kartu bergambar: kartu naik tipis, gambarnya membuka dari zoom */
-  .js .tp-card.reveal,.js .project-card.reveal{transform:translate3d(0,18px,0)}
-  .js .tp-card.reveal.is-visible,.js .project-card.reveal.is-visible{transform:none}
-  .js .tp-shot img,.js .project-card .thumb-img img{transform:scale(1.12);transition:transform 1.6s var(--ease-out);transition-delay:calc(var(--d,0s) + .1s)}
-  .js .tp-card.is-visible .tp-shot img,.js .project-card.is-visible .thumb-img img{transform:none}
+  .js .project-card.reveal{transform:translate3d(0,18px,0)}
+  .js .project-card.reveal.is-visible{transform:none}
+  .js .project-card .thumb-img img{transform:scale(1.12);transition:transform 1.6s var(--ease-out);transition-delay:calc(var(--d,0s) + .1s)}
+  .js .project-card.is-visible .thumb-img img{transform:none}
+
+  /* galeri desain: kartu naik, preview tersingkap dari bawah, teks menyusul.
+     Memakai animation supaya kartu di layar pertama juga bergerak. */
+  .js .tp-card.reveal{transform:none;transition:border-color .3s,transform .3s var(--ease);transition-delay:0s}
+  .js .tp-card.reveal.is-visible{animation:kartu-masuk 1s var(--ease-out) var(--jeda,0s) backwards}
+  .js .tp-card.is-visible .tp-shot img{animation:preview-buka 1.5s var(--ease-out) calc(var(--jeda,0s) + .15s) backwards}
+  .js .tp-card.is-visible .tp-info>*{animation:teks-naik .8s var(--ease-out) backwards}
+  .js .tp-card.is-visible .tp-info>:nth-child(1){animation-delay:calc(var(--jeda,0s) + .45s)}
+  .js .tp-card.is-visible .tp-info>:nth-child(2){animation-delay:calc(var(--jeda,0s) + .55s)}
+  .js .tp-card.is-visible .tp-info>:nth-child(3){animation-delay:calc(var(--jeda,0s) + .65s)}
+  .js .tp-card.is-visible .tp-info>:nth-child(4){animation-delay:calc(var(--jeda,0s) + .75s)}
+  @media (min-width:700px){.tp-card:nth-child(2n){--jeda:.18s}}
+  @media (min-width:1100px){.tp-card:nth-child(n){--jeda:0s}.tp-card:nth-child(3n+2){--jeda:.18s}.tp-card:nth-child(3n){--jeda:.36s}}
+  @keyframes kartu-masuk{from{opacity:0;transform:translate3d(0,70px,0) scale(.94)}}
+  @keyframes preview-buka{from{clip-path:inset(100% 0 0 0);transform:scale(1.3)}to{clip-path:inset(0 0 0 0);transform:none}}
+  @keyframes teks-naik{from{opacity:0;transform:translate3d(0,22px,0)}}
 
   @media (hover:hover){.js .project-card.is-visible:hover .thumb-img img{transform:scale(1.04);transition-delay:0s;transition-duration:.8s}}
 

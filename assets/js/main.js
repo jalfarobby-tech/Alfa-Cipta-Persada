@@ -1241,7 +1241,7 @@ ${ctaBand(site)}`;
         io.unobserve(el);
         setTimeout(() => el.classList.add('is-done'), 1600);
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     els.forEach((el) => io.observe(el));
   }
 

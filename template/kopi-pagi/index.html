@@ -26,12 +26,17 @@ Foto dipotong, dikompres, dan disesuaikan sedikit terang serta warnanya.
 <header class="hero">
   <div class="intro">
     <p class="brand">Kopi Pagi</p>
-    <h1>Menu hari ini.</h1>
+    <h1><span><i>Menu</i></span><span><i>hari ini.</i></span></h1>
     <p class="open"><strong id="status">Jam buka</strong> <span class="mono">07.00 – 17.00</span> setiap hari</p>
+    <div class="day"><div class="track" aria-hidden="true"><span id="now"></span></div><p class="ends" aria-hidden="true"><span>07.00</span><span>12.00</span><span>17.00</span></p><p id="left"></p></div>
     <dl class="info"><div><dt>Alamat</dt><dd>Jalan Contoh No. 8, Jambi</dd></div><div><dt>Rute</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Jalan+Contoh+No.+8+Jambi" target="_blank" rel="noopener">Buka di Google Maps</a></dd></div><div><dt>WiFi</dt><dd>Gratis, sandi di kasir</dd></div><div><dt>Colokan</dt><dd>Ada di meja dinding</dd></div><div><dt>Merokok</dt><dd>Area luar saja</dd></div><div><dt>Parkir</dt><dd>Motor dan mobil</dd></div><div><dt>Bayar</dt><dd>QRIS atau tunai</dd></div></dl>
   </div>
   <img class="barista" src="img/hero.webp" alt="Barista menuang air ke kopi V60" width="900" height="1200" fetchpriority="high">
 </header>
+<section class="board" aria-labelledby="h-board">
+  <div class="board-head"><h2 id="h-board">Papan hari ini</h2><p>Ketuk kertas menu untuk memesan.</p></div>
+  <ul class="rail"><li><button type="button" class="slip" data-add="v60" aria-label="Tambah Seduh V60, Rp28.000"><img src="img/v60.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="nm">Seduh V60</span><b>28rb</b><em aria-hidden="true"></em></button></li><li><button type="button" class="slip" data-add="latte" aria-label="Tambah Kopi latte, Rp26.000"><img src="img/latte.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="nm">Kopi latte</span><b>26rb</b><em aria-hidden="true"></em></button></li><li><button type="button" class="slip" data-add="matcha" aria-label="Es matcha latte, habis hari ini" disabled><img src="img/matcha.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="nm">Es matcha latte</span><b>28rb</b><em aria-hidden="true">Habis</em></button></li><li><button type="button" class="slip" data-add="cokelat" aria-label="Tambah Cokelat panas, Rp24.000"><img src="img/cokelat.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="nm">Cokelat panas</span><b>24rb</b><em aria-hidden="true"></em></button></li><li><button type="button" class="slip" data-add="roti" aria-label="Tambah Roti panggang mentega, Rp22.000"><img src="img/roti.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="nm">Roti panggang mentega</span><b>22rb</b><em aria-hidden="true"></em></button></li><li><button type="button" class="slip" data-add="wafel" aria-label="Tambah Wafel pisang, Rp30.000"><img src="img/wafel.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="nm">Wafel pisang</span><b>30rb</b><em aria-hidden="true"></em></button></li><li><button type="button" class="slip" data-add="paket-roti" aria-label="Tambah Paket pagi, Rp40.000"><img src="img/paket-roti.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="nm">Paket pagi</span><b>40rb</b><em aria-hidden="true"></em></button></li><li><button type="button" class="slip" data-add="paket-wafel" aria-label="Tambah Paket wafel, Rp50.000"><img src="img/paket-wafel.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="nm">Paket wafel</span><b>50rb</b><em aria-hidden="true"></em></button></li></ul>
+</section>
 <div class="shots" tabindex="0" role="region" aria-label="Foto kedai, geser ke samping"><img src="img/s-chemex.webp" alt="Barista memasang kertas saring di meja seduh" width="640" height="640" loading="lazy" decoding="async"><img src="img/s-jendela.webp" alt="Meja bundar di depan jendela kafe" width="640" height="640" loading="lazy" decoding="async"><img src="img/s-biji.webp" alt="Biji kopi di wadah timbang" width="640" height="640" loading="lazy" decoding="async"><img src="img/s-es.webp" alt="Gelas es batu di samping secangkir latte" width="640" height="640" loading="lazy" decoding="async"></div>
 <main id="menu">
   <nav class="cats" aria-label="Kategori menu"><a href="#kopi" aria-current=true>Kopi</a><a href="#nonkopi">Non-kopi</a><a href="#camilan">Camilan</a><a href="#paket">Paket</a></nav>
@@ -46,7 +51,8 @@ Foto dipotong, dikompres, dan disesuaikan sedikit terang serta warnanya.
 </div>
 
 <dialog id="sheet" aria-labelledby="sheet-title">
-  <div class="head"><h2 id="sheet-title">Pesananmu</h2><button type="button" id="close">Tutup</button></div>
+  <div class="paper"><div class="head"><h2 id="sheet-title">Pesananmu</h2><button type="button" id="close">Tutup</button></div>
+  <p class="stamp-time mono" id="when"></p>
   <ul id="items"></ul>
   <p id="none" hidden>Pesananmu kosong lagi. Pilih dulu yang kamu mau.</p>
   <fieldset><legend>Diambil bagaimana?</legend><label><input type="radio" name="mode" value="Minum di sini" checked><span>Minum di sini</span></label><label><input type="radio" name="mode" value="Bawa pulang"><span>Bawa pulang</span></label></fieldset>
@@ -54,7 +60,8 @@ Foto dipotong, dikompres, dan disesuaikan sedikit terang serta warnanya.
   <label class="field">Catatan<textarea id="memo" rows="2" maxlength="200" placeholder="Misalnya: tanpa gula"></textarea></label>
   <p class="grand"><span>Total</span><b id="grand"></b></p>
   <a class="order" id="order2" href="#menu">Pesan via WhatsApp</a>
-</dialog>
+</div></dialog>
+<p class="sr" id="live" aria-live="polite"></p>
 <script src="kopi.js" defer></script>
 </body>
 </html>

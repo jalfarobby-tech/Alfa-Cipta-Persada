@@ -7,6 +7,29 @@
   /* buka atau tutup mengikuti jam perangkat pengunjung */
   const isOpen = () => { const h = new Date().getHours(); return h >= 7 && h < 17; };
 
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* garis jam buka 07.00 sampai 17.00 */
+  const clock = () => {
+    const d = new Date(), m = d.getHours() * 60 + d.getMinutes(), open = isOpen();
+    $('#now').style.setProperty('--at', Math.min(1, Math.max(0, (m - 420) / 600)));
+    const rest = 1020 - m;
+    $('#left').textContent = open ? `Tutup ${rest >= 60 ? Math.floor(rest / 60) + ' jam ' : ''}${rest % 60 ? (rest % 60) + ' menit ' : ''}lagi.` : m < 420 ? 'Buka pagi ini jam 07.00.' : 'Buka lagi besok jam 07.00.';
+  };
+
+  /* foto kecil terbang ke keranjang */
+  const fly = (img) => {
+    if (calm || !img) return;
+    const a = img.getBoundingClientRect(), b = $('#bar').getBoundingClientRect(), c = img.cloneNode();
+    c.className = 'flyer'; c.alt = '';
+    Object.assign(c.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+    document.body.append(c);
+    c.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${b.left + 24 - a.left - a.width / 2}px,${b.top + 14 - a.top - a.height / 2}px) scale(.2) rotate(-12deg)`, opacity: 0.6 }], { duration: 560, easing: 'cubic-bezier(.5,-0.2,.7,1)' }).onfinish = () => {
+      c.remove();
+      $('#open').animate([{ transform: 'scale(1.14)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+    };
+  };
+
   const update = () => {
     let n = 0, sum = 0; const lines = [];
     rows.forEach((r) => {
@@ -15,6 +38,9 @@
       if (q) { n += q; sum += q * price; lines.push(`• ${q} x ${name}: ${rp(q * price)}`); }
     });
     const open = isOpen();
+    clock();
+    $$('.slip:not(:disabled)').forEach((s) => { const q = qty[s.dataset.add] || 0; s.querySelector('em').textContent = q ? q + 'x' : ''; s.classList.toggle('has', q > 0); });
+    rows.forEach((r) => r.classList.toggle('picked', !!qty[r.dataset.id]));
     $('#status').textContent = open ? 'Buka sekarang' : 'Sedang tutup';
     $('#status').classList.toggle('buka', open);
     $('#open').hidden = !n;
@@ -49,17 +75,26 @@
   };
 
   document.addEventListener('click', (e) => {
+    const slip = e.target.closest('.slip');
+    if (slip) {
+      const id = slip.dataset.add;
+      if ((qty[id] || 0) < 20) { qty[id] = (qty[id] || 0) + 1; update(); fly(slip.querySelector('img')); }
+      if (!calm) slip.animate([0, 7, -5, 3, -1, 0].map((r) => ({ transform: `rotate(${r}deg)` })), { duration: 900, easing: 'ease-out' });
+      $('#live').textContent = `${slip.querySelector('.nm').textContent} ditambahkan, jumlah ${qty[id]}.`;
+      return;
+    }
     const btn = e.target.closest('.qty button');
     if (btn) {
       const id = btn.parentElement.dataset.id, inSheet = sheet.contains(btn), d = btn.dataset.d;
       qty[id] = Math.min(20, Math.max(0, (qty[id] || 0) + Number(d)));
       update();
+      if (!inSheet && d === '1') fly(btn.closest('.row').querySelector('img'));
       if (inSheet) { fill(); $(`#items .qty[data-id="${id}"] button[data-d="${d}"]`)?.focus(); }
       return;
     }
     if (e.target.closest('#order2[href="#menu"]')) sheet.close();
   });
-  $('#open').addEventListener('click', () => { fill(); update(); sheet.showModal(); });
+  $('#open').addEventListener('click', () => { fill(); update(); $('#when').textContent = new Date().toLocaleString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); sheet.showModal(); });
   $('#close').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
   sheet.addEventListener('input', update);
@@ -74,6 +109,13 @@
   };
   addEventListener('scroll', spy, { passive: true });
   tabs.forEach((t, i) => t.addEventListener('click', () => setTimeout(() => tabs.forEach((x, j) => (i === j ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'))), 60)));
+
+  /* kertas menu berayun sekali saat papan terlihat */
+  if (!calm) new IntersectionObserver((es, o) => es.forEach((x) => {
+    if (!x.isIntersecting) return;
+    o.disconnect();
+    $$('.slip').forEach((s, i) => s.animate([9, -6, 3.5, -1.5, 0].map((r) => ({ transform: `rotate(${r}deg)` })), { duration: 1300, delay: i * 70, easing: 'ease-out', fill: 'backwards' }));
+  }), { threshold: 0.35 }).observe($('.rail'));
 
   update();
   setInterval(update, 60000);

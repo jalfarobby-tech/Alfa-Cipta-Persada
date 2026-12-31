@@ -634,18 +634,19 @@ ${ctaBand(site)}`;
 ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
 
 <section class="section"><div class="container">
-  <div class="tp-list">${[f, ...(g.more || [])].map((f) => `
-  <article class="tp-feature reveal">
-    <a class="tp-thumb" href="${esc(url(f.demoHref))}" aria-label="${esc(f.demo)}: ${esc(f.name)}"><img src="${esc(url(f.thumb))}" srcset="${esc(url(f.thumb.replace("-800","-400")))} 400w, ${esc(url(f.thumb))} 800w, ${esc(url(f.thumb.replace("-800","-1200")))} 1200w" sizes="(min-width:860px) 300px, 260px" alt="${esc(f.thumbAlt)}" width="${f.thumbW || 800}" height="${f.thumbH || 1694}" loading="lazy" decoding="async"></a>
-    <div class="tp-body">
-      <span class="tp-tag">${esc(f.tag)}</span>
-      <h2>${esc(f.name)}</h2>
-      <p>${esc(f.text)}</p>
-      <ul class="tp-feat">${f.features.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      ${f.price ? `<p class="tp-price"><b>${esc(f.price)}</b></p>` : ''}
-      <div class="btn-row">${button(f.demo, f.demoHref, { ico: 'arrow' })}${button(f.cta, wa(f.wa), { ghost: true, ext: true, ico: 'message' })}</div>
+  ${(() => { const items = [f, ...(g.more || [])], fl = g.filters || {}, cats = [...new Set(items.map((x) => x.cat).filter(Boolean))]; return `
+  <div class="tp-chips" role="group" aria-label="${esc(fl.label || '')}">${['all', ...cats].map((k, i) => `<button type="button" class="tp-chip${i ? '' : ' is-on'}" data-tp-filter="${esc(k)}" aria-pressed="${i ? 'false' : 'true'}">${esc(k === 'all' ? fl.all : fl[k] || k)}</button>`).join('')}</div>
+  <div class="tp-grid">${items.map((x, n) => `
+  <article class="tp-card reveal" data-cat="${esc(x.cat || '')}">
+    <a class="tp-shot" href="${esc(url(x.demoHref))}" aria-label="${esc(fl.view)}: ${esc(x.name)}"><img src="${esc(url(x.preview + '-600.webp'))}" srcset="${esc(url(x.preview + '-600.webp'))} 600w, ${esc(url(x.preview + '-1200.webp'))} 1200w" sizes="(min-width:1100px) 420px, (min-width:700px) 45vw, 92vw" alt="${esc(x.thumbAlt)}" width="1200" height="800" ${n < 2 ? '' : 'loading="lazy" '}decoding="async"></a>
+    <div class="tp-info">
+      <h2>${esc(x.name)}</h2>
+      <p>${esc(x.text)}</p>
+      ${x.price ? `<p class="tp-price"><b>${esc(x.price)}</b></p>` : ''}
+      <div class="tp-btns"><a class="btn btn--ghost" href="${esc(url(x.demoHref))}">${esc(fl.view)}</a><a class="btn" href="${esc(wa(x.wa))}" target="_blank" rel="noopener">${esc(fl.order)}</a></div>
     </div>
   </article>`).join('')}</div>
+  <p class="tp-empty" hidden>${esc(fl.empty || '')}</p>`; })()}
 </div></section>
 
 <section class="section section--alt"><div class="container">
@@ -1285,6 +1286,18 @@ ${ctaBand(site)}`;
   }
 
   /* Prefetch halaman tujuan saat disentuh/diarahkan kursor: pindah halaman terasa instan, tanpa membebani muat awal */
+  function setupGalleryFilter() {
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('[data-tp-filter]');
+      if (!b) return;
+      const k = b.dataset.tpFilter, root = b.closest('.container');
+      root.querySelectorAll('.tp-chip').forEach((c) => { const on = c === b; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
+      let n = 0;
+      root.querySelectorAll('.tp-card').forEach((c) => { const show = k === 'all' || c.dataset.cat === k; c.hidden = !show; if (show) n++; });
+      const em = root.querySelector('.tp-empty'); if (em) em.hidden = n > 0;
+    });
+  }
+
   function setupPrefetch() {
     if (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''))) return;
     const seen = new Set();
@@ -1334,6 +1347,7 @@ ${ctaBand(site)}`;
       setupFlow();
       setupPosterRows();
       setupPrefetch();
+      setupGalleryFilter();
       injectSEO(site, data);
       setupReveal();
       setupMotion();

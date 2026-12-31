@@ -1232,8 +1232,16 @@ ${ctaBand(site)}`;
       return;
     }
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      let k = 0;
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', (k++ * 0.09).toFixed(2) + 's');
+        el.classList.add('is-visible');
+        io.unobserve(el);
+        setTimeout(() => el.classList.add('is-done'), 1600);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
     els.forEach((el) => io.observe(el));
   }
 

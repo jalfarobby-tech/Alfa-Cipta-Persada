@@ -51,24 +51,25 @@
     },
     "more": [
       {
-        "id": "kost",
+        "id": "kopi-pagi",
+        "demoHref": "template/kopi-pagi/index.html",
+        "thumb": "assets/img/template/kopi-pagi-hp.webp",
         "tag": "Tersedia",
-        "name": "Desain Kost",
-        "text": "Contoh website untuk pemilik kost. Calon penghuni pilih kamar dari gambar gedung, hitung biaya, lalu chat WhatsApp.",
+        "name": "Desain Kafe Papan Menu",
+        "text": "Website kedai kopi bergaya buku menu cetak. Pelanggan pilih menu, lalu pesan lewat WhatsApp.",
         "features": [
-          "Pilih kamar dari gambar gedung",
-          "Denah tiap tipe kamar",
-          "Kalkulator biaya sewa",
-          "Peta sekitar, FAQ, dan tombol WhatsApp"
+          "Daftar menu dengan foto dan harga",
+          "Keranjang yang bisa diubah, dengan nama dan catatan",
+          "Status buka dan tutup otomatis",
+          "Menu habis ditandai"
         ],
+        "price": "Mulai Rp1 juta",
         "demo": "Lihat demo",
-        "demoHref": "template/kost-seruni/index.html",
         "cta": "Tanya desain ini",
-        "wa": "Halo, saya mau tanya desain Kost.",
-        "thumb": "assets/img/template/kost-seruni-thumb.webp",
-        "thumbAlt": "Tampilan demo template Kost di HP",
-        "cat": "kost",
-        "preview": "assets/img/template/pv-kost"
+        "wa": "Halo, saya mau tanya desain Kafe Papan Menu.",
+        "thumbAlt": "Tampilan demo Kafe Papan Menu di HP",
+        "cat": "kafe",
+        "preview": "assets/img/template/pv-kopi-pagi"
       },
       {
         "id": "kafe",
@@ -114,25 +115,24 @@
         "preview": "assets/img/template/pv-barber"
       },
       {
-        "id": "kopi-pagi",
-        "demoHref": "template/kopi-pagi/index.html",
-        "thumb": "assets/img/template/kopi-pagi-hp.webp",
+        "id": "kost",
         "tag": "Tersedia",
-        "name": "Desain Kafe Papan Menu",
-        "text": "Website kedai kopi bergaya buku menu cetak. Pelanggan pilih menu, lalu pesan lewat WhatsApp.",
+        "name": "Desain Kost",
+        "text": "Contoh website untuk pemilik kost. Calon penghuni pilih kamar dari gambar gedung, hitung biaya, lalu chat WhatsApp.",
         "features": [
-          "Daftar menu dengan foto dan harga",
-          "Keranjang yang bisa diubah, dengan nama dan catatan",
-          "Status buka dan tutup otomatis",
-          "Menu habis ditandai"
+          "Pilih kamar dari gambar gedung",
+          "Denah tiap tipe kamar",
+          "Kalkulator biaya sewa",
+          "Peta sekitar, FAQ, dan tombol WhatsApp"
         ],
-        "price": "Mulai Rp1 juta",
         "demo": "Lihat demo",
+        "demoHref": "template/kost-seruni/index.html",
         "cta": "Tanya desain ini",
-        "wa": "Halo, saya mau tanya desain Kafe Papan Menu.",
-        "thumbAlt": "Tampilan demo Kafe Papan Menu di HP",
-        "cat": "kafe",
-        "preview": "assets/img/template/pv-kopi-pagi"
+        "wa": "Halo, saya mau tanya desain Kost.",
+        "thumb": "assets/img/template/kost-seruni-thumb.webp",
+        "thumbAlt": "Tampilan demo template Kost di HP",
+        "cat": "kost",
+        "preview": "assets/img/template/pv-kost"
       }
     ],
     "filters": {

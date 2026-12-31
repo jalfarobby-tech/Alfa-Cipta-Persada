@@ -28,22 +28,25 @@
     },
     "more": [
       {
-        "id": "kost",
+        "id": "kopi-pagi",
+        "demoHref": "template/kopi-pagi/index.html",
+        "thumb": "assets/img/template/kopi-pagi-hp.webp",
         "tag": "Available",
-        "name": "Boarding House Design",
-        "text": "A sample website for boarding house owners. Prospective tenants pick a room from the building picture, work out the cost, then chat on WhatsApp.",
+        "name": "Menu Board Cafe Design",
+        "text": "A coffee shop website styled like a printed menu. Customers pick items and order on WhatsApp.",
         "features": [
-          "Pick a room from the building picture",
-          "Floor plan for each room type",
-          "Rent cost calculator",
-          "Nearby map, FAQ, and a WhatsApp button"
+          "Menu list with photos and prices",
+          "Editable cart with name and notes",
+          "Automatic open and closed status",
+          "Sold-out items are marked"
         ],
+        "price": "From Rp1 million",
         "demo": "View demo",
         "cta": "Ask about this design",
-        "wa": "Halo, saya mau tanya desain Kost.",
-        "thumbAlt": "The boarding house demo website on a phone",
-        "cat": "kost",
-        "preview": "assets/img/template/pv-kost"
+        "wa": "Halo, saya mau tanya desain Kafe Papan Menu.",
+        "thumbAlt": "The menu board cafe demo on a phone",
+        "cat": "kafe",
+        "preview": "assets/img/template/pv-kopi-pagi"
       },
       {
         "id": "kafe",
@@ -85,25 +88,22 @@
         "preview": "assets/img/template/pv-barber"
       },
       {
-        "id": "kopi-pagi",
-        "demoHref": "template/kopi-pagi/index.html",
-        "thumb": "assets/img/template/kopi-pagi-hp.webp",
+        "id": "kost",
         "tag": "Available",
-        "name": "Menu Board Cafe Design",
-        "text": "A coffee shop website styled like a printed menu. Customers pick items and order on WhatsApp.",
+        "name": "Boarding House Design",
+        "text": "A sample website for boarding house owners. Prospective tenants pick a room from the building picture, work out the cost, then chat on WhatsApp.",
         "features": [
-          "Menu list with photos and prices",
-          "Editable cart with name and notes",
-          "Automatic open and closed status",
-          "Sold-out items are marked"
+          "Pick a room from the building picture",
+          "Floor plan for each room type",
+          "Rent cost calculator",
+          "Nearby map, FAQ, and a WhatsApp button"
         ],
-        "price": "From Rp1 million",
         "demo": "View demo",
         "cta": "Ask about this design",
-        "wa": "Halo, saya mau tanya desain Kafe Papan Menu.",
-        "thumbAlt": "The menu board cafe demo on a phone",
-        "cat": "kafe",
-        "preview": "assets/img/template/pv-kopi-pagi"
+        "wa": "Halo, saya mau tanya desain Kost.",
+        "thumbAlt": "The boarding house demo website on a phone",
+        "cat": "kost",
+        "preview": "assets/img/template/pv-kost"
       }
     ],
     "soon": {

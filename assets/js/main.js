@@ -398,7 +398,7 @@ ${ctaBand(site)}`;
   const posterRow = (list = []) => list.length ? `<ul class="poster-row">${list.map((m) => `<li class="reveal"><a href="${esc(m.href)}" target="_blank" rel="noopener"><img src="${esc(url(m.src))}" srcset="${esc(url(m.small))} 360w, ${esc(url(m.mid))} 720w, ${esc(url(m.src))} 1080w" sizes="(max-width: 700px) 78vw, 380px" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async"></a></li>`).join('')}</ul><div class="poster-prog" aria-hidden="true"><i></i></div>` : '';
 
   /* Paket & harga: baris tipis, harga di kanan */
-  const packageRows = (site, pk) => `<ol class="pk-list">${pk.items.map((it) => `<li class="pk-row reveal">
+  const packageRows = (site, pk) => `<ol class="pk-list pk-cards">${pk.items.map((it) => `<li class="pk-row reveal">
     <div class="pk-main"><h3>${esc(it.name)}</h3><p>${esc(it.text)}</p></div>
     <div class="pk-price"><b>${esc(it.price)}</b>${it.unit ? `<span>${esc(it.unit)}</span>` : ''}</div>
     <div class="pk-go">${it.href ? button(it.cta, it.href, { ghost: true, ico: 'arrow' }) : button(it.cta, waLink(site, it.wa), { ghost: true, ext: true, ico: 'message' })}</div>

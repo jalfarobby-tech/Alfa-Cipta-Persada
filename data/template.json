@@ -104,6 +104,25 @@
         "thumbW": 800,
         "thumbH": 1731,
         "thumbAlt": "Layar kasir demo Barbershop di HP: dua layanan masuk nota, total Rp85.000 (data contoh)"
+      },
+      {
+        "id": "kopi-pagi",
+        "demoHref": "template/kopi-pagi/index.html",
+        "thumb": "assets/img/template/kopi-pagi-hp.webp",
+        "tag": "Tersedia",
+        "name": "Desain Kafe Papan Menu",
+        "text": "Website kedai kopi bergaya buku menu cetak. Pelanggan pilih menu, lalu pesan lewat WhatsApp.",
+        "features": [
+          "Daftar menu dengan foto dan harga",
+          "Keranjang yang bisa diubah, dengan nama dan catatan",
+          "Status buka dan tutup otomatis",
+          "Menu habis ditandai"
+        ],
+        "price": "Mulai Rp1 juta",
+        "demo": "Lihat demo",
+        "cta": "Tanya desain ini",
+        "wa": "Halo, saya mau tanya desain Kafe Papan Menu.",
+        "thumbAlt": "Tampilan demo Kafe Papan Menu di HP"
       }
     ]
   },

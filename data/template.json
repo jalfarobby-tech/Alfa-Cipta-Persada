@@ -34,10 +34,6 @@
       "wa": "Halo, saya mau tanya desain {n}.",
       "items": [
         {
-          "id": "company-profile",
-          "name": "Company Profile UMKM"
-        },
-        {
           "id": "toko-online",
           "name": "Toko Online"
         }
@@ -156,6 +152,23 @@
         "preview": "assets/img/template/pv-umroh",
         "view": "Lihat demo",
         "order": "Tanya desain ini"
+      },
+      {
+        "id": "company",
+        "tag": "Tersedia",
+        "name": "Desain Company Profile",
+        "text": "Website company profile untuk usaha jasa. Layanan, proyek, cara kerja, dan tanya jawab, lalu konsultasi lewat WhatsApp.",
+        "features": [
+          "Judul besar dan gambar 3D"
+        ],
+        "demo": "Lihat demo",
+        "demoHref": "template/company-profile/index.html",
+        "cta": "Tanya desain ini",
+        "wa": "Halo, saya mau tanya desain Company Profile.",
+        "thumb": "assets/img/template/pv-company-800.webp",
+        "thumbAlt": "Demo Company Profile: judul besar \"Ruang yang dibangun dengan rapi\" dan render 3D rumah (contoh)",
+        "cat": "usaha",
+        "preview": "assets/img/template/pv-company"
       }
     ],
     "filters": {
@@ -168,7 +181,8 @@
       "order": "Pesan",
       "empty": "Belum ada desain di kategori ini.",
       "label": "Kategori desain",
-      "travel": "Travel"
+      "travel": "Travel",
+      "usaha": "Company profile"
     }
   },
   "demo": {

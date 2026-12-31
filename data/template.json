@@ -133,6 +133,29 @@
         "thumbAlt": "Tampilan demo template Kost di HP",
         "cat": "kost",
         "preview": "assets/img/template/pv-kost"
+      },
+      {
+        "id": "umroh",
+        "demoHref": "template/umroh.html",
+        "thumb": "assets/img/template/umroh-hp.webp",
+        "tag": "Tersedia",
+        "name": "Desain Travel Umroh",
+        "text": "Website travel umroh. Calon jamaah bandingkan paket, harga, dan jarak hotel, lalu tanya lewat WhatsApp.",
+        "features": [
+          "Paket dengan tanggal, harga, dan jarak hotel",
+          "Daftar biaya termasuk dan belum",
+          "Langkah cek izin",
+          "Tombol WhatsApp per paket"
+        ],
+        "price": "Mulai Rp1,5 juta",
+        "demo": "Lihat demo",
+        "cta": "Tanya desain ini",
+        "wa": "Halo, saya mau tanya desain Travel Umroh.",
+        "thumbAlt": "Tampilan demo website travel umroh",
+        "cat": "travel",
+        "preview": "assets/img/template/pv-umroh",
+        "view": "Lihat demo",
+        "order": "Tanya desain ini"
       }
     ],
     "filters": {
@@ -144,7 +167,8 @@
       "view": "Lihat",
       "order": "Pesan",
       "empty": "Belum ada desain di kategori ini.",
-      "label": "Kategori desain"
+      "label": "Kategori desain",
+      "travel": "Travel"
     }
   },
   "demo": {

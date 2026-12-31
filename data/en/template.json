@@ -104,6 +104,29 @@
         "thumbAlt": "The boarding house demo website on a phone",
         "cat": "kost",
         "preview": "assets/img/template/pv-kost"
+      },
+      {
+        "id": "umroh",
+        "demoHref": "template/umroh.html",
+        "thumb": "assets/img/template/umroh-hp.webp",
+        "tag": "Available",
+        "name": "Umrah Travel Design",
+        "text": "A website for an umrah travel agency. Visitors compare packages, prices and hotel distances, then ask on WhatsApp.",
+        "features": [
+          "Packages with dates, price and hotel distance",
+          "What is and is not included",
+          "Licence check steps",
+          "WhatsApp button per package"
+        ],
+        "price": "From Rp1.5 million",
+        "demo": "View demo",
+        "cta": "Ask about this design",
+        "wa": "Halo, saya mau tanya desain Travel Umroh.",
+        "thumbAlt": "Umrah travel demo website",
+        "cat": "travel",
+        "preview": "assets/img/template/pv-umroh",
+        "view": "View demo",
+        "order": "Ask about this design"
       }
     ],
     "soon": {
@@ -142,7 +165,8 @@
       "view": "View",
       "order": "Order",
       "empty": "No designs in this category yet.",
-      "label": "Design categories"
+      "label": "Design categories",
+      "travel": "Travel"
     }
   },
   "demo": {

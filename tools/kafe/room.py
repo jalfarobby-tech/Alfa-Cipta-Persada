@@ -136,30 +136,71 @@ light('AREA',(-4.3,-2.6,3.0),220,'e8f1ff',2.4,(2,-2,0))
 light('AREA',(8,-8,9),550,'cfe0ff',7,(0,0,1))
 light('AREA',(0,0,9),260,'f4f6ff',6,(0,0,0))
 view=sys.argv[5] if len(sys.argv)>5 else 'iso'
-if view=='walk':
-    # kamera berjalan bar -> meja -> jendela untuk bagian "Pilih tempat duduk" (digulir)
-    # out = folder hasil; argumen ke-6 (opsional) = daftar nomor frame, mis. 0,18,36
-    box((0.35,14,12),(6.6,0,6),wall,0.03); box((14,0.35,12),(0,-7.4,6),wall,0.03)
+if view=='masuk':
+    # animasi "masuk ke kedai" (digulir): dari luar, pintu terbuka, terang, berhenti di depan bar.
+    # out = folder hasil; argumen ke-6 (opsional) = daftar nomor frame, mis. 0,20,40
+    import json
+    from math import radians
+    from bpy_extras.object_utils import world_to_camera_view
+    for o in list(bpy.context.scene.objects):
+        if o.type=='LIGHT' and o.data.type=='SUN': o.data.energy=0.0
+    dinding=mat('depan','16234f',0.7)
+    # lantai sambungan, aspal, dinding samping
+    box((13,2.5,0.5),(0.5,-6.4,-0.27),wood,0.02)
+    box((30,14,0.5),(0.5,-14.6,-0.3),noisy('aspal','15161c','24262f',nscale=14,rough=0.55),0.02)
+    box((0.35,14,12),(6.6,0,6),wall,0.03)
     box((10.4,0.35,6.06),(0,5.151,8.57),wall,0); box((0.35,10.4,6.06),(-5.151,0,8.57),plaster,0)
-    light('AREA',(1.5,-3,5.2),130,'eef2ff',4,(-1,0,0))
-    K=[((-2.9,-3.6,3.1),(0.9,2.4,1.85),34),((1.0,-4.6,3.2),(-2.5,-1.0,1.35),36),((0.3,-5.4,3.0),(-4.5,-2.4,1.6),38)]
-    STEP=18; total=STEP*(len(K)-1)+1
-    frames=[int(v) for v in sys.argv[6].split(',')] if len(sys.argv)>6 else range(total)
-    cam=camera(K[0][0],K[0][1],lens=K[0][2])
-    tegak=h>w
+    # muka kedai: pintu di x 0..2, jendela di kiri dan kanan
+    Y=-7.4
+    for x0,x1,z0,z1 in [(-12,-4.4,0,9),(-4.4,-1.0,0,0.9),(-4.4,-1.0,3.5,9),(-1.0,0,0,9),(0,2,3.7,9),(2,3.0,0,9),(3.0,5.4,0,0.9),(3.0,5.4,3.5,9),(5.4,13,0,9)]:
+        box((x1-x0,0.35,z1-z0),((x0+x1)/2,Y,(z0+z1)/2),dinding,0.02)
+    for cx,wd in [(-2.7,3.4),(4.2,2.4)]:
+        for dx in (-wd/2,0,wd/2): box((0.09,0.2,2.7),(cx+dx,Y,2.2),wood,0.01)
+        for z in (0.9,3.5): box((wd+0.1,0.5,0.12),(cx,Y-0.08,z),wood,0.02)
+    for x in (-0.05,2.05): box((0.12,0.5,3.75),(x,Y,1.86),wood,0.02)
+    box((2.22,0.5,0.14),(1,Y,3.74),wood,0.02)
+    text('Kedai Teduh',(1.0,Y-0.22,4.45),0.6 if h>w else 0.72,mat('neon2','fff1c4',0.4,emit='ffe9a8',estr=6))
+    pintu=bpy.data.objects.new('engsel',None); bpy.context.collection.objects.link(pintu); pintu.location=(0.02,Y,0)
+    def bagian(size,loc,m):
+        o=box(size,loc,m,0.02); o.parent=pintu
+    for x in (0.1,1.86): bagian((0.2,0.12,3.62),(x,0,1.83),wood)
+    for z,t in [(0.4,0.8),(3.52,0.24),(1.9,0.12)]: bagian((1.6,0.12,t),(0.98,0,z),wood)
+    bagian((0.07,0.12,0.62),(1.72,-0.12,1.75),brass)
+    for x in (-1.6,3.6): plant(x,-8.2,0,0.9)
+    light('AREA',(1,-8.4,5.6),90,'ffe2b0',1.2,(1,-7.6,0))
+    light('AREA',(-6,-14,8),350,'8fa8ff',6,(0,-7,1))
+    # frame: posisi kamera, arah, lensa, bukaan pintu, terang
+    K=[(0,(1.0,-16.5,2.7),(1.0,-7.4,2.6),40,0,0.25),
+       (12,(1.0,-11.8,2.45),(1.0,-4,2.2),35,55,0.35),
+       (22,(1.0,-7.7,2.4),(0.95,1,2.0),28,100,1.0),
+       (28,(1.0,-6.2,2.55),(0.9,2,1.9),28,100,1.3),
+       (40,(0.9,-2.7,3.0),(0.85,2.5,2.05),36,100,0.85)]
+    frames=[int(v) for v in sys.argv[6].split(',')] if len(sys.argv)>6 else range(41)
+    if h>w: K[-1]=(40,(1.18,-2.7,3.0),(1.18,2.5,2.05),35,100,0.85)  # HP: papan nama tetap utuh
+    cam=camera(K[0][1],K[0][2],lens=K[0][3])
+    datar=w>h
     first=True
     for f in frames:
-        i=min(f//STEP,len(K)-2); t=(f-i*STEP)/STEP; t=t*t*(3-2*t)
-        a,b=K[i],K[i+1]
-        loc=Vector(a[0]).lerp(Vector(b[0]),t); tgt=Vector(a[1]).lerp(Vector(b[1]),t)
+        k=max(i for i in range(len(K)-1) if K[i][0]<=f)
+        a,b=K[k],K[k+1]; t=(f-a[0])/(b[0]-a[0])
+        loc=Vector(a[1]).lerp(Vector(b[1]),t); tgt=Vector(a[2]).lerp(Vector(b[2]),t)
         cam.location=loc; cam.rotation_euler=(tgt-loc).to_track_quat('-Z','Y').to_euler()
-        cam.data.lens=(a[2]+(b[2]-a[2])*t)*(0.82 if tegak else 0.9)
+        cam.data.lens=(a[3]+(b[3]-a[3])*t)*(0.72 if datar else 1)
+        pintu.rotation_euler=(0,0,radians(a[4]+(b[4]-a[4])*t))
+        exp=a[5]+(b[5]-a[5])*t
         path=f'{out}/{f:02d}.png'
         if first:
             bpy.context.scene.render.use_persistent_data=True
-            render(path,w,h,spl,world='46506a',wstr=0.6,exposure=0.25); first=False
+            render(path,w,h,spl,world='0c1230',wstr=0.5,exposure=exp); first=False
         else:
+            bpy.context.scene.view_settings.exposure=exp
             bpy.context.scene.render.filepath=path; bpy.ops.render.render(write_still=True)
+        if f==40:
+            # letak gelas di atas bar (pecahan lebar/tinggi gambar), dipakai halaman web
+            bpy.context.view_layer.update()
+            P=lambda x: world_to_camera_view(bpy.context.scene,cam,Vector((x,1.75,1.79)))
+            m,l,r=P(1.05),P(0.25),P(1.85)
+            json.dump({'x':round(m.x,4),'y':round(1-m.y,4),'w':round(r.x-l.x,4)},open(f'{out}/gelas.json','w'))
 elif view=='iso':
     camera((17,-20,17),(0,0,2.0),ortho=15.6)
     render(out,w,h,spl,world='223830',wstr=0.55,transparent=True)

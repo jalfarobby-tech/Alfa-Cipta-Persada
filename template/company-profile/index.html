@@ -10,7 +10,7 @@
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hero-1600.webp" as="image" imagesrcset="img/hero-900.webp 900w, img/hero-1600.webp 1600w" imagesizes="100vw">
-<script>document.documentElement.className="js"</script>
+<script>(function(){var d=document.documentElement;d.className="js";try{var c=document.createElement("canvas");if(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl"))&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.className+=" gl"}catch(e){}})()</script>
 <link rel="stylesheet" href="cp.css">
 </head>
 <body>
@@ -30,7 +30,33 @@
 </header>
 
 <main id="isi">
-<section class="hero" id="atas">
+<div id="atas">
+<section class="scene" aria-label="Bangunan dibangun mengikuti gulir halaman">
+  <div class="scene-pin">
+    <div class="blue" aria-hidden="true"></div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="scene-ui wrap">
+      <div class="intro" id="intro">
+        <p class="eyebrow">Arsitektur &amp; kontraktor</p>
+        <h1 class="mega" aria-label="Ruang yang dibangun dengan rapi.">
+          <span class="ln"><span>Ruang yang</span></span>
+          <span class="ln"><span>dibangun</span></span>
+          <span class="ln"><span>dengan <em>rapi.</em></span></span>
+        </h1>
+        <p class="intro-tx">Gulir untuk melihat bangunan naik, dari gambar sampai serah terima.</p>
+      </div>
+      <ol class="caps" id="caps">
+        <li class="cap" data-a=".12" data-b=".36"><span class="cn">01</span><h2>Gambar dan anggaran</h2><p>Semua berawal dari denah yang Anda setujui, lengkap dengan rincian biaya.</p></li>
+        <li class="cap" data-a=".36" data-b=".6"><span class="cn">02</span><h2>Struktur naik</h2><p>Pondasi, dinding, dan lantai dibangun sesuai jadwal, dengan foto kemajuan rutin.</p></li>
+        <li class="cap" data-a=".6" data-b=".84"><span class="cn">03</span><h2>Fasad dan detail</h2><p>Kaca, kisi kayu, dan finishing dipasang rapi sampai sudut terkecil.</p></li>
+        <li class="cap" data-a=".84" data-b="1.01"><span class="cn">04</span><h2>Serah terima</h2><p>Kami periksa bersama Anda, lalu kunci diserahkan.</p><a class="btn btn-ink" href="#kontak">Mulai konsultasi</a></li>
+      </ol>
+      <div class="tl" aria-hidden="true"><i class="tl-bar"><b id="tlbar"></b></i><ul id="tlsteps"><li>Gambar</li><li>Struktur</li><li>Fasad</li><li>Serah terima</li></ul></div>
+      <span class="cue" id="cue" aria-hidden="true"><i></i>Gulir</span>
+    </div>
+  </div>
+</section>
+<section class="hero" id="hero-statis">
   <div class="wrap">
     <p class="eyebrow" data-r="up">Arsitektur &amp; kontraktor</p>
     <h1 class="mega" aria-label="Ruang yang dibangun dengan rapi.">
@@ -55,6 +81,7 @@
     <figcaption class="wrap">Gambar 3D contoh. Diganti foto proyek Anda.</figcaption>
   </figure>
 </section>
+</div>
 
 <section class="sec" id="layanan">
   <div class="wrap">

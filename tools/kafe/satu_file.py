@@ -16,9 +16,7 @@ js = (asset / 'kafe.js').read_text().replace('</script', '<\\/script')
 
 # gambar ditanam ke HTML, dan daftarnya dipasang sebelum React jalan
 imgs = {p.stem: uri(p, 'image/webp') for p in sorted((asset / 'img').glob('*.webp'))}
-html = re.sub(r'src="\.\./assets/template/kafe/img/(\w+)\.webp"', lambda m: f'src="{imgs[m[1]]}"', html)
-imgs.update({f'walk-{p.parent.name}-{p.stem}': uri(p, 'image/webp') for p in (asset / 'img/masuk').glob('*/*.webp')})
-html = re.sub(r'(src|srcSet|srcset)="\.\./assets/template/kafe/img/masuk/(\w)/(\d+)\.webp"', lambda m: f'{m[1]}="{imgs[f"walk-{m[2]}-{m[3]}"]}"', html)
+html = re.sub(r'(src|srcSet|srcset)="\.\./assets/template/kafe/img/(\w+)\.webp"', lambda m: f'{m[1]}="{imgs[m[2]]}"', html)
 loader = 'window.GAMBAR = ' + json.dumps(imgs) + ';\n'
 html = re.sub(r'<link rel="(icon|preload)"[^>]*>\n?', '', html)
 html = re.sub(r'<link rel="stylesheet" href="[^"]*kafe\.css[^"]*">', lambda m: f'<style>\n{css}</style>', html)

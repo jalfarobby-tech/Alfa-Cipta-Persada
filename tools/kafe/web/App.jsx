@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { WA, src, walkSrc, rp, DRINKS, SNACKS, ITEMS } from './data.js';
+import { WA, src, rp, DRINKS, SNACKS, ITEMS } from './data.js';
 
 const N = DRINKS.length;
 const mod = (n) => ((n % N) + N) % N;
@@ -186,106 +186,70 @@ function Menu({ qty, add }) {
   );
 }
 
-/* masuk ke kedai: digulir, pintu terbuka, ruangan jadi terang, berhenti di depan bar. Tanpa teks. */
-const LAST = 60;
+/* masuk ke kedai: tiga lapisan 3D beresolusi tinggi (dinding depan, pintu, isi ruangan)
+   yang digerakkan saat digulir. Hanya transform dan opacity, jadi ringan dan mulus. */
 const clamp = (t) => Math.min(1, Math.max(0, t));
+const smooth = (t) => { const x = clamp(t); return x * x * (3 - 2 * x); };
+
+function Layer({ name, className, alt = '' }) {
+  return (
+    <picture className={className}>
+      <source media="(orientation: portrait)" srcSet={src(`masuk_p_${name}`)} />
+      <img src={src(`masuk_l_${name}`)} alt={alt} loading="lazy" decoding="async" draggable="false" />
+    </picture>
+  );
+}
 
 function Enter() {
-  const box = useRef(null), canvas = useRef(null);
+  const box = useRef(null), scene = useRef(null);
 
   useEffect(() => {
-    const sec = box.current, cv = canvas.current, ctx = cv.getContext('2d');
-    let set = '', frames = [], ready = [], raf = 0, cur = 0, target = 0, near = false, shown = '', idle = 0;
-    const nearest = (n) => {
-      for (let k = 0; k <= LAST; k++) {
-        if (ready[n - k]) return frames[n - k];
-        if (ready[n + k]) return frames[n + k];
-      }
-      return null;
-    };
-    const paint = (img, alpha) => {
-      const s = Math.max(cv.width / img.naturalWidth, cv.height / img.naturalHeight);
-      const w = img.naturalWidth * s, h = img.naturalHeight * s;
-      ctx.globalAlpha = alpha;
-      ctx.drawImage(img, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
-      ctx.globalAlpha = 1;
-    };
-    const draw = () => {
-      const f = LAST * clamp((cur - 0.02) / 0.9);
-      const n = Math.floor(f), mix = Math.round(clamp((f - n - 0.2) / 0.6) * 20) / 20;
-      const a = nearest(n);
-      if (!a) return;
-      const b = mix > 0 && ready[n + 1] ? frames[n + 1] : null;
-      const key = `${a.src.slice(-30)}|${b ? mix : 0}|${cv.width}x${cv.height}`;
-      if (key === shown) return;
-      shown = key;
-      paint(a, 1);
-      /* dua frame berdekatan dilebur supaya geraknya menerus, tidak patah-patah */
-      if (b) paint(b, mix);
-      cv.classList.add('ready');
+    const sec = box.current;
+    const [inside, dim, front, door] = ['.dalam', '.redup', '.muka', '.pintu'].map((q) => scene.current.querySelector(q));
+    let raf = 0, cur = -1, target = 0;
+    const draw = (p) => {
+      const open = smooth((p - 0.06) / 0.3);
+      const go = smooth((p - 0.2) / 0.6);
+      /* pintu membuka ke dalam */
+      door.style.transform = `rotateY(${open * 100}deg)`;
+      /* melangkah masuk: dinding depan membesar sampai lewat, isi ruangan mendekat lebih pelan */
+      front.style.transform = `scale(${Math.pow(7.5, go)})`;
+      front.style.opacity = 1 - clamp((go - 0.78) / 0.22);
+      front.style.visibility = go >= 1 ? 'hidden' : 'visible';
+      inside.style.transform = `scale(${1 + 0.24 * smooth((p - 0.2) / 0.75)})`;
+      dim.style.opacity = 0.55 * (1 - smooth((p - 0.18) / 0.42));
+      sec.style.setProperty('--akhir', clamp((p - 0.86) / 0.12));
     };
     const tick = () => {
       cur += (target - cur) * 0.14;
-      if (Math.abs(target - cur) < 0.0005) cur = target;
-      draw();
+      if (Math.abs(target - cur) < 0.0004) cur = target;
+      draw(cur);
       raf = cur === target ? 0 : requestAnimationFrame(tick);
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    const load = () => {
-      const want = window.innerHeight > window.innerWidth ? 'p' : 'l';
-      if (!near || want === set) return;
-      set = want;
-      ready = [];
-      const mine = ready;
-      frames = Array.from({ length: LAST + 1 }, (_, n) => {
-        const img = new Image();
-        img.src = walkSrc(want, n);
-        /* didekode di latar dulu supaya guliran tidak tersendat */
-        img.decode().then(() => { mine[n] = true; shown = ''; kick(); }, () => {});
-        return img;
-      });
     };
     const scroll = () => {
       const r = sec.getBoundingClientRect();
-      /* gerak dikurangi: langsung tampilkan di depan bar */
-      target = calm() ? 1 : clamp(-r.top / Math.max(1, r.height - cv.clientHeight));
-      if (calm()) cur = target;
-      /* peleburan ke warna bagian lokasi hanya di ujung adegan */
-      sec.style.setProperty('--akhir', clamp((target - 0.84) / 0.14).toFixed(2));
-      /* begitu guliran berhenti, pas-kan ke satu frame supaya gambarnya tajam, tidak berbayang */
-      clearTimeout(idle);
-      const p = target;
-      idle = setTimeout(() => {
-        target = 0.02 + (Math.round(LAST * clamp((p - 0.02) / 0.9)) / LAST) * 0.9;
-        kick();
-      }, 140);
-      kick();
+      /* gerak dikurangi: langsung tampilkan isi kedai */
+      target = calm() ? 1 : clamp(-r.top / Math.max(1, r.height - scene.current.parentElement.clientHeight));
+      if (cur < 0 || calm()) cur = target;
+      if (!raf) raf = requestAnimationFrame(tick);
     };
-    const size = () => {
-      /* kanvas tidak perlu lebih tajam daripada gambarnya (630x1120 di HP, 1280x720 di desktop) */
-      const tall = window.innerHeight > window.innerWidth;
-      const d = Math.min(window.devicePixelRatio || 1, (tall ? 1120 : 720) / Math.max(1, cv.clientHeight));
-      const w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
-      /* bilah alamat HP memicu resize; kanvas hanya diganti kalau ukurannya berubah */
-      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; shown = ''; }
-      load(); scroll();
-    };
-    const io = new IntersectionObserver(([x]) => { if (x.isIntersecting) { near = true; load(); io.disconnect(); } }, { rootMargin: '200% 0px' });
-    io.observe(sec);
-    size();
+    scroll();
     window.addEventListener('scroll', scroll, { passive: true });
-    window.addEventListener('resize', size);
-    return () => { io.disconnect(); clearTimeout(idle); cancelAnimationFrame(raf); window.removeEventListener('scroll', scroll); window.removeEventListener('resize', size); };
+    window.addEventListener('resize', scroll);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', scroll); window.removeEventListener('resize', scroll); };
   }, []);
 
   return (
     <section className="masuk" id="masuk" ref={box} aria-label="Masuk ke Kedai Teduh">
       <div className="pin">
-        <picture>
-          <source media="(orientation: portrait)" srcSet={walkSrc('p', 0)} />
-          <img src={walkSrc('l', 0)} alt="Pintu depan Kedai Teduh" loading="lazy" />
-        </picture>
-        <canvas ref={canvas} aria-hidden="true" />
+        <div className="adegan" ref={scene}>
+          <Layer name="dalam" className="dalam" alt="Bagian dalam Kedai Teduh: bar, rak, dan meja" />
+          <div className="redup" />
+          <div className="muka">
+            <Layer name="pintu" className="pintu" />
+            <Layer name="muka" className="tembok" />
+          </div>
+        </div>
       </div>
     </section>
   );

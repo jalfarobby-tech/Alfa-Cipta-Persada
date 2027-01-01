@@ -2,10 +2,6 @@ export const WA = '628197284796';
 export const IMG = '../assets/template/kafe/img/';
 /* GAMBAR diisi oleh satu_file.py saat demo digabung jadi satu file */
 export const src = (id) => globalThis.GAMBAR?.[id] || `${IMG}${id}.webp`;
-export const walkSrc = (set, n) => {
-  const f = String(n).padStart(2, '0');
-  return globalThis.GAMBAR?.[`walk-${set}-${f}`] || `${IMG}masuk/${set}/${f}.webp`;
-};
 export const rp = (n) => 'Rp' + n.toLocaleString('id-ID');
 
 export const DRINKS = [

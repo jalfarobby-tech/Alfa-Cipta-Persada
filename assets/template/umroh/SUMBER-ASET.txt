@@ -1,13 +1,9 @@
 Foto dari Pexels (lisensi Pexels, bebas dipakai termasuk komersial, atribusi tidak wajib):
-hero-kabah.jpg — Pexels 12336414
 paket-nabawi.jpg — Pexels 27628044
 nabawi-jamaah.jpg — Pexels 3687272
-interior-masjid.jpg — Pexels 16761847
-lorong-masjid.jpg — Pexels 460368
 kamar-hotel.jpg — Pexels 13316618
 jendela-pesawat.jpg — Pexels 27204168
 unta-gurun.jpg — Pexels 35672530
 jamaah-berdoa.jpg — Pexels 8164367
-pola-geometri.svg dan lengkung-mihrab.svg — dibuat Muse, bebas dipakai.
 Catatan: ini foto contoh untuk template demo. Untuk klien asli, ganti dengan foto travel-nya sendiri dan data izin/harga asli.
-unta-siluet.webp: dipotong dari foto iringan unta (unta-belakang). caveat-700.woff2: Fontsource Caveat (OFL).
+hero-gerbang-hp, pasangan-lansia: aset dari paket template (gambar contoh).

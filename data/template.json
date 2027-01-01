@@ -108,7 +108,8 @@
         "thumbH": 1731,
         "thumbAlt": "Layar kasir demo Barbershop di HP: dua layanan masuk nota, total Rp85.000 (data contoh)",
         "cat": "jasa",
-        "preview": "assets/img/template/pv-barber"
+        "preview": "assets/img/template/pv-barber",
+        "price": "Harga sesuai kebutuhan"
       },
       {
         "id": "kost",
@@ -128,7 +129,8 @@
         "thumb": "assets/img/template/kost-seruni-thumb.webp",
         "thumbAlt": "Tampilan demo template Kost di HP",
         "cat": "kost",
-        "preview": "assets/img/template/pv-kost"
+        "preview": "assets/img/template/pv-kost",
+        "price": "Harga sesuai kebutuhan"
       },
       {
         "id": "umroh",
@@ -149,9 +151,7 @@
         "wa": "Halo, saya mau tanya desain Travel Umroh.",
         "thumbAlt": "Tampilan demo website travel umroh",
         "cat": "travel",
-        "preview": "assets/img/template/pv-umroh",
-        "view": "Lihat demo",
-        "order": "Tanya desain ini"
+        "preview": "assets/img/template/pv-umroh"
       },
       {
         "id": "company",
@@ -168,7 +168,8 @@
         "thumb": "assets/img/template/pv-company-800.webp",
         "thumbAlt": "Demo Company Profile: judul besar \"Ruang yang dibangun dengan rapi\" dan render 3D rumah (contoh)",
         "cat": "usaha",
-        "preview": "assets/img/template/pv-company"
+        "preview": "assets/img/template/pv-company",
+        "price": "Harga sesuai kebutuhan"
       }
     ],
     "filters": {

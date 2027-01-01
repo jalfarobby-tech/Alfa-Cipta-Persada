@@ -85,7 +85,8 @@
         "wa": "Halo, saya mau tanya desain Barbershop.",
         "thumbAlt": "The demo till screen on a phone: two services on the receipt, total Rp85,000 (sample data)",
         "cat": "jasa",
-        "preview": "assets/img/template/pv-barber"
+        "preview": "assets/img/template/pv-barber",
+        "price": "Price on request"
       },
       {
         "id": "kost",
@@ -103,7 +104,8 @@
         "wa": "Halo, saya mau tanya desain Kost.",
         "thumbAlt": "The boarding house demo website on a phone",
         "cat": "kost",
-        "preview": "assets/img/template/pv-kost"
+        "preview": "assets/img/template/pv-kost",
+        "price": "Price on request"
       },
       {
         "id": "umroh",
@@ -124,9 +126,7 @@
         "wa": "Halo, saya mau tanya desain Travel Umroh.",
         "thumbAlt": "Umrah travel demo website",
         "cat": "travel",
-        "preview": "assets/img/template/pv-umroh",
-        "view": "View demo",
-        "order": "Ask about this design"
+        "preview": "assets/img/template/pv-umroh"
       },
       {
         "id": "company",
@@ -143,7 +143,8 @@
         "thumb": "assets/img/template/pv-company-800.webp",
         "thumbAlt": "Company Profile demo: large headline \"Ruang yang dibangun dengan rapi\" and a 3D render of a house (sample)",
         "cat": "usaha",
-        "preview": "assets/img/template/pv-company"
+        "preview": "assets/img/template/pv-company",
+        "price": "Price on request"
       }
     ],
     "soon": {

@@ -1686,3 +1686,22 @@ html:has([data-page=tjastip]){scroll-padding-top:76px}
     .menu-open .nav-menu .nav-cta{transition-delay:.46s}
   }
 }
+
+/* ========== Galeri Desain: jarak lebih rapat, kartu ringkas ========== */
+body[data-page=template] .page-hero{padding-block:36px 20px}
+body[data-page=template] .page-hero p{margin-top:14px}
+body[data-page=template] .page-hero::after{height:40px}
+body[data-page=template] .section{padding-block:28px}
+body[data-page=template] .section--alt{padding-block:40px 20px}
+body[data-page=template] .section:last-of-type{padding-bottom:64px}
+.tp-info>p:not(.tp-price){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.tp-btns .btn{justify-content:center;text-align:center;white-space:nowrap}
+.tp-card:focus-within{border-color:var(--silver)}
+.tp-card[data-cat=app] .tp-shot img{width:145%;max-width:none;height:145%;object-position:left top}
+@media (max-width:699px){
+  .tp-shot{aspect-ratio:16/9}
+  .tp-shot img{object-position:top}
+  .tp-info{padding:14px 14px 16px}
+  .tp-info>p:not(.tp-price){-webkit-line-clamp:2}
+  .tp-chips{flex-wrap:wrap;overflow:visible}
+}

@@ -199,11 +199,12 @@ function Seats({ seat, setSeat }) {
 
   useEffect(() => {
     const sec = box.current, cv = canvas.current, ctx = cv.getContext('2d');
-    let set = '', frames = [], raf = 0, cur = 0, target = 0, near = false;
+    let set = '', frames = [], ready = [], raf = 0, cur = 0, target = 0, near = false, shown = null;
     const draw = () => {
       let n = Math.round(cur), img = null;
-      for (let k = 0; k < FRAMES && !img; k++) img = [frames[n - k], frames[n + k]].find((f) => f && f.complete && f.naturalWidth);
-      if (!img) return;
+      for (let k = 0; k < FRAMES && !img; k++) img = [n - k, n + k].map((i) => ready[i] && frames[i]).find(Boolean);
+      if (!img || img === shown) return;
+      shown = img;
       const s = Math.max(cv.width / img.naturalWidth, cv.height / img.naturalHeight);
       const w = img.naturalWidth * s, h = img.naturalHeight * s;
       ctx.drawImage(img, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
@@ -219,10 +220,13 @@ function Seats({ seat, setSeat }) {
       const want = window.innerHeight > window.innerWidth ? 'p' : 'l';
       if (!near || want === set) return;
       set = want;
+      ready = [];
+      const mine = ready;
       frames = Array.from({ length: FRAMES }, (_, n) => {
         const img = new Image();
-        img.onload = () => { if (Math.abs(n - cur) < 2) draw(); };
         img.src = walkSrc(want, n);
+        /* didekode di latar dulu supaya guliran tidak tersendat */
+        img.decode().then(() => { mine[n] = true; if (!raf) raf = requestAnimationFrame(tick); }, () => {});
         return img;
       });
     };
@@ -237,10 +241,13 @@ function Seats({ seat, setSeat }) {
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const size = () => {
-      const d = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = cv.clientWidth * d;
-      cv.height = cv.clientHeight * d;
-      load(); scroll(); draw();
+      /* kanvas tidak perlu lebih tajam daripada gambarnya (630x1120 di HP, 1280x720 di desktop) */
+      const tall = window.innerHeight > window.innerWidth;
+      const d = Math.min(window.devicePixelRatio || 1, (tall ? 1120 : 720) / Math.max(1, cv.clientHeight));
+      const w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+      /* bilah alamat HP memicu resize; kanvas hanya diganti kalau ukurannya berubah */
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; shown = null; }
+      load(); scroll();
     };
     const io = new IntersectionObserver(([x]) => { if (x.isIntersecting) { near = true; load(); io.disconnect(); } }, { rootMargin: '150% 0px' });
     io.observe(sec);

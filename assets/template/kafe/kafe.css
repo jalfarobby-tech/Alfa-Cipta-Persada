@@ -101,9 +101,19 @@ input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
 input:focus-visible+span{outline:3px solid var(--lemon);outline-offset:2px}
 .masuk{height:380vh;height:380svh;background:var(--night);color:#fff}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.pin>picture img,.pin>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pin>canvas{opacity:0}
-.pin>canvas.ready{opacity:1}
+/* adegan selalu menutupi layar dengan rasio gambarnya, jadi titik engsel dan pintu tetap pas */
+.adegan{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100vw,177.78vh);width:max(100vw,177.78svh);aspect-ratio:16/9}
+.adegan picture,.adegan img,.redup,.muka{position:absolute;inset:0;width:100%;height:100%}
+.adegan img{display:block;user-select:none}
+.dalam{transform-origin:50% 48%;will-change:transform}
+.redup{background:#050a1e;opacity:.55}
+.muka{transform-origin:50% 60.9%;perspective:1400px;will-change:transform,opacity}
+.pintu{transform-origin:41.4% 62%;will-change:transform}
+@media(orientation:portrait){
+  .adegan{width:max(100vw,56.25vh);width:max(100vw,56.25svh);aspect-ratio:9/16}
+  .muka{transform-origin:50% 58.5%}
+  .pintu{transform-origin:28.8% 59.4%}
+}
 /* tepi bawah melebur ke warna bagian lokasi, jadi sambungannya halus */
 .pin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;pointer-events:none;opacity:var(--akhir,0);background:linear-gradient(transparent,var(--cobalt))}
 @media(prefers-reduced-motion:reduce){.masuk{height:100vh;height:100svh}}

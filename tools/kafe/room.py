@@ -143,11 +143,13 @@ if view=='masuk':
     for o in list(bpy.context.scene.objects):
         if o.type=='LIGHT' and o.data.type=='SUN': o.data.energy=0.0
     dinding=mat('depan','16234f',0.7)
+    sebelum=set(bpy.context.scene.objects)
     # lantai sambungan, aspal, dinding samping
-    box((13,2.5,0.5),(0.5,-6.4,-0.27),wood,0.02)
-    box((30,14,0.5),(0.5,-14.6,-0.3),noisy('aspal','15161c','24262f',nscale=14,rough=0.55),0.02)
-    box((0.35,14,12),(6.6,0,6),wall,0.03)
-    box((10.4,0.35,6.06),(0,5.151,8.57),wall,0); box((0.35,10.4,6.06),(-5.151,0,8.57),plaster,0)
+    dalam_extra=[box((13,2.5,0.5),(0.5,-6.4,-0.27),wood,0.02).name]
+    box((30,14,0.5),(0.5,-14.6,-0.25),noisy('aspal','15161c','24262f',nscale=14,rough=0.55),0.02)
+    dalam_extra.append(box((0.35,14,12),(6.6,0,6),wall,0.03).name)
+    dalam_extra.append(box((10.4,0.35,6.06),(0,5.151,8.57),wall,0).name)
+    dalam_extra.append(box((0.35,10.4,6.06),(-5.151,0,8.57),plaster,0).name)
     # muka kedai: pintu di x 0..2, jendela di kiri dan kanan
     Y=-7.4
     for x0,x1,z0,z1 in [(-12,-4.4,0,9),(-4.4,-1.0,0,0.9),(-4.4,-1.0,3.5,9),(-1.0,0,0,9),(0,2,3.7,9),(2,3.0,0,9),(3.0,5.4,0,0.9),(3.0,5.4,3.5,9),(5.4,13,0,9)]:
@@ -167,39 +169,41 @@ if view=='masuk':
     for x in (-1.6,3.6): plant(x,-8.2,0,0.9)
     light('AREA',(1,-8.4,5.6),90,'ffe2b0',1.2,(1,-7.6,0))
     light('AREA',(-6,-14,8),350,'8fa8ff',6,(0,-7,1))
-    # titik kunci: frame, posisi kamera, arah, lensa, bukaan pintu, terang
-    K=[(0,(1.0,-16.5,2.7),(1.0,-7.4,2.6),40,0,0.25),
-       (18,(1.0,-11.8,2.45),(1.0,-4,2.2),35,55,0.4),
-       (33,(1.0,-7.7,2.4),(0.97,1,2.0),29,100,1.0),
-       (43,(1.0,-5.7,2.55),(0.96,2,1.95),30,100,1.2),
-       (60,(0.95,-3.8,2.85),(0.92,2.5,2.0),34,100,1.05)]
-    if h>w: K[-1]=(60,(1.18,-3.8,2.85),(1.18,2.5,2.0),34,100,1.05)  # HP: papan nama tetap utuh
-    else: K[-1]=(60,(0.95,-3.8,2.85),(0.92,2.5,2.22),34,100,1.05)
-    # kurva halus (kubik monoton) supaya laju kamera tidak menyentak di titik kunci
-    def kurva(ys,f):
-        xs=[k[0] for k in K]; n=len(xs)
-        d=[(ys[i+1]-ys[i])/(xs[i+1]-xs[i]) for i in range(n-1)]
-        m=[d[0]]+[0 if d[i-1]*d[i]<=0 else 2/(1/d[i-1]+1/d[i]) for i in range(1,n-1)]+[0]
-        i=max(k for k in range(n-1) if xs[k]<=f); hh=xs[i+1]-xs[i]; t=(f-xs[i])/hh
-        return (ys[i]*(2*t**3-3*t*t+1)+hh*m[i]*(t**3-2*t*t+t)+ys[i+1]*(-2*t**3+3*t*t)+hh*m[i+1]*(t**3-t*t))
-    frames=[int(v) for v in sys.argv[6].split(',')] if len(sys.argv)>6 else range(61)
-    cam=camera(K[0][1],K[0][2],lens=K[0][3])
+    # Tiga lapisan beresolusi tinggi yang digerakkan di halaman web (bukan puluhan frame):
+    #   muka.png  = dinding depan, pintu dan jendela berlubang (transparan)
+    #   pintu.png = daun pintu saja, digambar tertutup (transparan)
+    #   dalam.png = isi ruangan
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
     datar=w>h
-    first=True
-    for f in frames:
-        loc=Vector([kurva([k[1][i] for k in K],f) for i in range(3)])
-        tgt=Vector([kurva([k[2][i] for k in K],f) for i in range(3)])
-        cam.location=loc; cam.rotation_euler=(tgt-loc).to_track_quat('-Z','Y').to_euler()
-        cam.data.lens=kurva([k[3] for k in K],f)*(0.72 if datar else 1)
-        pintu.rotation_euler=(0,0,radians(kurva([k[4] for k in K],f)))
-        exp=kurva([k[5] for k in K],f)
-        path=f'{out}/{f:02d}.png'
-        if first:
-            bpy.context.scene.render.use_persistent_data=True
-            render(path,w,h,spl,world='0c1230',wstr=0.5,exposure=exp); first=False
-        else:
-            bpy.context.scene.view_settings.exposure=exp
-            bpy.context.scene.render.filepath=path; bpy.ops.render.render(write_still=True)
+    depan=[o for o in bpy.context.scene.objects if o.type in ('MESH','FONT','CURVE') and o not in sebelum]
+    daun=[o for o in depan if o.parent==pintu]
+    # lantai sambungan dan dinding samping termasuk isi ruangan, bukan muka kedai
+    isi_tambahan=[o for o in depan if o.name in dalam_extra]
+    muka=[o for o in depan if o not in daun and o not in isi_tambahan]
+    semua=[o for o in bpy.context.scene.objects if o.type in ('MESH','FONT','CURVE')]
+    def tampil(daftar):
+        for o in semua: o.hide_render = o not in daftar
+    def bidik(cam,loc,tgt,lens):
+        cam.location=loc; cam.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); cam.data.lens=lens
+    luar=((1.0,-16.5,2.7),(1.0,-7.4,2.6),40*(0.72 if datar else 1))
+    x=0.95 if datar else 1.18
+    masuk_cam=((x,-6.4,2.75),(x,2.5,2.15 if datar else 2.0),30*(0.8 if datar else 1.08))
+    cam=camera(luar[0],luar[1],lens=luar[2])
+    sc=bpy.context.scene
+    sc.render.film_transparent=True
+    tampil(muka)
+    sc.render.image_settings.color_mode='RGBA'
+    render(f'{out}/muka.png',w,h,spl,world='0c1230',wstr=0.5,exposure=0.3,transparent=True)
+    tampil(daun); sc.render.filepath=f'{out}/pintu.png'; bpy.ops.render.render(write_still=True)
+    bpy.context.view_layer.update()
+    def P(px,pz):
+        v=world_to_camera_view(sc,cam,Vector((px,-7.4,pz))); return [round(v.x,4),round(1-v.y,4)]
+    json.dump({'engsel':P(0.02,1.83),'tengah':P(1.0,1.9),'kiri':P(0.0,3.7),'kanan':P(2.0,0.0)},open(f'{out}/layout.json','w'))
+    tampil([o for o in semua if o not in muka and o not in daun])
+    sc.render.film_transparent=False; sc.render.image_settings.color_mode='RGB'
+    bidik(cam,*masuk_cam); sc.view_settings.exposure=1.0
+    sc.render.filepath=f'{out}/dalam.png'; bpy.ops.render.render(write_still=True)
 elif view=='iso':
     camera((17,-20,17),(0,0,2.0),ortho=15.6)
     render(out,w,h,spl,world='223830',wstr=0.55,transparent=True)

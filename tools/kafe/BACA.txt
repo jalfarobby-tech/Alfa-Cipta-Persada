@@ -2,7 +2,7 @@
 # pip install bpy
 # python drink.py aren|latte|tubruk|pandan|jeruk hasil.png 900 1125 72
 # python room.py ruang.png 1500 1390 64
-# Adegan "masuk ke kedai" (digulir): room.py folder 630 1120 10 masuk (HP), 1280 720 10 masuk (desktop), lalu simpan webp ke assets/template/kafe/img/masuk/p dan l
+# Adegan "masuk ke kedai" (digulir): room.py folder 1440 2560 32 masuk (HP) dan 2560 1440 32 masuk (desktop), lalu `python3 tools/kafe/lapisan.py FOLDER_HP FOLDER_DESKTOP` (membuat assets/template/kafe/img/masuk_{p,l}_{muka,pintu,dalam}.webp). Titik di layout.json dipakai sebagai transform-origin di kafe.css
 # Minuman dirender tanpa latar (transparan); tepi bayangan dihaluskan sebelum disimpan ke webp.
 # Gabung jadi satu file: python3 tools/kafe/satu_file.py hasil.html
 

@@ -54,7 +54,7 @@
         "thumb": "assets/img/template/kafe-hp.webp",
         "tag": "Available",
         "name": "3D Cafe Design",
-        "text": "A cafe website with 3D-rendered images. Visitors browse drinks, build an order, and send it on WhatsApp.",
+        "text": "A café website with 3D images. Visitors swipe between drinks, the colors follow, then they order on WhatsApp.",
         "features": [
           "3D-rendered drinks and room view",
           "Menu with an automatic order total",

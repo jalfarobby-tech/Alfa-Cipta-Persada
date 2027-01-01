@@ -73,7 +73,7 @@
         "thumb": "assets/img/template/kafe-hp.webp",
         "tag": "Tersedia",
         "name": "Desain Kafe 3D",
-        "text": "Website kafe dengan gambar 3D. Pengunjung lihat minuman, susun pesanan, lalu kirim lewat WhatsApp.",
+        "text": "Website kafe dengan gambar 3D. Pengunjung geser untuk ganti minuman, warnanya ikut berubah, lalu pesan lewat WhatsApp.",
         "features": [
           "Foto minuman dan ruangan dari render 3D",
           "Menu dengan total pesanan otomatis",

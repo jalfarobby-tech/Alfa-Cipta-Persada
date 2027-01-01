@@ -2,7 +2,7 @@
 # pip install bpy
 # python drink.py aren|latte|tubruk|pandan|jeruk hasil.png 900 1125 72
 # python room.py ruang.png 1500 1390 64
-# Pemandangan tempat duduk: room.py hasil.png 1200 900 40 bar|meja|jendela
+# Bagian tempat duduk (digulir): room.py folder 630 1120 12 walk (HP), 1280 720 12 walk (desktop), lalu simpan webp ke assets/template/kafe/img/walk/p dan l
 # Minuman dirender tanpa latar (transparan); tepi bayangan dihaluskan sebelum disimpan ke webp.
 # Gabung jadi satu file: python3 tools/kafe/satu_file.py hasil.html
 

@@ -136,7 +136,31 @@ light('AREA',(-4.3,-2.6,3.0),220,'e8f1ff',2.4,(2,-2,0))
 light('AREA',(8,-8,9),550,'cfe0ff',7,(0,0,1))
 light('AREA',(0,0,9),260,'f4f6ff',6,(0,0,0))
 view=sys.argv[5] if len(sys.argv)>5 else 'iso'
-if view=='iso':
+if view=='walk':
+    # kamera berjalan bar -> meja -> jendela untuk bagian "Pilih tempat duduk" (digulir)
+    # out = folder hasil; argumen ke-6 (opsional) = daftar nomor frame, mis. 0,18,36
+    box((0.35,14,12),(6.6,0,6),wall,0.03); box((14,0.35,12),(0,-7.4,6),wall,0.03)
+    box((10.4,0.35,6.06),(0,5.151,8.57),wall,0); box((0.35,10.4,6.06),(-5.151,0,8.57),plaster,0)
+    light('AREA',(1.5,-3,5.2),130,'eef2ff',4,(-1,0,0))
+    K=[((-2.9,-3.6,3.1),(0.9,2.4,1.85),34),((1.0,-4.6,3.2),(-2.5,-1.0,1.35),36),((0.3,-5.4,3.0),(-4.5,-2.4,1.6),38)]
+    STEP=18; total=STEP*(len(K)-1)+1
+    frames=[int(v) for v in sys.argv[6].split(',')] if len(sys.argv)>6 else range(total)
+    cam=camera(K[0][0],K[0][1],lens=K[0][2])
+    tegak=h>w
+    first=True
+    for f in frames:
+        i=min(f//STEP,len(K)-2); t=(f-i*STEP)/STEP; t=t*t*(3-2*t)
+        a,b=K[i],K[i+1]
+        loc=Vector(a[0]).lerp(Vector(b[0]),t); tgt=Vector(a[1]).lerp(Vector(b[1]),t)
+        cam.location=loc; cam.rotation_euler=(tgt-loc).to_track_quat('-Z','Y').to_euler()
+        cam.data.lens=(a[2]+(b[2]-a[2])*t)*(0.82 if tegak else 0.9)
+        path=f'{out}/{f:02d}.png'
+        if first:
+            bpy.context.scene.render.use_persistent_data=True
+            render(path,w,h,spl,world='46506a',wstr=0.6,exposure=0.25); first=False
+        else:
+            bpy.context.scene.render.filepath=path; bpy.ops.render.render(write_still=True)
+elif view=='iso':
     camera((17,-20,17),(0,0,2.0),ortho=15.6)
     render(out,w,h,spl,world='223830',wstr=0.55,transparent=True)
 else:

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { WA, src, rp, DRINKS, SNACKS, SEATS, ITEMS } from './data.js';
+import { WA, src, walkSrc, rp, DRINKS, SNACKS, SEATS, ITEMS } from './data.js';
 
 const N = DRINKS.length;
 const mod = (n) => ((n % N) + N) % N;
@@ -186,41 +186,102 @@ function Menu({ qty, add }) {
   );
 }
 
+/* satu ruangan selayar penuh: digulir, kamera jalan dari bar ke meja lalu ke jendela */
+const STEP = 18, FRAMES = STEP * (SEATS.length - 1) + 1;
+const STOPS = [0.04, 0.5, 0.96];
+const ease = (t) => Math.min(1, Math.max(0, t));
+/* posisi gulir (0..1) ke nomor frame, dengan jeda di tiap tempat */
+const frameAt = (p) => STEP * (ease((p - 0.12) / 0.32) + ease((p - 0.56) / 0.32));
+
 function Seats({ seat, setSeat }) {
-  const view = useRef(null);
-  const i = SEATS.findIndex((s) => s.id === seat);
-  const swipe = useRef(null);
-  const pan = (e) => {
-    if (calm()) return;
-    const r = view.current.getBoundingClientRect();
-    view.current.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-    view.current.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+  const box = useRef(null), canvas = useRef(null);
+  const [at, setAt] = useState(0);
+
+  useEffect(() => {
+    const sec = box.current, cv = canvas.current, ctx = cv.getContext('2d');
+    let set = '', frames = [], raf = 0, cur = 0, target = 0, near = false;
+    const draw = () => {
+      let n = Math.round(cur), img = null;
+      for (let k = 0; k < FRAMES && !img; k++) img = [frames[n - k], frames[n + k]].find((f) => f && f.complete && f.naturalWidth);
+      if (!img) return;
+      const s = Math.max(cv.width / img.naturalWidth, cv.height / img.naturalHeight);
+      const w = img.naturalWidth * s, h = img.naturalHeight * s;
+      ctx.drawImage(img, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+      cv.classList.add('ready');
+    };
+    const tick = () => {
+      cur += (target - cur) * 0.2;
+      if (Math.abs(target - cur) < 0.05) cur = target;
+      draw();
+      raf = cur === target ? 0 : requestAnimationFrame(tick);
+    };
+    const load = () => {
+      const want = window.innerHeight > window.innerWidth ? 'p' : 'l';
+      if (!near || want === set) return;
+      set = want;
+      frames = Array.from({ length: FRAMES }, (_, n) => {
+        const img = new Image();
+        img.onload = () => { if (Math.abs(n - cur) < 2) draw(); };
+        img.src = walkSrc(want, n);
+        return img;
+      });
+    };
+    const scroll = () => {
+      const r = sec.getBoundingClientRect();
+      const p = ease(-r.top / Math.max(1, r.height - cv.clientHeight));
+      const stop = p < 0.28 ? 0 : p < 0.72 ? 1 : 2;
+      setAt(stop);
+      /* gerak dikurangi: langsung loncat ke tiap tempat */
+      target = calm() ? stop * STEP : frameAt(p);
+      if (calm()) cur = target;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const size = () => {
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = cv.clientWidth * d;
+      cv.height = cv.clientHeight * d;
+      load(); scroll(); draw();
+    };
+    const io = new IntersectionObserver(([x]) => { if (x.isIntersecting) { near = true; load(); io.disconnect(); } }, { rootMargin: '150% 0px' });
+    io.observe(sec);
+    size();
+    window.addEventListener('scroll', scroll, { passive: true });
+    window.addEventListener('resize', size);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); window.removeEventListener('scroll', scroll); window.removeEventListener('resize', size); };
+  }, []);
+
+  const go = (k) => {
+    const sec = box.current;
+    const top = sec.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + STOPS[k] * (sec.offsetHeight - canvas.current.clientHeight), behavior: calm() ? 'auto' : 'smooth' });
   };
-  const up = (e) => {
-    if (swipe.current === null) return;
-    const d = e.clientX - swipe.current;
-    swipe.current = null;
-    if (Math.abs(d) > 45) setSeat(SEATS[(i - Math.sign(d) + SEATS.length) % SEATS.length].id);
-  };
+  const s = SEATS[at], chosen = seat === s.id;
+
   return (
-    <section className="room wrap" id="tempat">
-      <Slide as="h2">Pilih tempat duduk</Slide>
-      <p className="lead">Kalau minum di sini, pilihanmu ikut terkirim bersama pesanan.</p>
-      <Slide from="right" className="place">
-        <div className="view" ref={view} onPointerMove={pan} onPointerDown={(e) => { swipe.current = e.clientX; }} onPointerUp={up} onPointerCancel={() => { swipe.current = null; }}>
-          {SEATS.map((s, k) => (
-            <img key={s.id} className={k === i ? 'on' : k < i ? 'before' : 'after'} src={src(s.id)} width="1200" height="900" alt={k === i ? `Area ${s.name.toLowerCase()}` : ''} loading="lazy" draggable="false" />
-          ))}
+    <section className="walk" id="tempat" ref={box}>
+      <div className="pin">
+        <picture>
+          <source media="(orientation: portrait)" srcSet={walkSrc('p', 0)} />
+          <img src={walkSrc('l', 0)} alt="Ruangan Kedai Teduh: bar, meja berdua, dan bangku di jendela" loading="lazy" />
+        </picture>
+        <canvas ref={canvas} aria-hidden="true" />
+        <div className="head wrap">
+          <h2>Pilih tempat duduk</h2>
+          <p>Gulir untuk keliling ruangan.</p>
         </div>
-        <div className="seats" role="radiogroup" aria-label="Tempat duduk">
-          {SEATS.map((s) => (
-            <label key={s.id} className="seat">
-              <input type="radio" name="seat" checked={seat === s.id} onChange={() => setSeat(s.id)} />
-              <span><b>{s.name}</b><small>{s.count}</small><em>{s.text}</em></span>
-            </label>
-          ))}
+        <div className="cap wrap">
+          <div className="capin" key={s.id} aria-live="polite">
+            <h3>{s.name}</h3>
+            <p><b>{s.count}.</b> {s.text}</p>
+          </div>
+          <button type="button" className="sit" aria-pressed={chosen} onClick={() => setSeat(s.id)}>{chosen ? 'Tempat pilihanmu' : 'Duduk di sini'}</button>
+          <div className="stops">
+            {SEATS.map((x, k) => (
+              <button type="button" key={x.id} aria-current={k === at ? 'true' : undefined} onClick={() => go(k)}>{x.name}</button>
+            ))}
+          </div>
         </div>
-      </Slide>
+      </div>
     </section>
   );
 }

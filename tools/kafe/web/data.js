@@ -4,7 +4,7 @@ export const IMG = '../assets/template/kafe/img/';
 export const src = (id) => globalThis.GAMBAR?.[id] || `${IMG}${id}.webp`;
 export const walkSrc = (set, n) => {
   const f = String(n).padStart(2, '0');
-  return globalThis.GAMBAR?.[`walk-${set}-${f}`] || `${IMG}walk/${set}/${f}.webp`;
+  return globalThis.GAMBAR?.[`walk-${set}-${f}`] || `${IMG}masuk/${set}/${f}.webp`;
 };
 export const rp = (n) => 'Rp' + n.toLocaleString('id-ID');
 
@@ -20,10 +20,5 @@ export const SNACKS = [
   { id: 'roti', name: 'Roti bakar srikaya', price: 17000, text: 'Roti tebal, srikaya pandan.' },
   { id: 'tahu', name: 'Tahu walik', price: 16000, text: 'Isi ayam, sambal kecap.' },
   { id: 'singkong', name: 'Singkong keju', price: 15000, text: 'Empuk di dalam, keju parut.' },
-];
-export const SEATS = [
-  { id: 'bar', name: 'Bar', count: '4 kursi', text: 'Pas untuk mampir sebentar sambil lihat kopi diseduh.' },
-  { id: 'meja', name: 'Meja', count: '2 meja berdua', text: 'Enak untuk ngobrol berdua.' },
-  { id: 'jendela', name: 'Jendela', count: 'Bangku panjang', text: 'Sudut paling terang, ada colokan.' },
 ];
 export const ITEMS = [...DRINKS, ...SNACKS];

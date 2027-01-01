@@ -137,11 +137,9 @@ light('AREA',(8,-8,9),550,'cfe0ff',7,(0,0,1))
 light('AREA',(0,0,9),260,'f4f6ff',6,(0,0,0))
 view=sys.argv[5] if len(sys.argv)>5 else 'iso'
 if view=='masuk':
-    # animasi "masuk ke kedai" (digulir): dari luar, pintu terbuka, terang, berhenti di depan bar.
+    # animasi "masuk ke kedai" (digulir): dari luar, pintu terbuka, terang, berhenti di depan bar (61 frame).
     # out = folder hasil; argumen ke-6 (opsional) = daftar nomor frame, mis. 0,20,40
-    import json
     from math import radians
-    from bpy_extras.object_utils import world_to_camera_view
     for o in list(bpy.context.scene.objects):
         if o.type=='LIGHT' and o.data.type=='SUN': o.data.energy=0.0
     dinding=mat('depan','16234f',0.7)
@@ -169,25 +167,32 @@ if view=='masuk':
     for x in (-1.6,3.6): plant(x,-8.2,0,0.9)
     light('AREA',(1,-8.4,5.6),90,'ffe2b0',1.2,(1,-7.6,0))
     light('AREA',(-6,-14,8),350,'8fa8ff',6,(0,-7,1))
-    # frame: posisi kamera, arah, lensa, bukaan pintu, terang
+    # titik kunci: frame, posisi kamera, arah, lensa, bukaan pintu, terang
     K=[(0,(1.0,-16.5,2.7),(1.0,-7.4,2.6),40,0,0.25),
-       (12,(1.0,-11.8,2.45),(1.0,-4,2.2),35,55,0.35),
-       (22,(1.0,-7.7,2.4),(0.95,1,2.0),28,100,1.0),
-       (28,(1.0,-6.2,2.55),(0.9,2,1.9),28,100,1.3),
-       (40,(0.9,-2.7,3.0),(0.85,2.5,2.05),36,100,0.85)]
-    frames=[int(v) for v in sys.argv[6].split(',')] if len(sys.argv)>6 else range(41)
-    if h>w: K[-1]=(40,(1.18,-2.7,3.0),(1.18,2.5,2.05),35,100,0.85)  # HP: papan nama tetap utuh
+       (18,(1.0,-11.8,2.45),(1.0,-4,2.2),35,55,0.4),
+       (33,(1.0,-7.7,2.4),(0.97,1,2.0),29,100,1.0),
+       (43,(1.0,-5.7,2.55),(0.96,2,1.95),30,100,1.2),
+       (60,(0.95,-3.8,2.85),(0.92,2.5,2.0),34,100,1.05)]
+    if h>w: K[-1]=(60,(1.18,-3.8,2.85),(1.18,2.5,2.0),34,100,1.05)  # HP: papan nama tetap utuh
+    else: K[-1]=(60,(0.95,-3.8,2.85),(0.92,2.5,2.22),34,100,1.05)
+    # kurva halus (kubik monoton) supaya laju kamera tidak menyentak di titik kunci
+    def kurva(ys,f):
+        xs=[k[0] for k in K]; n=len(xs)
+        d=[(ys[i+1]-ys[i])/(xs[i+1]-xs[i]) for i in range(n-1)]
+        m=[d[0]]+[0 if d[i-1]*d[i]<=0 else 2/(1/d[i-1]+1/d[i]) for i in range(1,n-1)]+[0]
+        i=max(k for k in range(n-1) if xs[k]<=f); hh=xs[i+1]-xs[i]; t=(f-xs[i])/hh
+        return (ys[i]*(2*t**3-3*t*t+1)+hh*m[i]*(t**3-2*t*t+t)+ys[i+1]*(-2*t**3+3*t*t)+hh*m[i+1]*(t**3-t*t))
+    frames=[int(v) for v in sys.argv[6].split(',')] if len(sys.argv)>6 else range(61)
     cam=camera(K[0][1],K[0][2],lens=K[0][3])
     datar=w>h
     first=True
     for f in frames:
-        k=max(i for i in range(len(K)-1) if K[i][0]<=f)
-        a,b=K[k],K[k+1]; t=(f-a[0])/(b[0]-a[0])
-        loc=Vector(a[1]).lerp(Vector(b[1]),t); tgt=Vector(a[2]).lerp(Vector(b[2]),t)
+        loc=Vector([kurva([k[1][i] for k in K],f) for i in range(3)])
+        tgt=Vector([kurva([k[2][i] for k in K],f) for i in range(3)])
         cam.location=loc; cam.rotation_euler=(tgt-loc).to_track_quat('-Z','Y').to_euler()
-        cam.data.lens=(a[3]+(b[3]-a[3])*t)*(0.72 if datar else 1)
-        pintu.rotation_euler=(0,0,radians(a[4]+(b[4]-a[4])*t))
-        exp=a[5]+(b[5]-a[5])*t
+        cam.data.lens=kurva([k[3] for k in K],f)*(0.72 if datar else 1)
+        pintu.rotation_euler=(0,0,radians(kurva([k[4] for k in K],f)))
+        exp=kurva([k[5] for k in K],f)
         path=f'{out}/{f:02d}.png'
         if first:
             bpy.context.scene.render.use_persistent_data=True
@@ -195,12 +200,6 @@ if view=='masuk':
         else:
             bpy.context.scene.view_settings.exposure=exp
             bpy.context.scene.render.filepath=path; bpy.ops.render.render(write_still=True)
-        if f==40:
-            # letak gelas di atas bar (pecahan lebar/tinggi gambar), dipakai halaman web
-            bpy.context.view_layer.update()
-            P=lambda x: world_to_camera_view(bpy.context.scene,cam,Vector((x,1.75,1.79)))
-            m,l,r=P(1.05),P(0.25),P(1.85)
-            json.dump({'x':round(m.x,4),'y':round(1-m.y,4),'w':round(r.x-l.x,4)},open(f'{out}/gelas.json','w'))
 elif view=='iso':
     camera((17,-20,17),(0,0,2.0),ortho=15.6)
     render(out,w,h,spl,world='223830',wstr=0.55,transparent=True)

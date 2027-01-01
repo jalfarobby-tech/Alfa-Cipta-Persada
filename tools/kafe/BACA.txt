@@ -5,3 +5,7 @@
 # Pemandangan tempat duduk: room.py hasil.png 1200 900 40 bar|meja|jendela
 # Minuman dirender tanpa latar (transparan); tepi bayangan dihaluskan sebelum disimpan ke webp.
 # Gabung jadi satu file: python3 tools/kafe/satu_file.py hasil.html
+
+Halaman demo dibuat dengan React. Sumbernya di tools/kafe/web/ (App.jsx, data.js).
+Jangan edit template/kafe.html atau kafe.js langsung. Setelah mengubah sumber atau kafe.css:
+  cd tools/kafe/web && npm install && npm run build

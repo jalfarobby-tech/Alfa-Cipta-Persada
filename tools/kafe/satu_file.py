@@ -12,17 +12,15 @@ def uri(path, mime):
 html = (root / 'template/kafe.html').read_text()
 css = (asset / 'kafe.css').read_text()
 css = re.sub(r'url\((fonts/[^)]+)\)', lambda m: f'url({uri(asset / m[1], "font/woff2")})', css)
-js = (asset / 'kafe.js').read_text()
+js = (asset / 'kafe.js').read_text().replace('</script', '<\\/script')
 
-# tiap gambar disimpan sekali saja, lalu dipasang ke semua <img> yang memakainya
+# gambar ditanam ke HTML, dan daftarnya dipasang sebelum React jalan
 imgs = {p.stem: uri(p, 'image/webp') for p in sorted((asset / 'img').glob('*.webp'))}
-html = re.sub(r'src="\.\./assets/template/kafe/img/(\w+)\.webp"', r'data-img="\1"', html)
-loader = ('const GAMBAR = ' + json.dumps(imgs) + ';\n'
-          'document.querySelectorAll("img[data-img]").forEach((i) => { i.src = GAMBAR[i.dataset.img]; });\n')
-
-html = re.sub(r'<link rel="(icon|preload)"[^>]*>\n', '', html)
-html = html.replace('<link rel="stylesheet" href="../assets/template/kafe/kafe.css">', f'<style>\n{css}</style>')
+html = re.sub(r'src="\.\./assets/template/kafe/img/(\w+)\.webp"', lambda m: f'src="{imgs[m[1]]}"', html)
+loader = 'window.GAMBAR = ' + json.dumps(imgs) + ';\n'
+html = re.sub(r'<link rel="(icon|preload)"[^>]*>\n?', '', html)
+html = re.sub(r'<link rel="stylesheet" href="[^"]*kafe\.css[^"]*">', lambda m: f'<style>\n{css}</style>', html)
+html = re.sub(r'<script src="[^"]*kafe\.js[^"]*" defer></script>\n?', '', html)
 html = html.replace('href="./"', f'href="{site}template/"')
-html = html.replace('<script src="../assets/template/kafe/kafe.js" defer></script>',
-                    f'<script>\n{js}</script>\n<script>\n{loader}</script>')
+html = html.replace('</body>', f'<script>\n{loader}</script>\n<script>\n{js}</script>\n</body>')
 pathlib.Path(sys.argv[1]).write_text(html)

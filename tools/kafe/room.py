@@ -1,17 +1,17 @@
 import sys; sys.path.insert(0,__file__.rsplit('/',1)[0]); from lib import *
 out,w,h,spl=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])
 reset()
-wood=noisy('wood','4a2a17','8d5a34',scale=(0.4,6,6),nscale=2,rough=0.4,bump=0.15)
-dark=noisy('dark','2a170c','4d2e1a',scale=(6,6,0.4),nscale=2,rough=0.45)
-wall=noisy('wall','1d4a3b','256052',nscale=3,rough=0.92,bump=0.25)
-plaster=noisy('pl','d9cdb4','e8dec8',nscale=4,rough=0.9,bump=0.3)
-brick=[mat('br%d'%i,c,0.85) for i,c in enumerate(['a14a2e','8c3d26','b25a38','96452c'])]
+wood=noisy('wood','3b2c24','6e5546',scale=(0.4,6,6),nscale=2,rough=0.4,bump=0.15)
+dark=noisy('dark','1c1718','332a29',scale=(6,6,0.4),nscale=2,rough=0.45)
+wall=noisy('wall','1b3272','223f8c',nscale=3,rough=0.92,bump=0.25)
+plaster=noisy('pl','ccd5e0','dfe6ee',nscale=4,rough=0.9,bump=0.3)
+brick=[mat('br%d'%i,c,0.85) for i,c in enumerate(['dfe3e8','d2d8e0','e8ebef','c9d0da'])]
 cream=mat('cr','ece5d5',0.25,coat=0.5); brass=mat('brass','c8963e',0.28,1); black=mat('bk','141414',0.45)
 leaf=[mat('lf%d'%i,c,0.5) for i,c in enumerate(['2f6b37','3f7f3a','24542d'])]
-clay=mat('clay','b0603a',0.75)
+clay=mat('clay','e6e2da',0.6)
 # alas dan lantai tegel
 box((10.4,10.4,0.7),(0,0,-0.36),noisy('base','151210','241e19',rough=0.8),0.08)
-planks=[noisy('fl%d'%i,c1,c2,scale=(0.5,6,6),nscale=2.2,rough=0.3,bump=0.12,coat=0.25) for i,(c1,c2) in enumerate([('6a3f20','a9713f'),('744824','b47c48'),('5e371c','9a6436'),('7d5029','bd8752')])]
+planks=[noisy('fl%d'%i,c1,c2,scale=(0.5,6,6),nscale=2.2,rough=0.3,bump=0.12,coat=0.25) for i,(c1,c2) in enumerate([('8d7d6e','b9a995'),('968777','c4b5a2'),('83735f','ad9c86'),('9c8d7c','c9bba8')])]
 for j in range(20):
     y=-4.75+j*0.5; x=-5.0-random.uniform(0,1.8)
     while x<5.0:
@@ -27,10 +27,10 @@ for r in range(13):
 # jendela di dinding kiri, cahaya sore
 def luar():
     # pemandangan luar jendela: pepohonan buram dan langit sore
-    m=mat('sky','ffd9a0',0.5,emit='ffc98a',estr=2.4); nt=m.node_tree; N=nt.nodes; L=nt.links; bs=N['Principled BSDF']
+    m=mat('sky','cfe6ff',0.5,emit='cfe6ff',estr=2.0); nt=m.node_tree; N=nt.nodes; L=nt.links; bs=N['Principled BSDF']
     tc=N.new('ShaderNodeTexCoord'); n=N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=1.1; n.inputs['Detail'].default_value=7; n.inputs['Roughness'].default_value=0.7
-    rp=N.new('ShaderNodeValToRGB'); e=rp.color_ramp.elements; e[0].position=0.25; e[0].color=hexc('6e7f4e'); e[1].position=0.75; e[1].color=hexc('ffe6bd')
-    k=e.new(0.5); k.color=hexc('d9c690')
+    rp=N.new('ShaderNodeValToRGB'); e=rp.color_ramp.elements; e[0].position=0.25; e[0].color=hexc('4f7f62'); e[1].position=0.75; e[1].color=hexc('eef6ff')
+    k=e.new(0.5); k.color=hexc('a9ccdc')
     L.new(tc.outputs['Object'],n.inputs['Vector']); L.new(n.outputs['Fac'],rp.inputs[0]); L.new(rp.outputs[0],bs.inputs['Emission Color'])
     bs.inputs['Base Color'].default_value=(0,0,0,1)
     return m
@@ -93,9 +93,9 @@ def label(body,x,z,size,align):
 label('MENU',-2.6,4.02,0.3,'CENTER')
 for i,(n,hg) in enumerate([('Gula aren','22'),('Latte','25'),('Tubruk','12'),('Pandan','24'),('Jeruk','23')]):
     z=3.62-i*0.255; label(n,-3.37,z,0.19,'LEFT'); label(hg,-1.83,z,0.19,'RIGHT')
-text('Kedai Teduh',(1.2,4.95,4.55),0.62,mat('neon','ffd08a',0.4,emit='ffb45e',estr=7))
+text('Kedai Teduh',(1.2,4.95,4.55),0.62,mat('neon','f4f7ff',0.4,emit='e8f0ff',estr=5))
 # lampu gantung
-shade=mat('sh','1a3d32',0.3,0.5,coat=0.5)
+shade=mat('sh','f2efe6',0.3,0.5,coat=0.5)
 for x in (0.9,2.7):
     tube([(x,2.3,6.2),(x,2.3,4.0),(x,2.3,3.75)],0.012,black)
     lathe([(0.04,0.34),(0.12,0.32),(0.38,0),(0.35,0),(0.1,0.27),(0.02,0.29)],shade,(x,2.3,3.45),40)
@@ -127,14 +127,14 @@ def table(x,y):
 for (x,y) in [(-2.4,-1.3),(1.9,-2.5)]:
     table(x,y); chair(x-1.15,y,math.radians(90)); chair(x+1.15,y,math.radians(-90))
 # karpet, bangku panjang
-box((3.2,2.6,0.02),(1.9,-2.5,0.07),noisy('rug','7a2f1e','a8482c',nscale=30,rough=1,bump=0.6),0.01)
+box((3.2,2.6,0.02),(1.9,-2.5,0.07),noisy('rug','14234f','27407f',nscale=30,rough=1,bump=0.6),0.01)
 box((0.85,2.9,0.6),(-4.5,-2.6,0.36),wood,0.04)
-for i in range(3): box((0.75,0.84,0.2),(-4.5,-3.5+i*0.9,0.75),noisy('cush','c98a22','e0a532',nscale=40,rough=0.95,bump=0.5),0.08)
+for i in range(3): box((0.75,0.84,0.2),(-4.5,-3.5+i*0.9,0.75),noisy('cush','2450c8','3566dc',nscale=40,rough=0.95,bump=0.5),0.08)
 # cahaya
-light('SUN',(-9,-6,8),3.0,'ffc88a',2,(0,0,0))
-light('AREA',(-4.3,-2.6,3.0),220,'ffc58a',2.4,(2,-2,0))
+light('SUN',(-9,-6,8),2.8,'fff1de',2,(0,0,0))
+light('AREA',(-4.3,-2.6,3.0),220,'e8f1ff',2.4,(2,-2,0))
 light('AREA',(8,-8,9),550,'cfe0ff',7,(0,0,1))
-light('AREA',(0,0,9),260,'ffe6c4',6,(0,0,0))
+light('AREA',(0,0,9),260,'f4f6ff',6,(0,0,0))
 view=sys.argv[5] if len(sys.argv)>5 else 'iso'
 if view=='iso':
     camera((17,-20,17),(0,0,2.0),ortho=15.6)
@@ -146,6 +146,6 @@ else:
         'jendela':((0.3,-5.4,3.0),(-4.6,-2.3,1.75),38,(-4.2,-2.6,1.3))}[view]
     # tembok samping agar tepi gambar tidak kosong
     box((0.35,14,7),(6.6,0,3.5),wall,0.03); box((14,0.35,7),(0,-7.4,3.5),wall,0.03)
-    light('AREA',(1.5,-3,5.2),130,'ffd9ad',4,(-1,0,0))
+    light('AREA',(1.5,-3,5.2),130,'eef2ff',4,(-1,0,0))
     camera(loc,tgt,lens,fstop=0.5,focus=fokus)
-    render(out,w,h,spl,world='5a4636',wstr=0.6,exposure=0.25)
+    render(out,w,h,spl,world='46506a',wstr=0.6,exposure=0.25)

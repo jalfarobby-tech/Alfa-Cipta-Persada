@@ -1,25 +1,20 @@
 (()=>{
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const s=document.querySelector('.masuk'),l=s.querySelector('.layar'),g=s.querySelector('.gerbang'),im=g.querySelector('img'),t=document.querySelector('.tutup');
-// titik tengah dan ukuran bukaan pintu pada foto gerbang (pecahan dari lebar/tinggi)
-const CX=.641,CY=.56,BW=.2,BH=.5,RASIO=2048/1152;
-let vw,vh,w,h,x,y,zoom,ox,oy,tunggu=false;
-const cl=v=>Math.min(1,Math.max(0,v)),halus=v=>v*v*(3-2*v);
-function ukur(){vw=l.clientWidth;vh=l.clientHeight;h=Math.max(vh,vw/RASIO);w=h*RASIO;
-  x=Math.min(0,Math.max(vw-w,vw/2-CX*w));y=(vh-h)/2;ox=CX*w;oy=CY*h;
-  zoom=Math.max(vw/(BW*w),vh/(BH*h))*1.15;
-  Object.assign(im.style,{width:w+'px',height:h+'px',transformOrigin:ox+'px '+oy+'px'});gambar();}
-function gambar(){tunggu=false;
-  const p=cl(-s.getBoundingClientRect().top/(s.offsetHeight-vh||1)),m=halus(cl(p/.78));
-  // geser bukaan pintu ke tengah layar sambil membesar
-  const dx=(vw/2-(x+ox))*m,dy=(vh/2-(y+oy))*m;
-  im.style.transform=`translate(${x+dx}px,${y+dy}px) scale(${Math.pow(zoom,m)})`;
-  g.style.opacity=1-cl((p-.46)/.3);
-  s.style.setProperty('--p',p.toFixed(3));
-  const r=t.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)t.style.setProperty('--y',((r.top+r.height/2-innerHeight/2)*-.1).toFixed(1));}
-const minta=()=>{if(!tunggu){tunggu=true;requestAnimationFrame(gambar)}};
-addEventListener('scroll',minta,{passive:true});addEventListener('resize',ukur);ukur();
-if('IntersectionObserver'in window){document.documentElement.classList.add('js');
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('tampak');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.buka').forEach(e=>io.observe(e));}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const film=$('.film'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,hemat=navigator.connection&&navigator.connection.saveData;
+// foto film dimuat bertahap; Ka'bah segera, Nabawi setelah halaman selesai
+const muat=c=>$$(c+' [data-srcset],'+c+' [data-src]').forEach(e=>{for(const k of ['srcset','src'])if(e.dataset[k]){e[k]=e.dataset[k];delete e.dataset[k]}});
+muat('.a1');
+const mulai=()=>{if(calm||hemat)return;muat('.a2');const n=$('.a2 img');n.decode().catch(()=>{}).then(()=>film.classList.add('jalan'))};
+document.readyState==='complete'?mulai():addEventListener('load',mulai);
+// pilih jadwal
+const r=$$('input[name=paket]'),p=$$('.pk'),dok=$('.dok');
+const pilih=()=>{const v=r.find(x=>x.checked).value;p.forEach(e=>e.hidden=e.dataset.i!==v);const a=p[+v];
+  dok.querySelector('span').textContent=a.dataset.nama;dok.querySelector('b').textContent=a.dataset.harga;dok.querySelector('a').href=a.dataset.wa};
+r.forEach(x=>x.addEventListener('change',pilih));pilih();
+if(!('IntersectionObserver'in window))return;
+// jeda film saat tidak terlihat, tampilkan bilah harga setelahnya
+new IntersectionObserver(([e])=>{film.classList.toggle('diam',!e.isIntersecting);dok.classList.toggle('ada',!e.isIntersecting)},{threshold:.15}).observe(film);
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('tampak');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+$$('.sec').forEach(e=>io.observe(e));
 })();

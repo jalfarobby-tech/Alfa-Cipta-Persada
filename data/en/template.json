@@ -104,6 +104,46 @@
         "thumbAlt": "The boarding house demo website on a phone",
         "cat": "kost",
         "preview": "assets/img/template/pv-kost"
+      },
+      {
+        "id": "umroh",
+        "demoHref": "template/umroh.html",
+        "thumb": "assets/img/template/umroh-hp.webp",
+        "tag": "Available",
+        "name": "Umrah Travel Design",
+        "text": "A website for an umrah travel agency. Visitors compare packages, prices and hotel distances, then ask on WhatsApp.",
+        "features": [
+          "Packages with dates, price and hotel distance",
+          "What is and is not included",
+          "Licence check steps",
+          "WhatsApp button per package"
+        ],
+        "price": "From Rp1.5 million",
+        "demo": "View demo",
+        "cta": "Ask about this design",
+        "wa": "Halo, saya mau tanya desain Travel Umroh.",
+        "thumbAlt": "Umrah travel demo website",
+        "cat": "travel",
+        "preview": "assets/img/template/pv-umroh",
+        "view": "View demo",
+        "order": "Ask about this design"
+      },
+      {
+        "id": "company",
+        "tag": "Available",
+        "name": "Company Profile Design",
+        "text": "A company profile website for service businesses. Services, projects, process, and FAQ, then a consultation on WhatsApp.",
+        "features": [
+          "Large headline and 3D images"
+        ],
+        "demo": "View demo",
+        "demoHref": "template/company-profile/index.html",
+        "cta": "Ask about this design",
+        "wa": "Halo, saya mau tanya desain Company Profile.",
+        "thumb": "assets/img/template/pv-company-800.webp",
+        "thumbAlt": "Company Profile demo: large headline \"Ruang yang dibangun dengan rapi\" and a 3D render of a house (sample)",
+        "cat": "usaha",
+        "preview": "assets/img/template/pv-company"
       }
     ],
     "soon": {
@@ -113,14 +153,6 @@
       "cta": "Ask first",
       "wa": "Halo, saya mau tanya desain {n}.",
       "items": [
-        {
-          "id": "kost",
-          "name": "Boarding house"
-        },
-        {
-          "id": "company-profile",
-          "name": "Small business company profile"
-        },
         {
           "id": "toko-online",
           "name": "Online store"
@@ -142,7 +174,9 @@
       "view": "View",
       "order": "Order",
       "empty": "No designs in this category yet.",
-      "label": "Design categories"
+      "label": "Design categories",
+      "travel": "Travel",
+      "usaha": "Company profile"
     }
   },
   "demo": {

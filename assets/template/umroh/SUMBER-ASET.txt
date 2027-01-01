@@ -2,8 +2,7 @@ Foto dari Pexels (lisensi Pexels, bebas dipakai termasuk komersial, atribusi tid
 paket-nabawi.jpg — Pexels 27628044
 nabawi-jamaah.jpg — Pexels 3687272
 kamar-hotel.jpg — Pexels 13316618
-jendela-pesawat.jpg — Pexels 27204168
-unta-gurun.jpg — Pexels 35672530
 jamaah-berdoa.jpg — Pexels 8164367
 Catatan: ini foto contoh untuk template demo. Untuk klien asli, ganti dengan foto travel-nya sendiri dan data izin/harga asli.
 hero-gerbang-hp, pasangan-lansia: aset dari paket template (gambar contoh).
+masjid.js: adegan 3D prosedural (sumber di src/), memakai three.js (MIT).

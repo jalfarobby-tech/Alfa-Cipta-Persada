@@ -145,7 +145,7 @@ function Hero({ pos, setPos, add }) {
         <div className="dots">
           {DRINKS.map((d, i) => (
             <button type="button" key={d.id} aria-pressed={i === active} onClick={() => setPos(pos + offsetOf(i, pos))}>
-              <i style={{ background: d.bg }} />{d.short}
+              {d.short}
             </button>
           ))}
         </div>

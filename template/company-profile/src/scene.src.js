@@ -5,7 +5,7 @@ const canvas=document.getElementById('gl'),root=document.querySelector('.scene')
 const small=matchMedia('(max-width:899px)').matches;
 const cl=x=>Math.min(1,Math.max(0,x)),eo=x=>1-Math.pow(1-x,3),sm=x=>x*x*(3-2*x),
   eb=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-const PAPER=0xE6E0D3;
+const PAPER=0x0F1110;
 const renderer=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
 renderer.setClearColor(PAPER,1);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=PCFSoftShadowMap;
@@ -14,17 +14,17 @@ const scene=new Scene();
 const cam=new PerspectiveCamera(34,1,.5,300);
 
 /* cahaya */
-const sun=new DirectionalLight(0xfff1dc,2.7);sun.position.set(-9,15,10);sun.castShadow=true;
+const sun=new DirectionalLight(0xffe9d0,2.9);sun.position.set(-9,15,10);sun.castShadow=true;
 sun.shadow.mapSize.set(small?1024:2048,small?1024:2048);sun.shadow.radius=4;sun.shadow.bias=-.0004;
 Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:2,far:60});scene.add(sun);
-scene.add(new HemisphereLight(0xffffff,0xd6cfbd,1.05));
+scene.add(new HemisphereLight(0xc9d6de,0x1a1c1b,.95));
 
 /* bahan */
 const mat=(c,o={})=>new MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o));
-const plaster=mat(0xf3f0e9),plaster2=mat(0xe4dfd3),conc=mat(0xb9b4a9,{roughness:.95}),wood=mat(0x9b6a40,{roughness:.7}),wood2=mat(0x7d5232,{roughness:.7}),
-  terra=mat(0xb4532a),dark=mat(0x1b1b1a,{roughness:.5,metalness:.3}),glass=mat(0x33434d,{roughness:.18,metalness:.35}),
-  water=mat(0x6fa3ad,{roughness:.1}),leaf=mat(0x6f7d58,{roughness:1}),leaf2=mat(0x8a9a6b,{roughness:1}),lawn=mat(0xd9d4c2,{roughness:1});
-const lineMat=new LineBasicMaterial({color:0x1a1916,transparent:true,opacity:.28});
+const plaster=mat(0xecece7),plaster2=mat(0xc9cac5),conc=mat(0x8a8c87,{roughness:.95}),wood=mat(0xb8793e,{roughness:.7}),wood2=mat(0x8c5a2e,{roughness:.7}),
+  terra=mat(0xf25c1f),dark=mat(0x0a0b0a,{roughness:.5,metalness:.3}),glass=mat(0x5d7d8f,{roughness:.15,metalness:.55}),
+  water=mat(0x3f9db4,{roughness:.1}),leaf=mat(0x55734f,{roughness:1}),leaf2=mat(0x7b9670,{roughness:1}),lawn=mat(0x1d201e,{roughness:1});
+const lineMat=new LineBasicMaterial({color:0xffffff,transparent:true,opacity:.28});
 
 /* bagian yang naik bertahap */
 const parts=[];
@@ -64,13 +64,13 @@ function tree(x,z,s,c,t0){const g=new Group();
 
 /* garis gambar kerja (denah) + kisi */
 const plan=new Group();scene.add(plan);
-const planMat=new LineBasicMaterial({color:0xb4532a,transparent:true,opacity:1});
+const planMat=new LineBasicMaterial({color:0xf25c1f,transparent:true,opacity:1});
 [[-.4,0,7,4.2],[3.1,0,2.4,4.2],[1.2,-.1,6.6,3.8],[-4.2,-.2,.5,4.4],[-.6,4.2,5.4,1.7],[0,0,9.2,6.4]].forEach(r=>{
   const [x,z,w,d]=r,g=new BufferGeometry();
   g.setAttribute('position',new Float32BufferAttribute([x-w/2,.03,z-d/2,x+w/2,.03,z-d/2,x+w/2,.03,z+d/2,x-w/2,.03,z+d/2],3));
   plan.add(new LineLoop(g,planMat))});
-const grid=new GridHelper(26,26,0x1a1916,0x1a1916);grid.position.y=.01;grid.material.transparent=true;grid.material.opacity=.16;scene.add(grid);
-const floor=new Mesh(new PlaneGeometry(120,120),new ShadowMaterial({opacity:.2}));floor.rotation.x=-Math.PI/2;floor.position.y=-.2;floor.receiveShadow=true;scene.add(floor);
+const grid=new GridHelper(26,26,0xffffff,0xffffff);grid.position.y=.01;grid.material.transparent=true;grid.material.opacity=.12;scene.add(grid);
+const floor=new Mesh(new PlaneGeometry(120,120),new ShadowMaterial({opacity:.5}));floor.rotation.x=-Math.PI/2;floor.position.y=-.2;floor.receiveShadow=true;scene.add(floor);
 
 /* state */
 let T=0,shown=-1,active=true,W=1,H=1,px=0,pxs=0,ready=false;
@@ -80,8 +80,8 @@ function apply(t){
     else if(u.type==='drop'){m.position.y=u.by+(1-eo(p))*u.o.dy;m.visible=p>0}
     else if(u.type==='pop'){const s=Math.max(eb(p),.0001);m.scale.setScalar(s);m.visible=p>0}}
   planMat.opacity=1-cl((t-.24)/.22);plan.visible=planMat.opacity>.01;
-  grid.material.opacity=.16-.1*cl((t-.3)/.5);
-  lineMat.opacity=.1+.22*(1-cl((t-.6)/.4));
+  grid.material.opacity=.12-.07*cl((t-.3)/.5);
+  lineMat.opacity=.08+.2*(1-cl((t-.6)/.4));
 }
 const tgt={x:0,y:0,z:.5};
 function camera(t,time){

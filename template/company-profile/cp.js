@@ -5,7 +5,7 @@
   var hd=d.getElementById('hd'),prog=d.getElementById('prog'),burger=d.getElementById('burger'),nav=d.getElementById('nav');
   var heroImg=d.querySelector('.hero-img .frame img'),hf=d.querySelector('.hero-img .frame');
   var stacks=[].slice.call(d.querySelectorAll('[data-stack]'));
-  var steps=d.getElementById('steps'),rail=d.getElementById('railfill');
+  var steps=d.getElementById('steps'),stepLis=steps?[].slice.call(steps.children):[];
   var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
 
   /* judul besar dipecah per kata; gambar dapat tirai pembuka */
@@ -92,7 +92,7 @@
       a.style.transform='scale('+(1-p*.05).toFixed(4)+')';
       a.style.filter=p>0.02?'brightness('+(1-p*.14).toFixed(3)+')':'';
     }
-    if(steps&&rail){var s=steps.getBoundingClientRect();rail.style.transform='scaleY('+clamp((vh*.6-s.top)/s.height,0,1).toFixed(4)+')'}
+    if(steps){var best=-1,bd=1e9;for(var q=0;q<stepLis.length;q++){var sr=stepLis[q].getBoundingClientRect(),dd=Math.abs(sr.top+sr.height/2-vh*.5);if(dd<bd){bd=dd;best=q}}stepLis.forEach(function(li,q){li.classList.toggle('act',q===best&&bd<vh*.45)})}
   }
   function tick(){if(!ticking){ticking=true;w.requestAnimationFrame(frame)}}
   w.addEventListener('scroll',tick,{passive:true});w.addEventListener('resize',tick);

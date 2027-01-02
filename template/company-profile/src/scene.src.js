@@ -16,7 +16,7 @@ renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 const scene=new Scene();
 const pm=new PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.5;pm.dispose();
 scene.fog=new Fog(PAPER,55,110);
-const cam=new PerspectiveCamera(34,1,.5,300);
+const cam=new PerspectiveCamera(34,1,2.5,170);
 
 /* cahaya */
 const sun=new DirectionalLight(0xffe9d0,3);sun.position.set(-9,15,10);sun.castShadow=true;
@@ -43,6 +43,7 @@ const nb=noiseTex('#808080',.5),plaster=mat(0xffffff,{map:noiseTex('#d9d5cb',.07
   water=new MeshStandardMaterial({color:0x3f9db4,roughness:.08,metalness:.1,emissive:0x2fb5d0,emissiveIntensity:0}),
   leaf=mat(0x55734f,{roughness:1}),leaf2=mat(0x7b9670,{roughness:1}),lawn=mat(0x1d201e,{roughness:1}),
   lamp=new MeshStandardMaterial({color:0xffd9a8,emissive:0xffa35a,emissiveIntensity:0});
+lawn.polygonOffset=true;lawn.polygonOffsetFactor=2;lawn.polygonOffsetUnits=2;conc.polygonOffset=true;conc.polygonOffsetFactor=1;conc.polygonOffsetUnits=1;
 const lineMat=new LineBasicMaterial({color:0xffffff,transparent:true,opacity:.28});
 
 /* bagian yang naik bertahap */
@@ -55,16 +56,16 @@ const A=(m,t0,t1,type,o)=>{site.add(part(m,t0,t1,type,o));return m};
 A(B(17,.2,13,lawn,0,-.2,0),0,.06,'grow');
 A(B(9.2,.12,6.4,conc,0,0,0),.02,.09,'grow');
 A(B(16,.6,.15,conc,0,0,-5.7),.04,.12,'grow');
-A(B(7,2.5,4.2,plaster,-.4,.12,0,1),.08,.26,'grow');
+A(B(7,2.5,4.2,plaster,-.4,.12,0),.08,.26,'grow');
 A(B(.5,3.2,4.4,terra,-4.2,.12,-.2,1),.12,.28,'grow');
-A(B(2.4,2.5,4.2,wood,3.1,.12,0,1),.16,.32,'grow');
+A(B(2.4,2.5,4.28,wood,3.1,.12,-.02),.16,.32,'grow');
 A(B(8.0,.16,5.2,plaster2,-.2,2.62,.55,1),.3,.4,'drop',{dy:5});
 A(B(6.6,2.4,3.8,plaster,1.2,2.78,-.1,1),.38,.54,'grow');
 A(B(6.8,.18,4.2,plaster2,1.2,5.18,-.1,1),.52,.6,'drop',{dy:6});
 A(B(5.4,.14,1.7,conc,-.6,0,4.2),.7,.76,'grow');
 A(B(4.8,.1,1.2,water,-.6,.06,4.2),.76,.84,'grow');
 /* tangga, pintu, perabot luar */
-A(B(1.7,.12,.8,conc,1.5,0,2.55),.66,.72,'grow');A(B(1.4,.12,.5,conc,1.5,.12,2.35),.68,.74,'grow');
+A(B(1.7,.15,.8,conc,1.5,0,2.55),.66,.72,'grow');A(B(1.4,.12,.5,conc,1.5,.15,2.35),.68,.74,'grow');
 A(B(.9,2.0,.08,dark,1.5,.24,2.13),.68,.76,'grow');A(B(.05,.35,.05,terra,1.15,1.0,2.19),.72,.78,'grow');
 [[3.3,3.7],[4.2,3.7]].forEach((a,i)=>{A(B(.7,.16,1.7,plaster,a[0]+.3*i,0,a[1]+.5),.78+i*.02,.84+i*.02,'drop',{dy:2});A(B(.7,.5,.12,plaster,a[0]+.3*i,.16,a[1]-.32),.8+i*.02,.86+i*.02,'drop',{dy:2})});
 [[-2.8,3.0],[4.9,1.6]].forEach((a,i)=>{A(B(.9,.5,.5,conc,a[0],0,a[1]),.74,.8,'grow');const g=new Group();const k=new Mesh(new IcosahedronGeometry(.42,2),leaf2);k.position.y=.95;k.castShadow=true;g.add(k);g.position.set(a[0],0,a[1]);A(g,.78,.86,'pop')});
@@ -94,7 +95,7 @@ const planMat=new LineBasicMaterial({color:0xf25c1f,transparent:true,opacity:1})
   const [x,z,w,d]=r,g=new BufferGeometry();
   g.setAttribute('position',new Float32BufferAttribute([x-w/2,.03,z-d/2,x+w/2,.03,z-d/2,x+w/2,.03,z+d/2,x-w/2,.03,z+d/2],3));
   plan.add(new LineLoop(g,planMat))});
-const grid=new GridHelper(26,26,0xffffff,0xffffff);grid.position.y=.01;grid.material.transparent=true;grid.material.opacity=.12;scene.add(grid);
+const grid=new GridHelper(26,26,0xffffff,0xffffff);grid.position.y=.02;grid.material.transparent=true;grid.material.opacity=.12;scene.add(grid);
 const floor=new Mesh(new PlaneGeometry(120,120),new ShadowMaterial({opacity:.5}));floor.rotation.x=-Math.PI/2;floor.position.y=-.2;floor.receiveShadow=true;scene.add(floor);
 
 /* state */

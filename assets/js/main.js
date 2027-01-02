@@ -61,6 +61,7 @@
   /* ---------- Icons (outline) ---------- */
   const ICONS = {
     code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
     layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
     smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
     chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
@@ -241,7 +242,7 @@
     nav.innerHTML =
       item('index.html', 'home', label('home'), page === 'home') +
       item('services.html', 'layers', label('services'), page === 'services' || page === 'creative') +
-      item('portfolio.html', 'code', UI.tabWork || label('portfolio'), page === 'portfolio' || page === 'work') +
+      item('template/', 'layout', label('template'), page === 'template') +
       `<a class="tab tab--wa" href="${esc(waLink(site))}" target="_blank" rel="noopener">${icon('message')}<span>${esc(UI.wa)}</span></a>` +
       `<button class="tab tab--menu" type="button" aria-expanded="false" aria-controls="nav-menu">${icon('menu')}<span>Menu</span></button>`;
     document.body.appendChild(nav);

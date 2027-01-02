@@ -14,17 +14,11 @@
     h.innerHTML=words.map(function(t,i){return '<span class="w" aria-hidden="true"><span style="--i:'+i+'">'+t+'</span></span> '}).join('');
   });
   [].forEach.call(d.querySelectorAll('.proj-img,.about-img,.cara-img,.hero-img .frame'),function(e){e.classList.add('cur');e.setAttribute('data-r','');e.style.transform='none'});
-  /* pratinjau foto mengikuti kursor pada daftar layanan (laptop) */
-  var peek=d.getElementById('peek');
-  if(peek&&w.matchMedia('(hover:hover) and (min-width:900px)').matches){
-    var pi=peek.querySelector('img'),tx=0,ty=0,cx=0,cy=0,run=false;
-    function pf(){cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;peek.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0) scale('+(peek.classList.contains('on')?1:.92)+')';if(Math.abs(tx-cx)+Math.abs(ty-cy)>.5||peek.classList.contains('on'))w.requestAnimationFrame(pf);else run=false}
-    [].forEach.call(d.querySelectorAll('#svc .row'),function(r){
-      r.addEventListener('pointerenter',function(e){pi.src=r.dataset.img;peek.classList.add('on');tx=e.clientX+30;ty=e.clientY-190;if(!run){cx=tx;cy=ty;run=true;pf()}});
-      r.addEventListener('pointermove',function(e){tx=e.clientX+30;ty=Math.max(10,Math.min(innerHeight-390,e.clientY-190))});
-      r.addEventListener('pointerleave',function(){peek.classList.remove('on')});
-    });
-  }
+  /* panel foto layanan: berganti dengan tirai saat baris disentuh */
+  var sv=d.getElementById('svcview');
+  if(sv){var simg=[].slice.call(sv.children),rows=[].slice.call(d.querySelectorAll('#svc .row'));
+    var setSv=function(i){simg.forEach(function(m,k){m.classList.toggle('on',k===i)});rows.forEach(function(r,k){r.classList.toggle('act',k===i)})};
+    rows.forEach(function(r,i){['pointerenter','focusin'].forEach(function(ev){r.addEventListener(ev,function(){setSv(i)})})});setSv(0)}
   var band=d.getElementById('bandimg');
   var pars=[].slice.call(d.querySelectorAll('.proj-img img,.cara-img img,.about-img img'));pars.forEach(function(i){i.parentNode.classList.add('par')});
   if(!reduce&&w.matchMedia('(hover:hover) and (min-width:900px)').matches){
@@ -36,7 +30,7 @@
 
   /* adegan 3D */
   var gl=d.documentElement.classList.contains('gl'),sc=d.querySelector('.scene');
-  var caps=[].slice.call(d.querySelectorAll('.cap')),intro=d.getElementById('intro'),tlbar=d.getElementById('tlbar'),tls=[].slice.call(d.querySelectorAll('#tlsteps li')),cue=d.getElementById('cue');
+  var caps=[].slice.call(d.querySelectorAll('.cap')),intro=d.getElementById('intro'),tlbar=d.getElementById('tlbar'),tls=[].slice.call(d.querySelectorAll('#tlsteps li'));
   var veil=d.getElementById('veil'),veilGone=false;
   function unveil(){if(veilGone)return;veilGone=true;body.classList.add('loaded');if(veil){veil.classList.add('out');setTimeout(function(){veil.style.display='none'},1100)}}
   if(gl&&sc){
@@ -46,14 +40,16 @@
     w.addEventListener('cp-ready',function(){setTimeout(unveil,350)});
     setTimeout(unveil,4200);
   }else{if(veil)veil.style.display='none'}
+  var auto=0,autoGo=false;
+  function runAuto(){if(autoGo||reduce)return;autoGo=true;var t0=performance.now();(function s(n){var p=clamp((n-t0)/3600,0,1);auto=.12*(1-Math.pow(1-p,3));tick();if(p<1)w.requestAnimationFrame(s)})(t0)}
+  if(gl)w.addEventListener('cp-ready',function(){setTimeout(runAuto,500)});
   function scenePaint(vh){
-    var r=sc.getBoundingClientRect(),t=clamp(-r.top/Math.max(sc.offsetHeight-vh,1),0,1);w.__cpT=t;
-    intro.style.opacity=(1-clamp((t-.05)/.07,0,1)).toFixed(3);intro.style.transform='translate3d(0,'+(-t*140).toFixed(1)+'px,0)';
-    cue.style.opacity=(1-clamp(t/.04,0,1)).toFixed(3);
+    var r=sc.getBoundingClientRect(),t=clamp(-r.top/Math.max(sc.offsetHeight-vh,1),0,1);t=Math.max(t,auto);w.__cpT=t;
+    intro.classList.toggle('on',t>=.115&&t<.21);
     caps.forEach(function(c){var a=+c.dataset.a,b=+c.dataset.b;
       c.classList.toggle('on',t>=a&&t<b)});
     tlbar.style.transform='scaleX('+t.toFixed(4)+')';
-    tls.forEach(function(li,i){li.classList.toggle('on',t>=[.12,.36,.6,.84][i]-.001)});
+    tls.forEach(function(li,i){li.classList.toggle('on',t>=[.22,.42,.62,.82][i]-.001)});
   }
 
   /* judul hero masuk setelah halaman siap */

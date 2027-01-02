@@ -117,11 +117,11 @@ function apply(t){
 }
 const tgt={x:0,y:0,z:.5};
 function camera(t,time){
-  const m=W/H<.8,e=sm(t),o=sm(cl(t/.42)),
+  const m=W/H<.8,e=sm(t),o=sm(cl(t/.2)),
     az=MathUtils.degToRad(MathUtils.lerp(-70,41,eo(t))+Math.sin(time*.22)*1.1+pxs*3.5),
-    el=MathUtils.degToRad(MathUtils.lerp(22,64,o)+(MathUtils.lerp(0,-41,sm(cl((t-.42)/.58))))),
+    el=MathUtils.degToRad(MathUtils.lerp(22,64,o)+(MathUtils.lerp(0,-41,sm(cl((t-.2)/.8))))),
     r0=m?13:10,r1=m?54:38,r2=m?38:27.5,
-    r=t<.42?MathUtils.lerp(r0,r1,o):MathUtils.lerp(r1,r2,sm((t-.42)/.58));
+    r=t<.2?MathUtils.lerp(r0,r1,o):MathUtils.lerp(r1,r2,sm((t-.2)/.8));
   tgt.y=MathUtils.lerp(.4,2.1,e);tgt.x=MathUtils.lerp(0,0,e);
   cam.position.set(tgt.x+r*Math.cos(el)*Math.sin(az),tgt.y+r*Math.sin(el),tgt.z+r*Math.cos(el)*Math.cos(az));
   cam.lookAt(tgt.x,tgt.y,tgt.z);

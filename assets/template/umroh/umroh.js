@@ -1,10 +1,16 @@
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],P=window.PAKET;
 const rp=v=>'Rp'+(Math.round(v*10)/10).toString().replace('.',',')+'\u00a0juta';
-let n=2;
+let n=2,lama=59.8,raf=0;
+const diam=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function gulir(ke){
+  cancelAnimationFrame(raf);const el=$('#total'),dari=lama,t0=performance.now();lama=ke;
+  if(diam){el.textContent=rp(ke);return}
+  raf=requestAnimationFrame(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/450));el.textContent=rp(dari+(ke-dari)*(1-(1-k)**3));if(k<1)raf=requestAnimationFrame(f)});
+}
 function hitung(){
   const p=P[+$('input[name=paket]:checked').value],k=$('input[name=kamar]:checked'),per=p.h+ +k.value,tot=per*n,dp=5*n;
-  $('#n').value=n;$('#total').textContent=rp(tot);$('#per').textContent=rp(per);$('#dp').textContent=rp(dp);$('#sisa').textContent=rp(tot-dp);
+  $('#n').value=n;gulir(tot);$('#per').textContent=rp(per);$('#dp').textContent=rp(dp);$('#sisa').textContent=rp(tot-dp);
   const t=`Halo admin Safa Perjalanan, saya sudah hitung: Paket ${p.n}, ${p.t} dari ${p.k}, ${n} orang, sekamar ${k.nextElementSibling.querySelector('b').textContent.toLowerCase()}, perkiraan ${rp(tot)}. (dari demo)`;
   $('#kirim').href='https://wa.me/628197284796?text='+encodeURIComponent(t);
 }
@@ -35,5 +41,9 @@ cb.forEach(c=>c.onchange=bekal);
 const nav=$$('.waktu a');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nav.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -54% 0px'});
 $$('main>section').forEach(s=>io.observe(s));
+if(!diam){
+  const muncul=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('siap');muncul.unobserve(e.target)}}),{threshold:.15});
+  $$('.tikets,.foto,.peta').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('siap');muncul.observe(el)}});
+}
 hitung();hotel(0);bekal();
 })();

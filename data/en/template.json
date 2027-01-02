@@ -28,27 +28,6 @@
     },
     "more": [
       {
-        "id": "detailing",
-        "demoHref": "template/detailing.html",
-        "thumb": "assets/img/template/detailing-hp.webp",
-        "tag": "Available",
-        "name": "Car Detailing Design",
-        "text": "An animated car detailing website. Visitors watch the wash-to-shine process, estimate the cost and order on WhatsApp.",
-        "features": [
-          "Wash process animation on scroll",
-          "Drag to compare before and after",
-          "Price estimate by car size",
-          "Orders sent to WhatsApp"
-        ],
-        "price": "From Rp1 million",
-        "demo": "View demo",
-        "cta": "Ask about this design",
-        "wa": "Halo, saya mau tanya desain Salon Mobil.",
-        "thumbAlt": "The car detailing demo on a phone",
-        "cat": "otomotif",
-        "preview": "assets/img/template/pv-detailing"
-      },
-      {
         "id": "parfum",
         "demoHref": "template/parfum.html",
         "thumb": "assets/img/template/parfum-hp.webp",
@@ -129,6 +108,27 @@
         "cat": "jasa",
         "preview": "assets/img/template/pv-barber",
         "price": "Price on request"
+      },
+      {
+        "id": "detailing",
+        "demoHref": "template/detailing.html",
+        "thumb": "assets/img/template/detailing-hp.webp",
+        "tag": "Available",
+        "name": "Car Detailing Design",
+        "text": "An animated car detailing website. Visitors watch the wash-to-shine process, estimate the cost and order on WhatsApp.",
+        "features": [
+          "Wash process animation on scroll",
+          "Drag to compare before and after",
+          "Price estimate by car size",
+          "Orders sent to WhatsApp"
+        ],
+        "price": "From Rp1 million",
+        "demo": "View demo",
+        "cta": "Ask about this design",
+        "wa": "Halo, saya mau tanya desain Salon Mobil.",
+        "thumbAlt": "The car detailing demo on a phone",
+        "cat": "otomotif",
+        "preview": "assets/img/template/pv-detailing"
       },
       {
         "id": "kost",

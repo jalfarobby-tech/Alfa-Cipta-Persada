@@ -58,7 +58,6 @@ h1,h2,h3,p,figure{margin:0}
 
 /* tipografi */
 .eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:18px;display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--acc)}
 .mega{font-weight:500;letter-spacing:-.045em;line-height:.98;font-size:clamp(2.9rem,12.5vw,8.6rem)}
 .mega em{font-style:normal;color:var(--acc)}
 .big{font-weight:500;letter-spacing:-.035em;line-height:1.05;font-size:clamp(1.9rem,6vw,4.2rem);max-width:18ch}
@@ -112,10 +111,10 @@ h1,h2,h3,p,figure{margin:0}
 .cap.on{visibility:visible;transition-delay:0s}
 .cap>*{opacity:0;transform:translate3d(0,26px,0);transition:opacity .45s var(--ease),transform .8s var(--ease)}
 .cap.on>*{opacity:1;transform:none}
-.cap.on>:nth-child(3){transition-delay:.08s}.cap.on>:nth-child(4){transition-delay:.16s}.cap.on>:nth-child(5){transition-delay:.26s}
+.cap.on>:nth-child(3){transition-delay:.1s}.cap.on>:nth-child(4){transition-delay:.2s}
 .cap .gn{display:block;position:absolute;right:0;bottom:calc(100% - 24px);font-size:clamp(5rem,26vw,9rem);font-weight:600;line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);pointer-events:none;transform:translate3d(0,40px,0);transition-duration:1s}
 .cap.on .gn{transform:none}
-.cap .cn{display:block;font-size:.8rem;letter-spacing:.16em;color:var(--acc);margin-bottom:8px}
+.cap .cn{display:none!important;display:block;font-size:.8rem;letter-spacing:.16em;color:var(--acc);margin-bottom:8px}
 .cap h2{font-size:clamp(1.7rem,5vw,2.8rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-bottom:10px}
 .cap p{color:#b7bab3;margin-bottom:18px}
 .tl{position:absolute;left:0;right:0;bottom:26px}
@@ -124,7 +123,7 @@ h1,h2,h3,p,figure{margin:0}
 .tl ul{display:flex;justify-content:space-between;margin-top:12px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .tl li{transition:color .4s}.tl li.on{color:#fff}
 .cue{position:absolute;right:0;bottom:78px;display:flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.cue i{width:1px;height:34px;background:var(--acc);transform-origin:top;animation:cue 1.8s var(--ease) infinite}
+.cue i{display:none}
 @keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 
 /* layanan */
@@ -197,7 +196,6 @@ h1,h2,h3,p,figure{margin:0}
 /* cta oranye */
 .cta{background:var(--acc);color:var(--ink);padding:clamp(80px,12vw,170px) 0;--bg:var(--acc);--mut:rgba(15,17,16,.7)}
 .cta .eyebrow{color:var(--ink)}
-.cta .eyebrow::before{background:var(--ink)}
 .cta .mega2{max-width:13ch;margin-bottom:34px;font-size:clamp(2.4rem,9.5vw,8rem)}
 .note{margin-top:22px;font-size:.85rem;color:rgba(15,17,16,.75)}
 .ft{border-top:1px solid var(--line);font-size:.82rem;color:var(--mut)}

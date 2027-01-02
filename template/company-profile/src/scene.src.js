@@ -1,5 +1,7 @@
 // Adegan 3D scroll untuk demo Company Profile. Dibundel dengan esbuild (three.js) menjadi scene.js
 import {WebGLRenderer,Scene,PerspectiveCamera,DirectionalLight,HemisphereLight,PointLight,Group,Mesh,BoxGeometry,MeshStandardMaterial,MeshPhysicalMaterial,CylinderGeometry,SphereGeometry,PlaneGeometry,ShadowMaterial,EdgesGeometry,LineSegments,LineBasicMaterial,GridHelper,BufferGeometry,Float32BufferAttribute,LineLoop,PCFSoftShadowMap,ACESFilmicToneMapping,MathUtils,Color,PMREMGenerator,CanvasTexture,RepeatWrapping,SRGBColorSpace} from 'three';
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {Fog,IcosahedronGeometry} from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const canvas=document.getElementById('gl'),root=document.querySelector('.scene');
@@ -13,6 +15,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=PCFSoftShadowMap;rendere
 renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 const scene=new Scene();
 const pm=new PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.5;pm.dispose();
+scene.fog=new Fog(PAPER,55,110);
 const cam=new PerspectiveCamera(34,1,.5,300);
 
 /* cahaya */
@@ -33,8 +36,8 @@ const noiseTex=(base,amt)=>tex((g,n)=>{g.fillStyle=base;g.fillRect(0,0,n,n);for(
 
 /* bahan */
 const mat=(c,o={})=>new MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o));
-const plaster=mat(0xffffff,{map:noiseTex('#ecece7',.05),roughness:.92}),plaster2=mat(0xffffff,{map:noiseTex('#c9cac5',.06),roughness:.92}),
-  conc=mat(0xffffff,{map:noiseTex('#8a8c87',.1),roughness:.95}),wood=mat(0xffffff,{map:woodTex,roughness:.6}),wood2=mat(0xffffff,{map:woodTexD,roughness:.6}),
+const nb=noiseTex('#808080',.5),plaster=mat(0xffffff,{map:noiseTex('#d9d5cb',.07),bumpMap:nb,bumpScale:.6,roughness:.96}),plaster2=mat(0xffffff,{map:noiseTex('#b9b5ab',.08),bumpMap:nb,bumpScale:.6,roughness:.96}),
+  conc=mat(0xffffff,{map:noiseTex('#8a8c87',.12),bumpMap:nb,bumpScale:1,roughness:.97}),wood=mat(0xffffff,{map:woodTex,roughness:.6}),wood2=mat(0xffffff,{map:woodTexD,roughness:.6}),
   terra=mat(0xf25c1f,{roughness:.7}),dark=mat(0x0a0b0a,{roughness:.4,metalness:.4}),
   glass=new MeshPhysicalMaterial({color:0x6f8ea0,roughness:.06,metalness:.6,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.5,emissive:0xffa35a,emissiveIntensity:0}),
   water=new MeshStandardMaterial({color:0x3f9db4,roughness:.08,metalness:.1,emissive:0x2fb5d0,emissiveIntensity:0}),
@@ -45,8 +48,7 @@ const lineMat=new LineBasicMaterial({color:0xffffff,transparent:true,opacity:.28
 /* bagian yang naik bertahap */
 const parts=[];
 function part(m,t0,t1,type,o={}){m.userData={t0,t1,type,by:m.position.y,bx:m.position.x,o};parts.push(m);return m}
-function B(w,h,d,m,x,y,z,edge){const g=new BoxGeometry(w,h,d);g.translate(0,h/2,0);const b=new Mesh(g,m);b.position.set(x,y,z);b.castShadow=true;b.receiveShadow=true;
-  if(edge){b.add(new LineSegments(new EdgesGeometry(g),lineMat))}return b}
+function B(w,h,d,m,x,y,z){const r=Math.min(.045,Math.min(w,h,d)/2.6);const g=new RoundedBoxGeometry(w,h,d,2,r);g.translate(0,h/2,0);const b=new Mesh(g,m);b.position.set(x,y,z);b.castShadow=true;b.receiveShadow=true;return b}
 const site=new Group();scene.add(site);
 const A=(m,t0,t1,type,o)=>{site.add(part(m,t0,t1,type,o));return m};
 
@@ -65,7 +67,7 @@ A(B(4.8,.1,1.2,water,-.6,.06,4.2),.76,.84,'grow');
 A(B(1.7,.12,.8,conc,1.5,0,2.55),.66,.72,'grow');A(B(1.4,.12,.5,conc,1.5,.12,2.35),.68,.74,'grow');
 A(B(.9,2.0,.08,dark,1.5,.24,2.13),.68,.76,'grow');A(B(.05,.35,.05,terra,1.15,1.0,2.19),.72,.78,'grow');
 [[3.3,3.7],[4.2,3.7]].forEach((a,i)=>{A(B(.7,.16,1.7,plaster,a[0]+.3*i,0,a[1]+.5),.78+i*.02,.84+i*.02,'drop',{dy:2});A(B(.7,.5,.12,plaster,a[0]+.3*i,.16,a[1]-.32),.8+i*.02,.86+i*.02,'drop',{dy:2})});
-[[-2.8,3.0],[4.9,1.6]].forEach((a,i)=>{A(B(.9,.5,.5,conc,a[0],0,a[1]),.74,.8,'grow');const g=new Group();const k=new Mesh(new SphereGeometry(.42,18,14),leaf2);k.position.y=.95;k.castShadow=true;g.add(k);g.position.set(a[0],0,a[1]);A(g,.78,.86,'pop')});
+[[-2.8,3.0],[4.9,1.6]].forEach((a,i)=>{A(B(.9,.5,.5,conc,a[0],0,a[1]),.74,.8,'grow');const g=new Group();const k=new Mesh(new IcosahedronGeometry(.42,2),leaf2);k.position.y=.95;k.castShadow=true;g.add(k);g.position.set(a[0],0,a[1]);A(g,.78,.86,'pop')});
 [[-5,2.6],[5.6,3.0],[.2,5.7]].forEach((a,i)=>{const g=new Group();const p=new Mesh(new CylinderGeometry(.04,.05,1.1,10),dark);p.position.y=.55;p.castShadow=true;g.add(p);const s=new Mesh(new SphereGeometry(.13,14,12),lamp);s.position.y=1.2;g.add(s);g.position.set(a[0],0,a[1]);A(g,.86+i*.02,.93+i*.02,'pop')});
 /* kaca + rangka */
 function win(w,h,x,y,z,t0,mul){
@@ -79,8 +81,8 @@ slats(2.4,2.5,3.1,.12,2.14,16,wood2,.7);slats(2.2,2.0,3.2,2.98,1.84,12,wood,.74)
 /* pohon muncul memantul */
 function tree(x,z,s,c,t0){const g=new Group();
   const t=new Mesh(new CylinderGeometry(.06*s,.09*s,1.1*s,10),wood2);t.position.y=.55*s;t.castShadow=true;g.add(t);
-  const k=new Mesh(new SphereGeometry(.7*s,28,20),c);k.position.y=1.5*s;k.scale.y=1.1;k.castShadow=true;g.add(k);
-  const k2=new Mesh(new SphereGeometry(.45*s,22,16),c===leaf?leaf2:leaf);k2.position.set(.35*s,1.15*s,.2*s);k2.castShadow=true;g.add(k2);
+  const k=new Mesh(new IcosahedronGeometry(.7*s,3),c);k.position.y=1.5*s;k.scale.set(1,1.15,.95);k.rotation.y=x;k.castShadow=true;g.add(k);
+  const k2=new Mesh(new IcosahedronGeometry(.45*s,2),c===leaf?leaf2:leaf);k2.position.set(.35*s,1.15*s,.2*s);k2.castShadow=true;g.add(k2);
   g.position.set(x,0,z);A(g,t0,t0+.09,'pop')}
 [[-5.6,3.5,1.1,leaf],[5.8,3.6,.9,leaf2],[6.2,-3.2,1.2,leaf],[-6.2,-3.6,1.3,leaf2],[-3.5,4.8,.8,leaf],[-6.6,1.2,.9,leaf2],[6.8,.4,1.0,leaf]]
   .forEach((a,i)=>tree(a[0],a[1],a[2],a[3],.84+i*.018));
@@ -102,7 +104,7 @@ function apply(t){
   for(const m of parts){const u=m.userData,p=cl((t-u.t0)/(u.t1-u.t0));
     if(u.type==='grow'){m.scale.y=Math.max(eo(p),.0001);m.visible=p>0}
     else if(u.type==='drop'){m.position.y=u.by+(1-eo(p))*u.o.dy;m.visible=p>0}
-    else if(u.type==='pop'){const s=Math.max(eb(p),.0001);m.scale.setScalar(s);m.visible=p>0}}
+    else if(u.type==='pop'){const s=Math.max(sm(p),.0001);m.scale.setScalar(s);m.visible=p>0}}
   planMat.opacity=1-cl((t-.24)/.22);plan.visible=planMat.opacity>.01;
   grid.material.opacity=.12-.07*cl((t-.3)/.5);
   lineMat.opacity=.08+.2*(1-cl((t-.6)/.4));
@@ -115,9 +117,12 @@ function apply(t){
 }
 const tgt={x:0,y:0,z:.5};
 function camera(t,time){
-  const e=sm(t),az=MathUtils.degToRad(MathUtils.lerp(-52,41,e)+Math.sin(time*.22)*1.1+pxs*3.5),
-    el=MathUtils.degToRad(MathUtils.lerp(64,23,e)),r=W/H<.8?MathUtils.lerp(54,38,e):MathUtils.lerp(38,27.5,e);
-  tgt.y=MathUtils.lerp(0,2.1,e);
+  const m=W/H<.8,e=sm(t),o=sm(cl(t/.42)),
+    az=MathUtils.degToRad(MathUtils.lerp(-70,41,eo(t))+Math.sin(time*.22)*1.1+pxs*3.5),
+    el=MathUtils.degToRad(MathUtils.lerp(22,64,o)+(MathUtils.lerp(0,-41,sm(cl((t-.42)/.58))))),
+    r0=m?13:10,r1=m?54:38,r2=m?38:27.5,
+    r=t<.42?MathUtils.lerp(r0,r1,o):MathUtils.lerp(r1,r2,sm((t-.42)/.58));
+  tgt.y=MathUtils.lerp(.4,2.1,e);tgt.x=MathUtils.lerp(0,0,e);
   cam.position.set(tgt.x+r*Math.cos(el)*Math.sin(az),tgt.y+r*Math.sin(el),tgt.z+r*Math.cos(el)*Math.cos(az));
   cam.lookAt(tgt.x,tgt.y,tgt.z);
 }

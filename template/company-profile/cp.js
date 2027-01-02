@@ -72,7 +72,7 @@
   if(cta){if('IntersectionObserver' in w&&!reduce){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){cta.classList.add('in');o.disconnect()}},{threshold:.15}).observe(cta)}else cta.classList.add('in')}
 
   /* menu HP */
-  function setMenu(o){if(o)nav.style.paddingTop=Math.max(hd.getBoundingClientRect().bottom,0)+28+'px';body.classList.toggle('menu-open',o);body.classList.toggle('lock',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Tutup menu':'Buka menu')}
+  function setMenu(o){nav.style.paddingTop=o?Math.max(hd.getBoundingClientRect().bottom,0)+28+'px':'';body.classList.toggle('menu-open',o);body.classList.toggle('lock',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Tutup menu':'Buka menu')}
   burger.addEventListener('click',function(){setMenu(!body.classList.contains('menu-open'))});
   nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
   d.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});

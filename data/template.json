@@ -32,12 +32,7 @@
       "status": "Segera",
       "cta": "Tanya dulu",
       "wa": "Halo, saya mau tanya desain {n}.",
-      "items": [
-        {
-          "id": "toko-online",
-          "name": "Toko Online"
-        }
-      ]
+      "items": []
     },
     "custom": {
       "name": "Custom",
@@ -46,6 +41,27 @@
       "wa": "Halo, saya mau tanya paket Custom."
     },
     "more": [
+      {
+        "id": "parfum",
+        "demoHref": "template/parfum.html",
+        "thumb": "assets/img/template/parfum-hp.webp",
+        "tag": "Tersedia",
+        "name": "Desain Toko Parfum",
+        "text": "Toko parfum online bergaya butik mewah. Pembeli lihat aroma, isi tas, lalu pesan lewat WhatsApp.",
+        "features": [
+          "Koleksi dan halaman tiap aroma",
+          "Pilihan ukuran dan tas belanja",
+          "Bantu pilih aroma sesuai rasa",
+          "Ringkasan pesanan ke WhatsApp"
+        ],
+        "price": "Mulai Rp1,5 juta",
+        "demo": "Lihat demo",
+        "cta": "Tanya desain ini",
+        "wa": "Halo, saya mau tanya desain Toko Parfum.",
+        "thumbAlt": "Tampilan demo toko parfum online",
+        "cat": "toko",
+        "preview": "assets/img/template/pv-parfum"
+      },
       {
         "id": "kopi-pagi",
         "demoHref": "template/kopi-pagi/index.html",
@@ -183,7 +199,8 @@
       "empty": "Belum ada desain di kategori ini.",
       "label": "Kategori desain",
       "travel": "Travel",
-      "usaha": "Company profile"
+      "usaha": "Company profile",
+      "toko": "Toko online"
     }
   },
   "demo": {

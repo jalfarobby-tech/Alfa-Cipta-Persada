@@ -30,7 +30,7 @@
 
   /* adegan 3D */
   var gl=d.documentElement.classList.contains('gl'),sc=d.querySelector('.scene');
-  var caps=[].slice.call(d.querySelectorAll('.cap')),intro=d.getElementById('intro'),tlbar=d.getElementById('tlbar'),tls=[].slice.call(d.querySelectorAll('#tlsteps li'));
+  var caps=[].slice.call(d.querySelectorAll('.cap')),intro=d.getElementById('intro'),tls=[].slice.call(d.querySelectorAll('#tlsteps li'));
   var veil=d.getElementById('veil'),veilGone=false;
   function unveil(){if(veilGone)return;veilGone=true;body.classList.add('loaded');if(veil){veil.classList.add('out');setTimeout(function(){veil.style.display='none'},1100)}}
   if(gl&&sc){
@@ -48,7 +48,6 @@
     intro.classList.toggle('on',t>=.115&&t<.21);
     caps.forEach(function(c){var a=+c.dataset.a,b=+c.dataset.b;
       c.classList.toggle('on',t>=a&&t<b)});
-    tlbar.style.transform='scaleX('+t.toFixed(4)+')';
     tls.forEach(function(li,i){li.classList.toggle('on',t>=[.22,.42,.62,.82][i]-.001)});
   }
 

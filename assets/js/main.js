@@ -148,7 +148,7 @@
     if (p.caseStudy) {
       const cover = p.media.find((m) => m.type === 'image' && m.h > m.w);
       const href = url(`work/${p.caseStudy.slug}.html`);
-      return `${open}<a class="cs-cover" href="${esc(href)}" tabindex="-1" aria-hidden="true">${picture(cover, { sizes: '(max-width: 860px) 88vw, 400px', alt: '' })}</a><div class="project-body cb"><div class="cb-main">${head}<p>${esc(p.summary)}</p><a class="card-link" href="${esc(href)}">${esc(p.caseStudy.view)} ${icon('arrow')}</a></div><div class="cb-side">${tagsHtml}${meta}</div></div></article>`;
+      return `${open}<a class="cs-cover" href="${esc(href)}" tabindex="-1" aria-hidden="true">${picture(cover, { sizes: '(max-width: 860px) 88vw, 400px', alt: '', eager: i === 0 })}</a><div class="project-body cb"><div class="cb-main">${head}<p>${esc(p.summary)}</p><a class="card-link" href="${esc(href)}">${esc(p.caseStudy.view)} ${icon('arrow')}</a></div><div class="cb-side">${tagsHtml}${meta}</div></div></article>`;
     }
     if (gallery) return `${open}<div class="project-body cb"><div class="cb-main">${head}<p>${esc(p.summary)}</p></div><div class="cb-side">${tagsHtml}${meta}${linksHtml}</div></div>${gallery}</article>`;
     return `${open}${thumbOf(p.image, p.title, p.link)}<div class="project-body">${head}${p.need ? `<dl class="case"><div><dt>${esc(UI.caseNeed)}</dt><dd>${esc(p.need)}</dd></div><div><dt>${esc(UI.caseSolution)}</dt><dd>${esc(p.solution)}</dd></div><div><dt>${esc(UI.caseResult)}</dt><dd>${esc(p.result)}</dd></div></dl>` : `<p>${esc(p.summary)}</p>`}${tagsHtml}${meta}${linksHtml}</div></article>`;
@@ -450,6 +450,7 @@ ${pageHero(p.hero.eyebrow, p.hero.title, p.hero.text)}
 
 <section class="section"><div class="container">
   <div class="filters reveal" role="group" aria-label="${esc(UI.filterLabel)}">${projects.categories.filter((c) => c.id === 'all' || projects.projects.some((x) => x.category === c.id)).map((c, i) => `<button class="chip" type="button" data-filter="${esc(c.id)}" aria-pressed="${i === 0}">${esc(c.label)}</button>`).join('')}</div>
+  <h2 class="sr-only">${esc(p.hero.eyebrow)}</h2>
   <div class="grid grid--3 pf-gallery" id="project-grid">${projects.projects.map((x, i) => projectItem(x, projects.categories, i)).join('')}</div>
   <p class="empty" id="project-empty" hidden>${esc(UI.emptyCat)}</p>
   <p class="note">${esc(p.note)}</p>
@@ -604,7 +605,7 @@ ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
   <div class="tp-chips" role="group" aria-label="${esc(fl.label || '')}">${['all', ...cats].map((k, i) => `<button type="button" class="tp-chip${i ? '' : ' is-on'}" data-tp-filter="${esc(k)}" aria-pressed="${i ? 'false' : 'true'}">${esc(k === 'all' ? fl.all : fl[k] || k)}</button>`).join('')}</div>
   <div class="tp-grid">${items.map((x, n) => `
   <article class="tp-card reveal" data-cat="${esc(x.cat || '')}">
-    <a class="tp-shot" href="${esc(url(x.demoHref))}" aria-label="${esc(fl.view)}: ${esc(x.name)}"><img src="${esc(url(x.preview + '-600.webp'))}" srcset="${esc(url(x.preview + '-600.webp'))} 600w, ${esc(url(x.preview + '-1200.webp'))} 1200w" sizes="(min-width:1100px) 420px, (min-width:700px) 45vw, 92vw" alt="${esc(x.thumbAlt)}" width="1200" height="800" ${n < 2 ? '' : 'loading="lazy" '}decoding="async"></a>
+    <a class="tp-shot" href="${esc(url(x.demoHref))}" aria-label="${esc(fl.view)}: ${esc(x.name)}"><img src="${esc(url(x.preview + '-600.webp'))}" srcset="${esc(url(x.preview + '-600.webp'))} 600w, ${esc(url(x.preview + '-1200.webp'))} 1200w" sizes="(min-width:1100px) 420px, (min-width:700px) 45vw, 92vw" alt="${esc(x.thumbAlt)}" width="1200" height="800" ${n === 0 ? 'fetchpriority="high" ' : n < 2 ? '' : 'loading="lazy" '}decoding="async"></a>
     <div class="tp-info">
       <h2>${esc(x.name)}</h2>
       <p>${esc(x.text)}</p>

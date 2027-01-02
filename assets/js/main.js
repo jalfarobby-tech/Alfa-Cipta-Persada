@@ -486,7 +486,7 @@ ${pageHero(cp.hero.eyebrow, cp.hero.title, cp.hero.text)}
     </form>
   </div>
   <aside class="card info-card reveal" style="--d:.08s">
-    <div class="person"><img src="${esc(url(site.owner.photo))}" alt="${esc(site.owner.name)}" width="72" height="72" decoding="async"><div><strong>${esc(site.owner.name)}</strong><small>${esc(site.owner.role)}</small></div></div>
+    <div class="person"><img src="${esc(url('assets/img/profile-bulat.webp'))}" alt="${esc(site.owner.name)}" width="72" height="72" decoding="async"><div><strong>${esc(site.owner.name)}</strong><small>${esc(site.owner.role)}</small></div></div>
     <p class="person-say">${esc(cp.person)}</p>
     <h2>${esc(cp.info.title)}</h2>
     <ul class="info-list">

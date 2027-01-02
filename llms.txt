@@ -21,7 +21,6 @@ Slogan: Build. Automate. Grow. Kontak: WhatsApp +628197284796, email alfacreativ
 - [Pilihan Karya: Website, Sistem & Kreatif | Alfa Cipta Persada](https://alfacipta.my.id/portfolio.html): Contoh proyek nyata: website, dashboard, sistem, link in bio, dan materi kreatif (poster dan motion graphic) beserta teknologinya.
 - [Creative & Brand Solutions: Branding, Desain & Motion | Alfa Cipta Persada](https://alfacipta.my.id/creative.html): Creative direction, brand identity, graphic design, motion graphics, dan audio production dari Alfa Cipta Persada. Ideas shaped into experiences.
 - [Blog: Panduan Website, Sistem & SEO | Alfa Cipta Persada](https://alfacipta.my.id/blog/): Artikel praktis seputar biaya website, sistem informasi untuk bisnis, dan SEO (Search Engine Optimization) dari Alfa Cipta Persada.
-- [Tentang Joanda Alfarobby | Alfa Cipta Persada](https://alfacipta.my.id/about.html): Kenali Joanda Alfarobby, Software Developer di balik Alfa Cipta Persada: pendekatan kerja, teknologi (MySQL, Supabase, Firebase), dan proyek yang dibangun.
 - [Kontak & Tanya Dulu | Alfa Cipta Persada](https://alfacipta.my.id/contact.html): Tanya website, sistem order, dashboard, atau otomasi lewat WhatsApp atau email. Biasanya dibalas dalam 1x24 jam.
 
 ## Layanan

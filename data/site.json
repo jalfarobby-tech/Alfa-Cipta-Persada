@@ -40,7 +40,6 @@
     "formEndpoint": "",
     "waByPage": {
       "home": "Halo, saya lihat paket di halaman utama alfacipta.my.id. Saya mau tanya.",
-      "about": "Halo, saya dari halaman Tentang di alfacipta.my.id. Saya mau tanya.",
       "services": "Halo, saya dari halaman Layanan di alfacipta.my.id. Saya mau tanya.",
       "creative": "Halo, saya dari halaman Creative & Brand Solutions di alfacipta.my.id. Saya mau tanya.",
       "portfolio": "Halo, saya lihat Pilihan Karya di alfacipta.my.id. Saya mau tanya.",
@@ -71,11 +70,6 @@
       "label": "Beranda",
       "href": "index.html",
       "page": "home"
-    },
-    {
-      "label": "Tentang",
-      "href": "about.html",
-      "page": "about"
     },
     {
       "label": "Layanan",
@@ -274,68 +268,6 @@
       }
     }
   },
-  "about": {
-    "hero": {
-      "eyebrow": "Tentang",
-      "title": "Dikerjakan langsung oleh developernya",
-      "text": "Alfa Cipta Persada membuat website, sistem order, dan dashboard untuk usaha kecil."
-    },
-    "profile": {
-      "eyebrow": "Profil",
-      "title": "Joanda Alfarobby",
-      "paragraphs": [
-        "Joanda Alfarobby adalah Software Developer di balik Alfa Cipta Persada. Anda bicara langsung dengan orang yang mengerjakannya.",
-        "Caranya sederhana: pahami kebutuhan, bangun dengan rapi, rilis dalam kondisi siap pakai. Tidak ada fitur pajangan.",
-        "Berbasis di Indonesia. Terima proyek dari mana saja, secara jarak jauh."
-      ],
-      "facts": [
-        {
-          "label": "Peran",
-          "value": "Software Developer"
-        },
-        {
-          "label": "Lokasi",
-          "value": "Indonesia"
-        },
-        {
-          "label": "Fokus",
-          "value": "Website, sistem order, dashboard, otomasi"
-        }
-      ]
-    },
-    "valuesIntro": {
-      "eyebrow": "Prinsip",
-      "title": "Empat prinsip kerja",
-      "text": "Dipegang di setiap proyek."
-    },
-    "values": [
-      {
-        "icon": "layers",
-        "title": "Rapi",
-        "text": "Kode dan konten tertata, jadi mudah dirawat."
-      },
-      {
-        "icon": "zap",
-        "title": "Cepat",
-        "text": "Tanpa library berat. Halaman terbuka cepat, termasuk di sinyal seluler."
-      },
-      {
-        "icon": "check",
-        "title": "Jelas",
-        "text": "Progres kami kabarkan. Hasil sesuai kesepakatan."
-      },
-      {
-        "icon": "chart",
-        "title": "Berhasil guna",
-        "text": "Fitur dibuat untuk tujuan usaha Anda, bukan untuk pajangan."
-      }
-    ],
-    "acp": {
-      "eyebrow": "Brand",
-      "title": "Alfa Cipta Persada",
-      "text": "Kami bikin yang dipakai setiap hari: website, sistem, dan otomasi. Build. Automate. Grow."
-    }
-  },
   "servicesPage": {
     "hero": {
       "eyebrow": "Layanan",
@@ -396,7 +328,8 @@
           "text": "Setelah cocok, pengerjaan jalan bertahap dan Anda dapat kabar."
         }
       ]
-    }
+    },
+    "person": "Anda bicara langsung dengan orang yang mengerjakan website Anda."
   },
   "notFound": {
     "eyebrow": "Halaman tidak ditemukan",
@@ -420,11 +353,6 @@
         "path": "",
         "title": "Alfa Cipta Persada | Website, Sistem Order & Dashboard untuk Usaha",
         "description": "Website profil mulai Rp1 juta, Link Order Rp750 ribu, Sistem Jastip Rp1,5–2,5 juta. Harga tampil. Tanya dulu lewat WhatsApp."
-      },
-      "about": {
-        "path": "about.html",
-        "title": "Tentang Joanda Alfarobby | Alfa Cipta Persada",
-        "description": "Kenali Joanda Alfarobby, Software Developer di balik Alfa Cipta Persada: pendekatan kerja, teknologi (MySQL, Supabase, Firebase), dan proyek yang dibangun."
       },
       "services": {
         "path": "services.html",
@@ -553,7 +481,6 @@
     "portfolioList": "Daftar karya",
     "pageNames": {
       "home": "Beranda",
-      "about": "Tentang",
       "services": "Layanan",
       "portfolio": "Pilihan Karya",
       "contact": "Kontak",

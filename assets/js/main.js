@@ -13,7 +13,7 @@
 
   /* ---------- Helpers ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGE_ROUTE = /^(index\.html|about\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|template\/(?!kafe|kost-seruni|kopi-pagi|umroh)|portfolio\.html|contact\.html|blog\/)/;
+  const PAGE_ROUTE = /^(index\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|template\/(?!kafe|kost-seruni|kopi-pagi|umroh)|portfolio\.html|contact\.html|blog\/)/;
   const url = (p) => {
     if (/^(https?:|mailto:|tel:|#)/.test(p)) return p;
     return lang === 'en' && PAGE_ROUTE.test(p) ? `${root}en/${p}` : root + p;
@@ -44,7 +44,6 @@
   /* Data yang dibutuhkan tiap halaman (site.json selalu dimuat) */
   const NEEDS = {
     home: ['services', 'projects', 'stack', 'faq', 'blog'],
-    about: ['stack'],
     services: ['services', 'stack', 'faq'],
     creative: ['services', 'stack', 'projects'],
     work: ['projects', 'services'],
@@ -214,7 +213,7 @@
 
   /* ---------- Header & Footer ---------- */
   /* Pengalih bahasa: tampil hanya di halaman yang punya padanan */
-  const REL = { home: 'index.html', about: 'about.html', services: 'services.html', creative: 'creative.html', jastip: 'sistem-jastip.html', template: 'template/', tjastip: 'template/jastip.html', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/' };
+  const REL = { home: 'index.html', services: 'services.html', creative: 'creative.html', jastip: 'sistem-jastip.html', template: 'template/', tjastip: 'template/jastip.html', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/' };
   const relPath = () => (page === 'article' ? `blog/${slug}.html` : page === 'work' ? `work/${slug}.html` : REL[page]);
   const langSwitch = () => {
     const rel = relPath();
@@ -357,42 +356,6 @@ ${faqSection({ faq })}
 ${ctaBand(site, true, services)}`;
   }
 
-  /* ---------- Halaman: About ---------- */
-  function renderAbout({ site, stack }) {
-    const a = site.about;
-    const o = site.owner;
-    return `
-${pageHero(a.hero.eyebrow, a.hero.title, a.hero.text)}
-
-<section class="section"><div class="container about-grid">
-  <figure class="profile-photo reveal">
-    <div class="photo-frame">
-      <img src="${esc(url(o.photo))}" alt="${esc(o.name)}, ${esc(o.role)} ${esc(site.brand.fullName)}" width="480" height="600" decoding="async" data-photo>
-      <div class="photo-ph" hidden aria-hidden="true">${logoA()}<span>${esc(UI.photoPh)}</span></div>
-    </div>
-    <figcaption><strong>${esc(o.name)}</strong><span>${esc(o.role)}</span></figcaption>
-  </figure>
-  <div class="profile-text reveal">
-    <span class="eyebrow">${esc(a.profile.eyebrow)}</span>
-    <h2 class="title-line">${esc(a.profile.title)}</h2>
-    ${a.profile.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
-    <dl class="facts">${a.profile.facts.map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`).join('')}</dl>
-  </div>
-</div></section>
-
-<section class="section section--alt"><div class="container">
-  ${sectionHead(a.valuesIntro.eyebrow, a.valuesIntro.title, a.valuesIntro.text)}
-  <div class="grid grid--3 values-list">${a.values.map((v, i) => `<div class="card reveal" style="--d:${i * 0.06}s"><span class="icon">${icon(v.icon)}</span><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div>`).join('')}</div>
-</div></section>
-
-
-<section class="section section--alt"><div class="container">
-  <div class="acp-block reveal">${logoA()}<div><span class="eyebrow">${esc(a.acp.eyebrow)}</span><h2>${esc(a.acp.title)}</h2><p>${esc(a.acp.text)}</p></div></div>
-</div></section>
-
-${ctaBand(site)}`;
-  }
-
   /* ---------- Halaman: Services ---------- */
   /* Baris poster bertautan (apa adanya, tanpa teks tambahan) */
   const posterRow = (list = []) => list.length ? `<ul class="poster-row">${list.map((m) => `<li class="reveal"><a href="${esc(m.href)}" target="_blank" rel="noopener"><img src="${esc(url(m.src))}" srcset="${esc(url(m.small))} 360w, ${esc(url(m.mid))} 720w, ${esc(url(m.src))} 1080w" sizes="(max-width: 700px) 78vw, 380px" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async"></a></li>`).join('')}</ul><div class="poster-prog" aria-hidden="true"><i></i></div>` : '';
@@ -523,6 +486,8 @@ ${pageHero(cp.hero.eyebrow, cp.hero.title, cp.hero.text)}
     </form>
   </div>
   <aside class="card info-card reveal" style="--d:.08s">
+    <div class="person"><img src="${esc(url(site.owner.photo))}" alt="${esc(site.owner.name)}" width="72" height="72" decoding="async"><div><strong>${esc(site.owner.name)}</strong><small>${esc(site.owner.role)}</small></div></div>
+    <p class="person-say">${esc(cp.person)}</p>
     <h2>${esc(cp.info.title)}</h2>
     <ul class="info-list">
       <li><span class="icon">${icon('mail')}</span><div><small>${esc(UI.infoEmail)}</small><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div></li>
@@ -785,7 +750,6 @@ ${ctaBand(site)}`;
 
   const PAGES = {
     home: renderHome,
-    about: renderAbout,
     services: renderServices,
     creative: renderCreative,
     jastip: renderJastip,
@@ -801,8 +765,8 @@ ${ctaBand(site)}`;
   };
 
   /* ---------- SEO: JSON-LD (disusun dari site.json + data halaman) ---------- */
-  const PAGE_PATH = { home: '', about: 'about.html', services: 'services.html', creative: 'creative.html', jastip: 'sistem-jastip.html', template: 'template/', tjastip: 'template/jastip.html', work: '', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/', article: '' };
-  const PAGE_TYPE = { home: 'WebPage', about: 'AboutPage', services: 'WebPage', creative: 'WebPage', jastip: 'WebPage', template: 'CollectionPage', tjastip: 'WebPage', work: 'WebPage', portfolio: 'CollectionPage', contact: 'ContactPage', blog: 'Blog', article: 'WebPage' };
+  const PAGE_PATH = { home: '', services: 'services.html', creative: 'creative.html', jastip: 'sistem-jastip.html', template: 'template/', tjastip: 'template/jastip.html', work: '', portfolio: 'portfolio.html', contact: 'contact.html', blog: 'blog/', article: '' };
+  const PAGE_TYPE = { home: 'WebPage', services: 'WebPage', creative: 'WebPage', jastip: 'WebPage', template: 'CollectionPage', tjastip: 'WebPage', work: 'WebPage', portfolio: 'CollectionPage', contact: 'ContactPage', blog: 'Blog', article: 'WebPage' };
 
   function injectSEO(site, data = {}) {
     if (!(page in PAGE_PATH)) return;                       // 404 & katalog tersembunyi: tanpa JSON-LD
@@ -817,7 +781,7 @@ ${ctaBand(site)}`;
     const inLang = UI.lang || 'id';
     const sameAs = (site.social || []).map((s) => s.url).filter(Boolean);
     const knows = data.stack ? data.stack.groups.flatMap((g) => g.items) : undefined;
-    const orgId = abs('#org'), personId = abs('about.html#person'), siteId = abs('#website'), pageId = `${abs(path)}#webpage`;
+    const orgId = abs('#org'), personId = abs('contact.html#person'), siteId = abs('#website'), pageId = `${abs(path)}#webpage`;
     const metaDesc = (document.querySelector('meta[name="description"]') || {}).content || b.description;
     const place = { '@type': 'PostalAddress', addressLocality: seo.city, addressRegion: seo.region, addressCountry: seo.country };
 
@@ -838,7 +802,7 @@ ${ctaBand(site)}`;
         } : undefined
       },
       {
-        '@type': 'Person', '@id': personId, name: o.name, jobTitle: o.role, url: abs(lp + 'about.html'),
+        '@type': 'Person', '@id': personId, name: o.name, jobTitle: o.role, url: abs(lp + 'contact.html'),
         image: o.photoPublished ? { '@type': 'ImageObject', url: abs(o.photo), caption: `${o.name}, ${o.role} ${b.fullName}` } : undefined,
         worksFor: { '@id': orgId }, homeLocation: place, sameAs: sameAs.length ? sameAs : undefined, knowsAbout: knows
       },
@@ -850,7 +814,7 @@ ${ctaBand(site)}`;
         speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hero .lead', '.faq-item summary', '.faq-item .faq-a'] },
         primaryImageOfPage: { '@type': 'ImageObject', url: abs(proj ? proj.caseStudy.og : (((seo.pages || {})[page] || {}).ogImage || seo.ogImage)), width: 1200, height: 630 },
         breadcrumb: page === 'home' ? undefined : { '@id': `${abs(path)}#breadcrumb` },
-        mainEntity: page === 'about' ? { '@id': personId } : (page === 'portfolio' ? { '@id': `${abs(path)}#projects` } : (post ? { '@id': `${abs(path)}#article` } : (proj ? { '@id': `${abs(path)}#work` } : undefined)))
+        mainEntity: page === 'portfolio' ? { '@id': `${abs(path)}#projects` } : (post ? { '@id': `${abs(path)}#article` } : (proj ? { '@id': `${abs(path)}#work` } : undefined))
       }
     ];
 

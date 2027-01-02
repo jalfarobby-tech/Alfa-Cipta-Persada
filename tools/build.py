@@ -18,10 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGS = ['id', 'en']
 SKIP = {'id': 'Lewati ke konten', 'en': 'Skip to content'}
 # halaman dasar yang punya padanan di semua bahasa: kunci -> (file, kedalaman folder)
-BASE = {'home': ('index.html', 0), 'about': ('about.html', 0), 'services': ('services.html', 0), 'creative': ('creative.html', 0), 'jastip': ('sistem-jastip.html', 0),
+BASE = {'home': ('index.html', 0), 'services': ('services.html', 0), 'creative': ('creative.html', 0), 'jastip': ('sistem-jastip.html', 0),
         'template': ('template/index.html', 1), 'tjastip': ('template/jastip.html', 1),
         'portfolio': ('portfolio.html', 0), 'contact': ('contact.html', 0), 'blog': ('blog/index.html', 1)}
-PRIO = {'home': '1.0', 'services': '0.9', 'creative': '0.8', 'jastip': '0.8', 'template': '0.8', 'tjastip': '0.7', 'portfolio': '0.8', 'contact': '0.8', 'about': '0.7', 'blog': '0.7'}
+PRIO = {'home': '1.0', 'services': '0.9', 'creative': '0.8', 'jastip': '0.8', 'template': '0.8', 'tjastip': '0.7', 'portfolio': '0.8', 'contact': '0.8', 'blog': '0.7'}
 esc = lambda s: (s or '').replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;').replace('>', '&gt;')
 
 def load(p): return json.loads((ROOT / p).read_text(encoding='utf8'))
@@ -117,7 +117,7 @@ def head(site, d, ld=''):
     alt = d.get('og_alt') or f"{name} | {site['brand']['name']}: {site['brand']['tagline']}"
     noindex = cfg.get('noindex')
     robots = 'noindex,nofollow' if noindex else 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
-    og_type = d.get('og_type') or ('profile' if d['key'] == 'about' else 'website')
+    og_type = d.get('og_type') or 'website'
     locale = {'id': 'id_ID', 'en': 'en_US'}
     L = []; a = L.append
     a('<meta charset="utf-8">')
@@ -147,9 +147,6 @@ def head(site, d, ld=''):
         a('<meta property="og:image:type" content="image/jpeg">')
         a('<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">')
         a(f'<meta property="og:image:alt" content="{esc(alt)}">')
-        if d['key'] == 'about':
-            first, _, last = site['owner']['name'].partition(' ')
-            a(f'<meta property="profile:first_name" content="{esc(first)}"><meta property="profile:last_name" content="{esc(last)}">')
         if og_type == 'article':
             a(f'<meta property="article:published_time" content="{d["published"]}">')
             a(f'<meta property="article:author" content="{esc(site["owner"]["name"])}">')
@@ -224,7 +221,7 @@ def write_llms(sites, blogs, projects):
     L += ['## Paket dan harga awal', '']
     L += [f"- {p['name']}: {p['price']}{(' ' + p['unit']) if p.get('unit') else ''}. {p['text']}" for p in pk]
     L += ['', '## Halaman utama', '']
-    for d_ in ('', 'services.html', 'sistem-jastip.html', 'template/', 'portfolio.html', 'creative.html', 'blog/', 'about.html', 'contact.html'):
+    for d_ in ('', 'services.html', 'sistem-jastip.html', 'template/', 'portfolio.html', 'creative.html', 'blog/', 'contact.html'):
         for d in PAGES_INDEX:
             if d['cfg']['path'] == d_ and d['lang'] == 'id':
                 L.append(f"- [{d['cfg']['title']}]({base}/{d_}): {d['cfg']['description']}")

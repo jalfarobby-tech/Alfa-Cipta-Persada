@@ -9,7 +9,6 @@
     "waGreeting": "Hello Alfa Cipta Persada, I'm interested in your services and would like to discuss a project.",
     "waByPage": {
       "home": "Hello, I saw the packages on the alfacipta.my.id home page. I would like to ask.",
-      "about": "Hello, I am coming from the About page on alfacipta.my.id. I would like to ask.",
       "services": "Hello, I am coming from the Services page on alfacipta.my.id. I would like to ask.",
       "creative": "Hello, I am coming from the Creative & Brand Solutions page on alfacipta.my.id. I would like to ask.",
       "portfolio": "Hello, I saw Selected Works on alfacipta.my.id. I would like to ask.",
@@ -28,11 +27,6 @@
       "label": "Home",
       "href": "index.html",
       "page": "home"
-    },
-    {
-      "label": "About",
-      "href": "about.html",
-      "page": "about"
     },
     {
       "label": "Services",
@@ -230,68 +224,6 @@
       }
     }
   },
-  "about": {
-    "hero": {
-      "eyebrow": "About",
-      "title": "Built directly by the developer",
-      "text": "Alfa Cipta Persada builds websites, order systems, and dashboards for small businesses."
-    },
-    "profile": {
-      "eyebrow": "Profile",
-      "title": "Joanda Alfarobby",
-      "paragraphs": [
-        "Joanda Alfarobby is the Software Developer behind Alfa Cipta Persada. You talk directly to the person doing the work.",
-        "The method is simple: understand the need, build it cleanly, release it ready to use. No decorative features.",
-        "Based in Indonesia. Open to projects from anywhere, remotely."
-      ],
-      "facts": [
-        {
-          "label": "Role",
-          "value": "Software Developer"
-        },
-        {
-          "label": "Location",
-          "value": "Indonesia"
-        },
-        {
-          "label": "Focus",
-          "value": "Websites, order systems, dashboards, automation"
-        }
-      ]
-    },
-    "valuesIntro": {
-      "eyebrow": "Principles",
-      "title": "Four working principles",
-      "text": "Held on every project."
-    },
-    "values": [
-      {
-        "icon": "layers",
-        "title": "Tidy",
-        "text": "Code and content stay organised, so they are easy to maintain."
-      },
-      {
-        "icon": "zap",
-        "title": "Fast",
-        "text": "No heavy libraries. Pages open fast, even on mobile data."
-      },
-      {
-        "icon": "check",
-        "title": "Clear",
-        "text": "We report progress. The result matches the agreement."
-      },
-      {
-        "icon": "chart",
-        "title": "Useful",
-        "text": "Features serve your business goal, not decoration."
-      }
-    ],
-    "acp": {
-      "eyebrow": "Brand",
-      "title": "Alfa Cipta Persada",
-      "text": "We build what gets used every day: websites, systems, and automation. Build. Automate. Grow."
-    }
-  },
   "servicesPage": {
     "hero": {
       "eyebrow": "Services",
@@ -349,7 +281,8 @@
           "text": "Once agreed, work goes step by step and you get updates."
         }
       ]
-    }
+    },
+    "person": "You talk directly to the person who builds your website."
   },
   "blogPage": {
     "hero": {
@@ -428,7 +361,6 @@
     "portfolioList": "Project list",
     "pageNames": {
       "home": "Home",
-      "about": "About",
       "services": "Services",
       "portfolio": "Selected Works",
       "contact": "Contact",
@@ -459,10 +391,6 @@
       "home": {
         "title": "Alfa Cipta Persada | Websites, Order Systems & Dashboards for Business",
         "description": "Business website from Rp1 million, Link Order Rp750 thousand, Jastip System Rp1.5–2.5 million. Prices shown. Ask first on WhatsApp."
-      },
-      "about": {
-        "title": "About Joanda Alfarobby | Alfa Cipta Persada",
-        "description": "Meet Joanda Alfarobby, the Software Developer behind Alfa Cipta Persada: how we work, the technology we use (MySQL, Supabase, Firebase), and what we have built."
       },
       "services": {
         "title": "Website, System, App & Creative Services | Alfa Cipta Persada",

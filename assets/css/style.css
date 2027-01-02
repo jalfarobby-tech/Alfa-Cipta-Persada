@@ -1687,5 +1687,5 @@ body[data-page=template] .section:last-of-type{padding-bottom:64px}
   .tp-chips{flex-wrap:wrap;overflow:visible}
 }
 
-.person{display:flex;align-items:center;gap:16px}.person img{width:112px;height:112px;flex:none;border-radius:50%}.person strong{display:block;font-weight:500}.person small{color:var(--silver)}
+.person{display:flex;flex-direction:column;align-items:flex-start;gap:14px}.person img{width:100%;max-width:280px;height:auto;border-radius:6px}.person strong{display:block;font-weight:500}.person small{color:var(--silver)}
 .person-say{margin:12px 0 24px}

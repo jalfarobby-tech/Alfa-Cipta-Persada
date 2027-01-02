@@ -42,6 +42,27 @@
     },
     "more": [
       {
+        "id": "detailing",
+        "demoHref": "template/detailing.html",
+        "thumb": "assets/img/template/detailing-hp.webp",
+        "tag": "Tersedia",
+        "name": "Desain Salon Mobil",
+        "text": "Website salon mobil penuh gerak. Pengunjung melihat proses cuci sampai kinclong, menghitung biaya, lalu pesan lewat WhatsApp.",
+        "features": [
+          "Animasi proses cuci saat halaman digulir",
+          "Geser untuk membandingkan sebelum dan sesudah",
+          "Kalkulator biaya sesuai ukuran mobil",
+          "Pesanan terkirim ke WhatsApp"
+        ],
+        "price": "Mulai Rp1 juta",
+        "demo": "Lihat demo",
+        "cta": "Tanya desain ini",
+        "wa": "Halo, saya mau tanya desain Salon Mobil.",
+        "thumbAlt": "Demo website salon mobil di HP",
+        "cat": "otomotif",
+        "preview": "assets/img/template/pv-detailing"
+      },
+      {
         "id": "parfum",
         "demoHref": "template/parfum.html",
         "thumb": "assets/img/template/parfum-hp.webp",
@@ -200,7 +221,8 @@
       "label": "Kategori desain",
       "travel": "Travel",
       "usaha": "Company profile",
-      "toko": "Toko online"
+      "toko": "Toko online",
+      "otomotif": "Otomotif"
     }
   },
   "demo": {

@@ -106,7 +106,7 @@ h1,h2,h3,p,figure{margin:0}
 .intro{position:absolute;left:0;right:0;top:calc(var(--hd) + 44px);visibility:hidden;transition:visibility 0s .9s}
 .intro.on{visibility:visible;transition-delay:0s}
 .intro:not(.on) .ln>span{transform:translateY(-105%)!important;transition-duration:.7s;transition-delay:0s!important}
-.intro .mega{font-size:clamp(3rem,13vw,7rem)}
+.intro .mega{font-size:clamp(2.1rem,9.4vw,3.2rem);letter-spacing:-.04em}
 .intro-tx{margin-top:22px;max-width:30ch;color:var(--mut)}
 .caps{position:absolute;left:0;right:0;bottom:78px}
 .cap{position:absolute;left:0;bottom:0;max-width:440px;visibility:hidden;transition:visibility 0s .5s;padding-top:.2em}
@@ -221,8 +221,8 @@ h1,h2,h3,p,figure{margin:0}
 @media (min-width:900px){
   :root{--hd:76px;--pad:32px}
   .gl .scene{height:560vh}
-  .intro{top:calc(var(--hd) + 70px);right:40%}
-  .intro .mega{font-size:clamp(4rem,8.4vw,8.2rem)}
+  .intro{top:calc(var(--hd) + 56px);right:52%}
+  .intro .mega{font-size:clamp(3rem,4.6vw,5rem)}
   .caps{bottom:96px}.cue{bottom:96px}
   .cap{max-width:420px}.tl{bottom:32px}
   .row a{grid-template-columns:70px minmax(0,1.2fr) minmax(0,1fr) 40px;padding:34px 0}

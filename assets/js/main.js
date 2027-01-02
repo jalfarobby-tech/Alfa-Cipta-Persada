@@ -449,7 +449,7 @@ ${ctaBand(site)}`;
 ${pageHero(p.hero.eyebrow, p.hero.title, p.hero.text)}
 
 <section class="section"><div class="container">
-  <div class="filters reveal" role="group" aria-label="${esc(UI.filterLabel)}">${projects.categories.filter((c) => c.id === 'all' || projects.projects.some((x) => x.category === c.id)).map((c, i) => `<button class="chip" type="button" data-filter="${esc(c.id)}" aria-pressed="${i === 0}">${esc(c.label)}</button>`).join('')}</div>
+  <div class="filters fbar reveal" role="group" aria-label="${esc(UI.filterLabel)}">${projects.categories.filter((c) => c.id === 'all' || projects.projects.some((x) => x.category === c.id)).map((c, i) => `<button class="chip" type="button" data-filter="${esc(c.id)}" aria-pressed="${i === 0}">${esc(c.label)}<small>${c.id === 'all' ? projects.projects.length : projects.projects.filter((x) => x.category === c.id).length}</small></button>`).join('')}</div>
   <h2 class="sr-only">${esc(p.hero.eyebrow)}</h2>
   <div class="grid grid--3 pf-gallery" id="project-grid">${projects.projects.map((x, i) => projectItem(x, projects.categories, i)).join('')}</div>
   <p class="empty" id="project-empty" hidden>${esc(UI.emptyCat)}</p>
@@ -602,7 +602,7 @@ ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
 
 <section class="section"><div class="container">
   ${(() => { const items = [f, ...(g.more || [])], fl = g.filters || {}, cats = [...new Set(items.map((x) => x.cat).filter(Boolean))]; return `
-  <div class="tp-chips" role="group" aria-label="${esc(fl.label || '')}">${['all', ...cats].map((k, i) => `<button type="button" class="tp-chip${i ? '' : ' is-on'}" data-tp-filter="${esc(k)}" aria-pressed="${i ? 'false' : 'true'}">${esc(k === 'all' ? fl.all : fl[k] || k)}</button>`).join('')}</div>
+  <div class="tp-chips fbar" role="group" aria-label="${esc(fl.label || '')}">${['all', ...cats].map((k, i) => `<button type="button" class="tp-chip${i ? '' : ' is-on'}" data-tp-filter="${esc(k)}" aria-pressed="${i ? 'false' : 'true'}">${esc(k === 'all' ? fl.all : fl[k] || k)}<small>${k === 'all' ? items.length : items.filter((x) => x.cat === k).length}</small></button>`).join('')}</div>
   <div class="tp-grid">${items.map((x, n) => `
   <article class="tp-card reveal" data-cat="${esc(x.cat || '')}">
     <a class="tp-shot" href="${esc(url(x.demoHref))}" aria-label="${esc(fl.view)}: ${esc(x.name)}"><img src="${esc(url(x.preview + '-600.webp'))}" srcset="${esc(url(x.preview + '-600.webp'))} 600w, ${esc(url(x.preview + '-1200.webp'))} 1200w" sizes="(min-width:1100px) 420px, (min-width:700px) 45vw, 92vw" alt="${esc(x.thumbAlt)}" width="1200" height="800" ${n === 0 ? 'fetchpriority="high" ' : n < 2 ? '' : 'loading="lazy" '}decoding="async"></a>
@@ -1267,8 +1267,38 @@ ${ctaBand(site)}`;
       const k = b.dataset.tpFilter, root = b.closest('.container');
       root.querySelectorAll('.tp-chip').forEach((c) => { const on = c === b; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
       let n = 0;
-      root.querySelectorAll('.tp-card').forEach((c) => { const show = k === 'all' || c.dataset.cat === k; c.hidden = !show; if (show) n++; });
+      root.querySelectorAll('.tp-card').forEach((c) => { const show = k === 'all' || c.dataset.cat === k; const was = c.hidden; c.hidden = !show; if (show) { n++; if (was) { c.classList.add('pop'); c.addEventListener('animationend', () => c.classList.remove('pop'), { once: true }); } } });
       const em = root.querySelector('.tp-empty'); if (em) em.hidden = n > 0;
+    });
+  }
+
+  /* Bar filter (Desain, Karya): satu penanda yang meluncur ke pilihan aktif */
+  function setupFilterBar() {
+    document.querySelectorAll('.fbar').forEach((bar) => {
+      /* penanda bisa sudah ada di HTML hasil prerender: pakai ulang, jangan dilewati */
+      if (bar.fbarReady) return;
+      bar.fbarReady = true;
+      const ind = bar.querySelector('.fbar-ind') || bar.insertBefore(document.createElement('span'), bar.firstChild);
+      ind.className = 'fbar-ind';
+      ind.setAttribute('aria-hidden', 'true');
+      const place = (scroll) => {
+        const on = bar.querySelector('button[aria-pressed="true"]');
+        if (!on) return;
+        ind.style.width = `${on.offsetWidth}px`;
+        ind.style.transform = `translateX(${on.offsetLeft}px)`;
+        if (scroll) bar.scrollTo({ left: on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
+      };
+      const edge = () => {
+        bar.classList.toggle('more-l', bar.scrollLeft > 4);
+        bar.classList.toggle('more-r', bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 4);
+      };
+      place(false);
+      bar.classList.add('has-ind');
+      edge();
+      bar.addEventListener('click', (e) => { if (e.target.closest('button')) requestAnimationFrame(() => place(true)); });
+      bar.addEventListener('scroll', edge, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(() => { place(false); edge(); }).observe(bar);
+      if (document.fonts) document.fonts.ready.then(() => { place(false); edge(); });
     });
   }
 
@@ -1322,6 +1352,7 @@ ${ctaBand(site)}`;
       setupPosterRows();
       setupPrefetch();
       setupGalleryFilter();
+      setupFilterBar();
       injectSEO(site, data);
       setupReveal();
       setupMotion();

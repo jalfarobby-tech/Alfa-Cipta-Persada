@@ -49,6 +49,27 @@
         "preview": "assets/img/template/pv-detailing"
       },
       {
+        "id": "parfum",
+        "demoHref": "template/parfum.html",
+        "thumb": "assets/img/template/parfum-hp.webp",
+        "tag": "Available",
+        "name": "Perfume Shop Design",
+        "text": "An online perfume shop with a dark, elegant look. Visitors browse scents, fill a bag and order on WhatsApp.",
+        "features": [
+          "Collection and a page for each scent",
+          "Size choice and shopping bag",
+          "Scent finder by mood",
+          "Order summary sent to WhatsApp"
+        ],
+        "price": "From Rp1.5 million",
+        "demo": "View demo",
+        "cta": "Ask about this design",
+        "wa": "Halo, saya mau tanya desain Toko Parfum.",
+        "thumbAlt": "Perfume shop demo website",
+        "cat": "toko",
+        "preview": "assets/img/template/pv-parfum"
+      },
+      {
         "id": "kopi-pagi",
         "demoHref": "template/kopi-pagi/index.html",
         "thumb": "assets/img/template/kopi-pagi-hp.webp",
@@ -174,12 +195,7 @@
       "status": "Soon",
       "cta": "Ask first",
       "wa": "Halo, saya mau tanya desain {n}.",
-      "items": [
-        {
-          "id": "toko-online",
-          "name": "Online store"
-        }
-      ]
+      "items": []
     },
     "custom": {
       "name": "Custom",
@@ -199,6 +215,7 @@
       "label": "Design categories",
       "travel": "Travel",
       "usaha": "Company profile",
+      "toko": "Online shop",
       "otomotif": "Automotive"
     }
   },

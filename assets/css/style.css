@@ -1668,7 +1668,7 @@ body[data-page=template] .section:last-of-type{padding-bottom:64px}
   .tp-info>p:not(.tp-price){-webkit-line-clamp:2}
 }
 
-.person{display:flex;flex-direction:column;align-items:flex-start;gap:14px}.person img{width:100%;max-width:280px;height:auto;border-radius:6px}.person strong{display:block;font-weight:500}.person small{color:var(--silver)}
+.person{display:flex;align-items:center;gap:18px}.person img{width:128px;height:128px;flex:none;border-radius:50%}.person strong{display:block;font-weight:500}.person small{color:var(--silver)}
 .person-say{margin:12px 0 24px}
 
 /* ========== Bar filter (Desain, Karya) ========== */

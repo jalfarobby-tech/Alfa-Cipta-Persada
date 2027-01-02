@@ -13,7 +13,7 @@
 
   /* ---------- Helpers ---------- */
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGE_ROUTE = /^(index\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|template\/(?!kafe|kost-seruni|kopi-pagi|umroh)|portfolio\.html|contact\.html|blog\/)/;
+  const PAGE_ROUTE = /^(index\.html|services\.html|creative\.html|work\/|sistem-jastip\.html|template\/(?!kafe|kost-seruni|kopi-pagi|umroh|parfum)|portfolio\.html|contact\.html|blog\/)/;
   const url = (p) => {
     if (/^(https?:|mailto:|tel:|#)/.test(p)) return p;
     return lang === 'en' && PAGE_ROUTE.test(p) ? `${root}en/${p}` : root + p;
@@ -488,7 +488,7 @@ ${pageHero(cp.hero.eyebrow, cp.hero.title, cp.hero.text)}
     </form>
   </div>
   <aside class="card info-card reveal" style="--d:.08s">
-    <div class="person"><img src="${esc(url('assets/img/profile-kontak3.webp'))}" alt="${esc(site.owner.name)}" width="560" height="629" decoding="async"><div><strong>${esc(site.owner.name)}</strong><small>${esc(site.owner.role)}</small></div></div>
+    <div class="person"><img src="${esc(url('assets/img/profile-kontak4.webp'))}" alt="${esc(site.owner.name)}" width="128" height="128" decoding="async"><div><strong>${esc(site.owner.name)}</strong><small>${esc(site.owner.role)}</small></div></div>
     <p class="person-say">${esc(cp.person)}</p>
     <h2>${esc(cp.info.title)}</h2>
     <ul class="info-list">
@@ -616,10 +616,10 @@ ${pageHero(g.hero.eyebrow, g.hero.title, g.hero.text)}
   <p class="tp-empty" hidden>${esc(fl.empty || '')}</p>`; })()}
 </div></section>
 
-<section class="section section--alt"><div class="container">
+${s.items.length ? `<section class="section section--alt"><div class="container">
   ${sectionHead('', s.title, s.text)}
   <ol class="pk-list tp-soon">${s.items.map((it) => `<li class="pk-row reveal"><div class="pk-main"><h3>${esc(it.name)}</h3></div><div class="pk-price"><span class="tp-status">${esc(s.status)}</span></div><div class="pk-go">${button(s.cta, wa(s.wa.replace('{n}', it.name)), { ghost: true, ext: true, ico: 'message' })}</div></li>`).join('')}</ol>
-</div></section>
+</div></section>` : ''}
 
 <section class="section"><div class="container">
   <ol class="pk-list"><li class="pk-row reveal"><div class="pk-main"><h3>${esc(c.name)}</h3><p>${esc(c.text)}</p></div><div class="pk-price"></div><div class="pk-go">${button(c.cta, wa(c.wa), { ghost: true, ext: true, ico: 'message' })}</div></li></ol>

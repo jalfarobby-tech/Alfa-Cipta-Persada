@@ -115,12 +115,12 @@
         "id": "kost",
         "tag": "Tersedia",
         "name": "Desain Kost",
-        "text": "Contoh website untuk pemilik kost. Calon penghuni pilih kamar dari gambar gedung, hitung biaya, lalu chat WhatsApp.",
+        "text": "Contoh website untuk pemilik kost. Calon penghuni mengetuk jendela di gambar gedung, masuk ke kamarnya, lalu chat WhatsApp.",
         "features": [
-          "Pilih kamar dari gambar gedung",
-          "Denah tiap tipe kamar",
-          "Kalkulator biaya sewa",
-          "Peta sekitar, FAQ, dan tombol WhatsApp"
+          "Gedung senja yang bisa diketuk per kamar",
+          "Kamera mendekat ke kamar pilihan",
+          "Visualisasi tiap tipe kamar",
+          "Kalkulator sewa, FAQ, dan tombol WhatsApp"
         ],
         "demo": "Lihat demo",
         "demoHref": "template/kost-seruni/index.html",
